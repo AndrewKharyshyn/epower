@@ -76,7 +76,7 @@ def build(cfg, arr):
         klass="nameplate_unverified", verified=bool(cp["CAP_KWH"]["verified"]),
         source=cp["CAP_KWH"]["source"],
         usedBy=["SoC energy bookkeeping and eligibility (energy residual, f_domain)", "offset solve", "legacy master columns gtc / fce / efc_per100km / cap_ah_est (ML features)", "energy Monte Carlo", "cross-vehicle comparison"],
-        sensitivity="Scales the legacy-basis quantities listed in usedBy (GTC / FCE / C-rate of the legacy master columns and the energy Monte Carlo scale inversely with it). The headline GTC, FCE and C-rate (M415) and the threshold scenario blocks (M1007) are on the rated 5.0 Ah reference (CAP_AH_RATED, exposureBasis) and do not scale with this constant; %, A, mV, mOhm and degC outputs are invariant.")
+        sensitivity="Scales the legacy-basis quantities listed in usedBy (GTC / FCE / C-rate of the legacy master columns and the energy Monte Carlo scale inversely with it). The headline GTC, FCE and C-rate and the threshold scenario blocks are on the rated 5.0 Ah reference (CAP_AH_RATED, exposureBasis) and do not scale with this constant; %, A, mV, mOhm and degC outputs are invariant.")
     add(id="scenario_threshold_gtc", symbol="SCENARIO_THRESHOLD_GTC", label="Reference throughput threshold",
         raw=cp["SCENARIO_THRESHOLD_GTC"]["value"], value=f'{cp["SCENARIO_THRESHOLD_GTC"]["value"]:,} GTC', unit="GTC",
         klass="assumed", verified=bool(cp["SCENARIO_THRESHOLD_GTC"]["verified"]),
@@ -155,7 +155,7 @@ def build(cfg, arr):
         sensitivity="Cohort membership is discontinuous at the cut points; the contrast estimator adjusts for continuous ambient within cohort.")
     add(id="cohort_min_support", symbol="COHORT_MIN_SUPPORT_DRIVES", label="Minimum drives to enable a cohort", raw=10,
         value="10 drives", unit="drives", klass="policy", verified=False,
-        source="declared front-end gate (M284); cohort disabled below this count, never silently replaced by all-data",
+        source="declared front-end gate; cohort disabled below this count, never silently replaced by all-data",
         usedBy=["cohort selector availability"], sensitivity="Lower values enable thinner cohorts; the Cold class has "
         + str(arr["cohortMeta"]["cold"]["observed"]) + " observed drives (" + str(arr["cohortMeta"]["cold"]["eligibleForCohortView"]) + " analysed as a cohort).")
     ou = arr["offsetUncertainty"]; cs_ = ou["correctionScope"]; og = arr["energyUncertaintyMC"]["offsetGrossSensitivity"]

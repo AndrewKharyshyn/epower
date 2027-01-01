@@ -1,3 +1,4 @@
+// M1021: pins re-pinned (bracketed milestone codes removed, analyses/M1021_spec.md); old pins reproduced from the origin/main build.
 // M1012: pins re-pinned (audit 2026-12-31 wording corrections and corrected peak table); old pins are the ones that pass on the origin/main build.
 // M1006: pins re-pinned for the W4 readability changes (days under each fuel week, count scale, warm-up drive strip, larger minimum text); old pins reproduced from the origin/main build.
 // M1005: pins re-pinned for the M998 audit W3 companion blocks (added tables and sentences only); old pins reproduced from the origin/main build.
@@ -47,6 +48,6 @@ const d = dom.window.document, click = el => el.dispatchEvent(new dom.window.Mou
   fs.readdirSync('tabtext').filter(x => /^health__.*\.txt$/.test(x)).sort().forEach(x => { const own = []; for (const k of fs.readFileSync('tabtext/' + x, 'utf8').replace(/\s+/g, '').replace('Data&methodsmethods?Methods&Glossary', '')) own.push(k); titleCh.forEach(k => { const i = own.indexOf(k); if (i >= 0) own.splice(i, 1); }); own.forEach(k => ch.push(x + '|' + k)); });
   ch.sort();
   // M908: re-pinned after the 82-drive December batch (data-bound digits and generated status words only; replicated HEAD pin 9b8dd7e2 exactly before re-pinning). M855: re-pinned after the cell-spread weekly view gained the 'How to read it' line, legend wording and x-axis title (diffed against HEAD build text).
-  t('page text of the Health tab (5 modes, title characters removed) equals the pre-change character multiset', crypto.createHash('sha256').update(ch.join('')).digest('hex') === '4f5d26dc5444ceb61b61caf379d474cb32291b4e5e4e2e5057c39f707c1c4228');
+  t('page text of the Health tab (5 modes, title characters removed) equals the pre-change character multiset', crypto.createHash('sha256').update(ch.join('')).digest('hex') === 'ade4e755b428a16cea26a9e5573d31f051c2d56fcd235fc37fd041707ce7f733');
   console.log(f ? 'M809 HEALTH STRUCTURE TEST FAILED' : 'M809 HEALTH STRUCTURE TEST PASSED'); process.exit(f ? 1 : 0);
 })();

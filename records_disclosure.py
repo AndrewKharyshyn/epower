@@ -145,7 +145,7 @@ def _cap_disclosure(dm, col, cap, direction, unit, chan_note):
 
 AUDIT_ONLY = {
     "Lowest net battery draw": ("net draw on a SoC-neutral drive is a near-zero balance by construction and was retired "
-                                "as an efficiency metric (M35); kept for audit only, not a battery-work or efficiency floor "
+                                "as an efficiency metric; kept for audit only, not a battery-work or efficiency floor "
                                 "(audit 2026-09-24 §7b)"),
 }
 

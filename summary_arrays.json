@@ -11751,7 +11751,7 @@
    "metric": "Peak boost",
    "value": "1.56 bar",
    "drive": "Jul20 D6 / Sep13 D10",
-   "note": "Highest calculated boost. The logger app derives this channel from manifold pressure; it is not a separate sensor (M976). Marks the generator being driven at its high-power operating point, typically during high-speed buffer recharge legs (M41 reframing). The same value was also logged on Sep13 D10. On Sep13 D10 the pressure channel was at its ceiling, so the boost there is at least this value. Set on: urban · peak 112 km/h · engine peak 4591 rpm.",
+   "note": "Highest calculated boost. The logger app derives this channel from manifold pressure; it is not a separate sensor. Marks the generator being driven at its high-power operating point, typically during high-speed buffer recharge legs (M41 reframing). The same value was also logged on Sep13 D10. On Sep13 D10 the pressure channel was at its ceiling, so the boost there is at least this value. Set on: urban · peak 112 km/h · engine peak 4591 rpm.",
    "label": "Peak boost (app-calculated)",
    "disclosure": {
     "eligibilityRule": "no whole-drive cap: samples of boost pressure outside the plausible range are quarantined at the source as out-of-range samples, one sample at a time (sample_bounds.py, M939); the drive stays in the record",
@@ -11954,7 +11954,7 @@
    "metric": "Widest SoC excursion (single drive)",
    "value": "42.0 pp",
    "drive": "Nov25 D1",
-   "note": "Largest span between a drive's SoC floor and ceiling. Equal by construction to the deepest rainflow cycle of that drive (M17), so it is also the dataset's deepest single DoD event. Set on: urban · 5.2 km / 31 min · SoC 42.0-84.0%.",
+   "note": "Largest span between a drive's SoC floor and ceiling. Equal by construction to the deepest rainflow cycle of that drive, so it is also the dataset's deepest single DoD event. Set on: urban · 5.2 km / 31 min · SoC 42.0-84.0%.",
    "disclosure": {
     "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
     "excludedByCap": 0,
@@ -12006,7 +12006,7 @@
     "winnerFiles": [
      "20260715_194309.csv"
     ],
-    "auditOnlyReason": "net draw on a SoC-neutral drive is a near-zero balance by construction and was retired as an efficiency metric (M35); kept for audit only, not a battery-work or efficiency floor (audit 2026-09-24 §7b)"
+    "auditOnlyReason": "net draw on a SoC-neutral drive is a near-zero balance by construction and was retired as an efficiency metric; kept for audit only, not a battery-work or efficiency floor (audit 2026-09-24 §7b)"
    }
   },
   {
@@ -12116,7 +12116,7 @@
    "metric": "Highest net battery draw",
    "value": "49.8 kWh/100km",
    "drive": "Dec19 D5",
-   "note": "Highest net depletion per 100 km (uncorrected basis). On short trips this is dominated by where the drive happened to end in the buffer, which is why net draw was retired as the headline efficiency metric in favour of gross throughput (M35). Set on: urban · 0.3 km / 4 min · 11 km/h moving avg.",
+   "note": "Highest net depletion per 100 km (uncorrected basis). On short trips this is dominated by where the drive happened to end in the buffer, which is why net draw was retired as the headline efficiency metric in favour of gross throughput. Set on: urban · 0.3 km / 4 min · 11 km/h moving avg.",
    "label": "Highest net battery draw, no distance minimum (context: this drive is below the 1 km minimum)",
    "disclosure": {
     "eligibilityRule": "corpus argmax/argmin over non-null drives; no plausibility cap applied (or cap not exceeded)",
@@ -12172,7 +12172,7 @@
    "metric": "Deepest 80-120 km/h engine-on discharge share",
    "value": "79% of band",
    "drive": "Oct16 D1",
-   "note": "Largest share of time in the 80-120 km/h band spent net-discharging with the engine running. M41 reframing: a control-strategy observable (steady low-current discharge, generator load-point quantization, transient power blending), not generator saturation -- over all qualifying drives, calculated engine load during such seconds averages 40.0% (p95 about 51%), and the sustained-saturation gate (load>85%, Id>30 A, >=5 s) fires 0 s corpus-wide. Gated to drives with >=120 s of band time (M14). The holder depends on the minimum time in the band: 120 s 79.4% (Oct16 D1); 180 s 67.7% (Jul13 D4); 240 s 63.6% (May31 D1). Set on: urban · 44.7 km / 74 min · engine on 41% of drive.",
+   "note": "Largest share of time in the 80-120 km/h band spent net-discharging with the engine running. M41 reframing: a control-strategy observable (steady low-current discharge, generator load-point quantization, transient power blending), not generator saturation -- over all qualifying drives, calculated engine load during such seconds averages 40.0% (p95 about 51%), and the sustained-saturation gate (load>85%, Id>30 A, >=5 s) fires 0 s corpus-wide. Gated to drives with >=120 s of band time. The holder depends on the minimum time in the band: 120 s 79.4% (Oct16 D1); 180 s 67.7% (Jul13 D4); 240 s 63.6% (May31 D1). Set on: urban · 44.7 km / 74 min · engine on 41% of drive.",
    "disclosure": {
     "eligibilityRule": "sanity cap: soc_band <= 100 % (physical-plausibility bound on engine-on discharge band share)",
     "column": "soc_band",
@@ -17224,7 +17224,7 @@
      }
     }
    },
-   "statement": "HV-current-density adjustment (M170) is partial: across 7 cadence-handling specifications the slope ranges from 0.173 to 1.861 mΩ/month and not every 95% interval spans zero (the published specification is S1); no fade rate is claimed. In the reference draw, emulated slow-cadence thinning (each column thinned independently, which also alters the I-V co-timing; not attributed to sampling density) lowers the proxy by 1.6-1.8 mΩ on the 78 fast-regime drives that keep a proxy and removes it from 29 of 107 fast-regime drives; across 41 slow-pool configurations (11 coupled draws and seeds, M532; 30 single-factor and pool-size runs of 20, 40 or 80 slow drives, M534) the era-mean lowering spans 0.9-2.3 mΩ (fast1) and 0.8-3.6 mΩ (fast2) (min / max across configurations, descriptive, not an interval), the paired interval includes zero in 8 of 82 era configurations (fast1 4, fast2 4), and the spread cannot be apportioned between the pool draw and the seeds (standard-deviation ratio 1.4 and 0.9, not resolved at 10 replicates per arm), computed on the previous basis (274 clean drives) (emulated sampling sensitivity, not a causal cadence effect; M393 study on 274 clean drives, stale: the clean-drive count is now 372)."
+   "statement": "HV-current-density adjustment is partial: across 7 cadence-handling specifications the slope ranges from 0.173 to 1.861 mΩ/month and not every 95% interval spans zero (the published specification is S1); no fade rate is claimed. In the reference draw, emulated slow-cadence thinning (each column thinned independently, which also alters the I-V co-timing; not attributed to sampling density) lowers the proxy by 1.6-1.8 mΩ on the 78 fast-regime drives that keep a proxy and removes it from 29 of 107 fast-regime drives; across 41 slow-pool configurations (11 coupled draws and seeds, M532; 30 single-factor and pool-size runs of 20, 40 or 80 slow drives, M534) the era-mean lowering spans 0.9-2.3 mΩ (fast1) and 0.8-3.6 mΩ (fast2) (min / max across configurations, descriptive, not an interval), the paired interval includes zero in 8 of 82 era configurations (fast1 4, fast2 4), and the spread cannot be apportioned between the pool draw and the seeds (standard-deviation ratio 1.4 and 0.9, not resolved at 10 replicates per arm), computed on the previous basis (274 clean drives) (emulated sampling sensitivity, not a causal cadence effect; M393 study on 274 clean drives, stale: the clean-drive count is now 372)."
   },
   "windowMo": 7.46,
   "mdeMohmPerMo": 1.396,
@@ -17261,7 +17261,7 @@
    }
   ],
   "horizonBasis": "SE(slope) ~ T^-1.5 at constant logging cadence; assumes homogeneous residual variance and linear fade. Planning figure, not a measurement.",
-  "note": "M25/M56/M170/M395. Temperature- and HV-current-density-adjusted (partial, M170) V-regression resistance trend. Under the published specification the 95 % day-cluster interval lies above zero (lower endpoint 0.078 mΩ/month, upper endpoint 2.87 mΩ/month); seed 42 is the published seed and the lower endpoint is below zero in 0 of 9 pre-listed seeds; this depends on the bootstrap seed at that scale and on the cadence and temperature handling (3 of 7 cadence specifications span zero); a fade trend is not established in this window and no fade rate is claimed. HV-current logging density, which changed mid-corpus with the PID configuration and biases this load-excited proxy upward, enters the trend as two covariates (M170); the adjustment is partial. HV-current-density adjustment (M170) is partial: across 7 cadence-handling specifications the slope ranges from 0.173 to 1.861 mΩ/month and not every 95% interval spans zero (the published specification is S1); no fade rate is claimed. In the reference draw, emulated slow-cadence thinning (each column thinned independently, which also alters the I-V co-timing; not attributed to sampling density) lowers the proxy by 1.6-1.8 mΩ on the 78 fast-regime drives that keep a proxy and removes it from 29 of 107 fast-regime drives; across 41 slow-pool configurations (11 coupled draws and seeds, M532; 30 single-factor and pool-size runs of 20, 40 or 80 slow drives, M534) the era-mean lowering spans 0.9-2.3 mΩ (fast1) and 0.8-3.6 mΩ (fast2) (min / max across configurations, descriptive, not an interval), the paired interval includes zero in 8 of 82 era configurations (fast1 4, fast2 4), and the spread cannot be apportioned between the pool draw and the seeds (standard-deviation ratio 1.4 and 0.9, not resolved at 10 replicates per arm), computed on the previous basis (274 clean drives) (emulated sampling sensitivity, not a causal cadence effect; M393 study on 274 clean drives, stale: the clean-drive count is now 372). Absolute level is a load-excited in-drive proxy, NOT relaxed-OCV resistance, and is available on only a selected subset of drives - use for trend, never as an absolute SOH measurement.",
+  "note": "M25/M56/M170/M395. Temperature- and HV-current-density-adjusted (partial, M170) V-regression resistance trend. Under the published specification the 95 % day-cluster interval lies above zero (lower endpoint 0.078 mΩ/month, upper endpoint 2.87 mΩ/month); seed 42 is the published seed and the lower endpoint is below zero in 0 of 9 pre-listed seeds; this depends on the bootstrap seed at that scale and on the cadence and temperature handling (3 of 7 cadence specifications span zero); a fade trend is not established in this window and no fade rate is claimed. HV-current logging density, which changed mid-corpus with the PID configuration and biases this load-excited proxy upward, enters the trend as two covariates (M170); the adjustment is partial. HV-current-density adjustment is partial: across 7 cadence-handling specifications the slope ranges from 0.173 to 1.861 mΩ/month and not every 95% interval spans zero (the published specification is S1); no fade rate is claimed. In the reference draw, emulated slow-cadence thinning (each column thinned independently, which also alters the I-V co-timing; not attributed to sampling density) lowers the proxy by 1.6-1.8 mΩ on the 78 fast-regime drives that keep a proxy and removes it from 29 of 107 fast-regime drives; across 41 slow-pool configurations (11 coupled draws and seeds, M532; 30 single-factor and pool-size runs of 20, 40 or 80 slow drives, M534) the era-mean lowering spans 0.9-2.3 mΩ (fast1) and 0.8-3.6 mΩ (fast2) (min / max across configurations, descriptive, not an interval), the paired interval includes zero in 8 of 82 era configurations (fast1 4, fast2 4), and the spread cannot be apportioned between the pool draw and the seeds (standard-deviation ratio 1.4 and 0.9, not resolved at 10 replicates per arm), computed on the previous basis (274 clean drives) (emulated sampling sensitivity, not a causal cadence effect; M393 study on 274 clean drives, stale: the clean-drive count is now 372). Absolute level is a load-excited in-drive proxy, NOT relaxed-OCV resistance, and is available on only a selected subset of drives - use for trend, never as an absolute SOH measurement.",
   "cadenceCovariates": {
    "method": "M723",
    "spec": "analyses/M723_spec.md",
@@ -18247,7 +18247,7 @@
        }
       }
      },
-     "statement": "HV-current-density adjustment (M170) is partial: across 7 cadence-handling specifications the slope ranges from 0.173 to 1.861 mΩ/month and not every 95% interval spans zero (the published specification is S1); no fade rate is claimed. In the reference draw, emulated slow-cadence thinning (each column thinned independently, which also alters the I-V co-timing; not attributed to sampling density) lowers the proxy by 1.6-1.8 mΩ on the 78 fast-regime drives that keep a proxy and removes it from 29 of 107 fast-regime drives; across 41 slow-pool configurations (11 coupled draws and seeds, M532; 30 single-factor and pool-size runs of 20, 40 or 80 slow drives, M534) the era-mean lowering spans 0.9-2.3 mΩ (fast1) and 0.8-3.6 mΩ (fast2) (min / max across configurations, descriptive, not an interval), the paired interval includes zero in 8 of 82 era configurations (fast1 4, fast2 4), and the spread cannot be apportioned between the pool draw and the seeds (standard-deviation ratio 1.4 and 0.9, not resolved at 10 replicates per arm), computed on the previous basis (274 clean drives) (emulated sampling sensitivity, not a causal cadence effect; M393 study on 274 clean drives, stale: the clean-drive count is now 372)."
+     "statement": "HV-current-density adjustment is partial: across 7 cadence-handling specifications the slope ranges from 0.173 to 1.861 mΩ/month and not every 95% interval spans zero (the published specification is S1); no fade rate is claimed. In the reference draw, emulated slow-cadence thinning (each column thinned independently, which also alters the I-V co-timing; not attributed to sampling density) lowers the proxy by 1.6-1.8 mΩ on the 78 fast-regime drives that keep a proxy and removes it from 29 of 107 fast-regime drives; across 41 slow-pool configurations (11 coupled draws and seeds, M532; 30 single-factor and pool-size runs of 20, 40 or 80 slow drives, M534) the era-mean lowering spans 0.9-2.3 mΩ (fast1) and 0.8-3.6 mΩ (fast2) (min / max across configurations, descriptive, not an interval), the paired interval includes zero in 8 of 82 era configurations (fast1 4, fast2 4), and the spread cannot be apportioned between the pool draw and the seeds (standard-deviation ratio 1.4 and 0.9, not resolved at 10 replicates per arm), computed on the previous basis (274 clean drives) (emulated sampling sensitivity, not a causal cadence effect; M393 study on 274 clean drives, stale: the clean-drive count is now 372)."
     },
     "windowMo": 7.46,
     "mdeMohmPerMo": 1.396,
@@ -18284,7 +18284,7 @@
      }
     ],
     "horizonBasis": "SE(slope) ~ T^-1.5 at constant logging cadence; assumes homogeneous residual variance and linear fade. Planning figure, not a measurement.",
-    "note": "M25/M56/M170/M395. Temperature- and HV-current-density-adjusted (partial, M170) V-regression resistance trend. Under the published specification the 95 % day-cluster interval lies above zero (lower endpoint 0.078 mΩ/month, upper endpoint 2.87 mΩ/month); seed 42 is the published seed and the lower endpoint is below zero in 0 of 9 pre-listed seeds; this depends on the bootstrap seed at that scale and on the cadence and temperature handling (3 of 7 cadence specifications span zero); a fade trend is not established in this window and no fade rate is claimed. HV-current logging density, which changed mid-corpus with the PID configuration and biases this load-excited proxy upward, enters the trend as two covariates (M170); the adjustment is partial. HV-current-density adjustment (M170) is partial: across 7 cadence-handling specifications the slope ranges from 0.173 to 1.861 mΩ/month and not every 95% interval spans zero (the published specification is S1); no fade rate is claimed. In the reference draw, emulated slow-cadence thinning (each column thinned independently, which also alters the I-V co-timing; not attributed to sampling density) lowers the proxy by 1.6-1.8 mΩ on the 78 fast-regime drives that keep a proxy and removes it from 29 of 107 fast-regime drives; across 41 slow-pool configurations (11 coupled draws and seeds, M532; 30 single-factor and pool-size runs of 20, 40 or 80 slow drives, M534) the era-mean lowering spans 0.9-2.3 mΩ (fast1) and 0.8-3.6 mΩ (fast2) (min / max across configurations, descriptive, not an interval), the paired interval includes zero in 8 of 82 era configurations (fast1 4, fast2 4), and the spread cannot be apportioned between the pool draw and the seeds (standard-deviation ratio 1.4 and 0.9, not resolved at 10 replicates per arm), computed on the previous basis (274 clean drives) (emulated sampling sensitivity, not a causal cadence effect; M393 study on 274 clean drives, stale: the clean-drive count is now 372). Absolute level is a load-excited in-drive proxy, NOT relaxed-OCV resistance, and is available on only a selected subset of drives - use for trend, never as an absolute SOH measurement.",
+    "note": "M25/M56/M170/M395. Temperature- and HV-current-density-adjusted (partial, M170) V-regression resistance trend. Under the published specification the 95 % day-cluster interval lies above zero (lower endpoint 0.078 mΩ/month, upper endpoint 2.87 mΩ/month); seed 42 is the published seed and the lower endpoint is below zero in 0 of 9 pre-listed seeds; this depends on the bootstrap seed at that scale and on the cadence and temperature handling (3 of 7 cadence specifications span zero); a fade trend is not established in this window and no fade rate is claimed. HV-current logging density, which changed mid-corpus with the PID configuration and biases this load-excited proxy upward, enters the trend as two covariates (M170); the adjustment is partial. HV-current-density adjustment is partial: across 7 cadence-handling specifications the slope ranges from 0.173 to 1.861 mΩ/month and not every 95% interval spans zero (the published specification is S1); no fade rate is claimed. In the reference draw, emulated slow-cadence thinning (each column thinned independently, which also alters the I-V co-timing; not attributed to sampling density) lowers the proxy by 1.6-1.8 mΩ on the 78 fast-regime drives that keep a proxy and removes it from 29 of 107 fast-regime drives; across 41 slow-pool configurations (11 coupled draws and seeds, M532; 30 single-factor and pool-size runs of 20, 40 or 80 slow drives, M534) the era-mean lowering spans 0.9-2.3 mΩ (fast1) and 0.8-3.6 mΩ (fast2) (min / max across configurations, descriptive, not an interval), the paired interval includes zero in 8 of 82 era configurations (fast1 4, fast2 4), and the spread cannot be apportioned between the pool draw and the seeds (standard-deviation ratio 1.4 and 0.9, not resolved at 10 replicates per arm), computed on the previous basis (274 clean drives) (emulated sampling sensitivity, not a causal cadence effect; M393 study on 274 clean drives, stale: the clean-drive count is now 372). Absolute level is a load-excited in-drive proxy, NOT relaxed-OCV resistance, and is available on only a selected subset of drives - use for trend, never as an absolute SOH measurement.",
     "cadenceCovariates": {
      "method": "M723",
      "spec": "analyses/M723_spec.md",
@@ -57277,7 +57277,7 @@
     "note": "declared planning thresholds, not validated"
    },
    "label": "model-derived hazards, detector-derived events (M231); out-of-time evaluation of the frozen design reproduced on the basis drives from raw/ = sha256-verified originals (M366); not M299-reproducible; intervals conditional on the fitted basis model",
-   "reading": "Out-of-time evaluation of the frozen design (audit F08): the model is fit once on the basis drives and applied unchanged to the later drives; no later row enters knots, scale or coefficients. Events are detector-derived (M231), hazards are model-derived; intervals are conditional on the fitted basis model and rest on few day clusters, so a non-detection is not equivalence. The thresholds are declared planning choices, not validated.",
+   "reading": "Out-of-time evaluation of the frozen design (audit F08): the model is fit once on the basis drives and applied unchanged to the later drives; no later row enters knots, scale or coefficients. Events are detector-derived, hazards are model-derived; intervals are conditional on the fitted basis model and rest on few day clusters, so a non-detection is not equivalence. The thresholds are declared planning choices, not validated.",
    "start": {
     "basis": {
      "nDrives": 476,
@@ -59447,7 +59447,7 @@
     "excessPpMax": 10.0,
     "note": "declared planning thresholds, not validated"
    },
-   "reading": "Rolling-origin evaluation of the declared M119-v2 pipeline design (the design was selected on the full data; out-of-time for estimation only, not prospective): at each origin the design is fit on the past only (spline knots, scale and baselines learned on the training rows) and applied unchanged to the next 28 calendar days, with a one-day embargo. Events are detector-derived (M231), hazards are model-derived; intervals are conditional on each fold's fitted model and rest on few day clusters. The verdict rules are declared planning thresholds, not validated; a flag is not a refit decision and a non-detection is not equivalence.",
+   "reading": "Rolling-origin evaluation of the declared M119-v2 pipeline design (the design was selected on the full data; out-of-time for estimation only, not prospective): at each origin the design is fit on the past only (spline knots, scale and baselines learned on the training rows) and applied unchanged to the next 28 calendar days, with a one-day embargo. Events are detector-derived, hazards are model-derived; intervals are conditional on each fold's fitted model and rest on few day clusters. The verdict rules are declared planning thresholds, not validated; a flag is not a refit decision and a non-detection is not equivalence.",
    "start": {
     "verdict": "degradation flagged at origin(s) 2 (planning thresholds; a flag for Director review, not a refit decision)",
     "notes": [
@@ -100562,8 +100562,8 @@
   "replaces": "High-speed engine-on discharge (80-120 km/h) [legacy row]",
   "factor": "High-speed engine-on discharge (80-120 km/h)",
   "severity": "INFO",
-  "status": "REFRAMED (M41)",
-  "detail": "M41 (2026-07-17) reframing: NOT generator saturation. Engine-on discharge share in the 80-120 km/h band is reproducible across the full logged window -- mean 48.3% of band time, range 13.1-79.4%, n=129 M14-valid drives (>=120 s band time) of 948 -- but decomposes into 54.2% transient power blending (|dv/dt|>=0.5 km/h/s or >30 A; p25-p75 41.3-67.3%) and 45.8% steady low-current discharge / generator load-point quantization. During these discharge seconds the calculated engine load averages 40.0% [39.2, 41.0] (p95 about 51%). In engine-on charging seconds it averages 40.0% (p95 about 49%); the difference of the means is 0.06 points [-0.20, 0.41]; no difference of the means is resolved (day-clustered 95% intervals; both arms are resampled by the same days; 129 drives, 61 days). 95% of these discharge seconds are at or below about 51%; the saturation screen requires more than 85%. Sustained-saturation gate (load>85% AND >30 A, >=5 s): 0.0 s across all 948 drives (0 affected, 934-drive PID coverage) -- a null result. Transient dual-channel peaks remain real and confirmed (the peak charge current is listed on the Records tab). Battery cycling at high speed is consistent with a control strategy; generator reserve is not logged."
+  "status": "REFRAMED",
+  "detail": "NOT generator saturation. Engine-on discharge share in the 80-120 km/h band is reproducible across the full logged window -- mean 48.3% of band time, range 13.1-79.4%, n=129 M14-valid drives (>=120 s band time) of 948 -- but decomposes into 54.2% transient power blending (|dv/dt|>=0.5 km/h/s or >30 A; p25-p75 41.3-67.3%) and 45.8% steady low-current discharge / generator load-point quantization. During these discharge seconds the calculated engine load averages 40.0% [39.2, 41.0] (p95 about 51%). In engine-on charging seconds it averages 40.0% (p95 about 49%); the difference of the means is 0.06 points [-0.20, 0.41]; no difference of the means is resolved (day-clustered 95% intervals; both arms are resampled by the same days; 129 drives, 61 days). 95% of these discharge seconds are at or below about 51%; the saturation screen requires more than 85%. Sustained-saturation gate (load>85% AND >30 A, >=5 s): 0.0 s across all 948 drives (0 affected, 934-drive PID coverage) -- a null result. Transient dual-channel peaks remain real and confirmed (the peak charge current is listed on the Records tab). Battery cycling at high speed is consistent with a control strategy; generator reserve is not logged."
  },
  "eligibility": {
   "totalRows": 948,
@@ -100595,7 +100595,7 @@
     "note": "condition-gated; never a 194-drive comparison"
    },
    {
-    "family": "EV traction census (M53)",
+    "family": "EV traction census",
     "n": 800,
     "days": 176,
     "km": 12535.2,
@@ -100619,7 +100619,7 @@
     "note": "selected: needs both rest and load reference samples"
    },
    {
-    "family": "Cell-spread trend (M19)",
+    "family": "Cell-spread trend",
     "n": 888,
     "days": 172,
     "km": 12620.6,
@@ -100735,7 +100735,7 @@
    "nDays": 172,
    "windowMonths": 7.46,
    "primaryEstimator": "clusterRobustOLS",
-   "headlineEstimatorRule": "fixed: clusterRobustOLS (M614)",
+   "headlineEstimatorRule": "fixed: clusterRobustOLS",
    "headlineVsMixed": 0.237,
    "tostEstimatorBasis": "clusterRobustOLS",
    "tostSlopeUsed": 1.3972,
@@ -100892,7 +100892,7 @@
    "nDays": 142,
    "windowMonths": 7.46,
    "primaryEstimator": "clusterRobustOLS",
-   "headlineEstimatorRule": "fixed: clusterRobustOLS (M614)",
+   "headlineEstimatorRule": "fixed: clusterRobustOLS",
    "headlineVsMixed": 0.268,
    "tostEstimatorBasis": "clusterRobustOLS",
    "tostSlopeUsed": 1.5338,
@@ -101331,7 +101331,7 @@
   "note": "Generated live by determinism_check.py on the current 948-drive master. postprocess_master() is run twice from scratch; the ML16 ensemble (KMeans k=3 n_init=20, IsolationForest 500 trees contamination 0.06, LOF n_neighbors=15, MAD gates) is seeded (random_state=42), so the two runs are bit-identical and the canonical exclusion reproduces exactly by file identity. Validity is conditional on packageVersions. See reproducibilityScope for what this proof does and does not cover.",
   "harness": "ml16_determinism_check",
   "scopeLabel": "ML16 ensemble-outlier labelling stage only (postprocess_master -> ens_* columns). Not a whole-pipeline determinism proof; see reproducibilityScope for what is not covered.",
-  "releaseTest": "release_check.py (M284) covers clean-environment front-end rebuild, validation and derived-artefact consistency; a raw-CSV -> drive_master rebuild in a clean environment remains OPEN."
+  "releaseTest": "release_check.py covers clean-environment front-end rebuild, validation and derived-artefact consistency; a raw-CSV -> drive_master rebuild in a clean environment remains OPEN."
  },
  "gpsAltitudeCoverage": {
   "nFiles": 55,
@@ -101424,7 +101424,7 @@
      "days": 176,
      "km": 12701.3
     },
-    "metricFamily": "Cell-spread trend (M19)",
+    "metricFamily": "Cell-spread trend",
     "metricEligible": {
      "n": 888,
      "days": 172,
@@ -146922,7 +146922,7 @@
      "energy Monte Carlo",
      "cross-vehicle comparison"
     ],
-    "sensitivity": "Scales the legacy-basis quantities listed in usedBy (GTC / FCE / C-rate of the legacy master columns and the energy Monte Carlo scale inversely with it). The headline GTC, FCE and C-rate (M415) and the threshold scenario blocks (M1007) are on the rated 5.0 Ah reference (CAP_AH_RATED, exposureBasis) and do not scale with this constant; %, A, mV, mOhm and degC outputs are invariant.",
+    "sensitivity": "Scales the legacy-basis quantities listed in usedBy (GTC / FCE / C-rate of the legacy master columns and the energy Monte Carlo scale inversely with it). The headline GTC, FCE and C-rate and the threshold scenario blocks are on the rated 5.0 Ah reference (CAP_AH_RATED, exposureBasis) and do not scale with this constant; %, A, mV, mOhm and degC outputs are invariant.",
     "band": null
    },
    {
@@ -147196,7 +147196,7 @@
     "unit": "drives",
     "klass": "policy",
     "verified": false,
-    "source": "declared front-end gate (M284); cohort disabled below this count, never silently replaced by all-data",
+    "source": "declared front-end gate; cohort disabled below this count, never silently replaced by all-data",
     "usedBy": [
      "cohort selector availability"
     ],
@@ -351232,9 +351232,9 @@
    "Highway (n=6) and mixed-highway (n=19) drive-type splits are thin, fuel-instrumented samples; read as indicative, not settled.",
    "The generator→traction path has no logged PID anywhere in the corpus (§20 identifiability gap): every number in this section is a model-derived allocation, never a direct measurement.",
    "217 g/kWh (Nissan TR No.89) is a floor/optimum for the BSFC surface, never a flat conversion factor; TR No.90 (a different, 50%-efficiency concept engine) is corroborating context only, never a calibration input.",
-   "The Path A (road-load) vs Path B (fuel/BSFC) cross-validation stands at its 82-drive fuel subset (all 82 are in the current corpus). Its generator statistics are sign-invariant: Path B generator energy is fuel-derived and therefore unchanged by the M265 battery-current fix — verified by re-running the corrected engine on the same 82 drives (E_gen 15.74→15.74 kWh/100 km, ratio median 1.177 and the correlation all identical, M280) — so the M265 fix did not change them (the figures are on the 82-drive recovered file, pre-M366 basis; see the crossval label). It is NOT expanded to the full clean subset because Path A's road-load coefficients (m, C_rr, C_dA, η_dt) were not preserved and re-introducing them would be assumption, not measurement. (As a by-product, the sign fix moved Path B distance-weighted traction 23.19→18.00 kWh/100 km, closer to the Path A road-load traction 17.45; Path A and Path B share priors, so this is not an independent check of M265.) The sensitivity table, the simultaneity table and the speed-binned traction split were recomputed on the live corpus at ingestion on raw/ = sha256-verified originals (M366) as descriptive point values with no interval (see the refreshed-blocks line). The headline corpus figures and the drive-type split are current; the RPM empirical-grounding OPT-band occupancy of the earlier one-off 410-drive pass (M281) is superseded by the live rpmOptBand (M525).",
-   "The per-second 'engine-state simultaneity by drive type' sub-analysis was rebuilt (M282) from recon_engine.central_estimate_v2_persample at the M265 battery-current sign convention and recomputed on the live corpus at ingestion on raw/ = sha256-verified originals; its lost classification code was reconstructed and checked by the per-drive persample→aggregate energy identity (exact). The sign convention inverted the earlier (sign-flipped) reading: most urban engine-on time is classified as charge-and-drive or fully banked, not battery-assisting (point shares, no interval). It covers the fuel-instrumented drives only (engine-on seconds; engine-off EV driving excluded by construction), §4a's M41/M42 decomposition of the high-speed gen+battery-discharge state reports no event on the declared saturation screen; generator reserve is not logged (not tested here).",
-   "The per-second ‘supply split by vehicle speed’ sub-analysis was rebuilt (M255) from recon_engine.py’s per-drive reconstruction (central_estimate_v2_persample, a copy of the aggregate formula that additionally exposes per-second arrays) and recomputed on the live corpus at ingestion on raw/ = sha256-verified originals (M366). Before the speed-binned output was used, the per-drive sums were checked against fuel_recon_master.csv’s figures to <0.01 kWh/100km; the number of drives checked and matched is stated in the speed-split text above (script-written, from the M373 run). The 120+ bin is thin; read as indicative."
+   "The Path A (road-load) vs Path B (fuel/BSFC) cross-validation stands at its 82-drive fuel subset (all 82 are in the current corpus). Its generator statistics are sign-invariant: Path B generator energy is fuel-derived and therefore unchanged by the M265 battery-current fix — verified by re-running the corrected engine on the same 82 drives (E_gen 15.74→15.74 kWh/100 km, ratio median 1.177 and the correlation all identical, M280) — so the M265 fix did not change them (the figures are on the 82-drive recovered file, pre-M366 basis; see the crossval label). It is NOT expanded to the full clean subset because Path A's road-load coefficients (m, C_rr, C_dA, η_dt) were not preserved and re-introducing them would be assumption, not measurement. (As a by-product, the sign fix moved Path B distance-weighted traction 23.19→18.00 kWh/100 km, closer to the Path A road-load traction 17.45; Path A and Path B share priors, so this is not an independent check of M265.) The sensitivity table, the simultaneity table and the speed-binned traction split were recomputed on the live corpus at ingestion on raw/ = sha256-verified originals (M366) as descriptive point values with no interval (see the refreshed-blocks line). The headline corpus figures and the drive-type split are current; the RPM empirical-grounding OPT-band occupancy of the earlier one-off 410-drive pass is superseded by the live rpmOptBand.",
+   "The per-second 'engine-state simultaneity by drive type' sub-analysis was rebuilt from recon_engine.central_estimate_v2_persample at the M265 battery-current sign convention and recomputed on the live corpus at ingestion on raw/ = sha256-verified originals; its lost classification code was reconstructed and checked by the per-drive persample→aggregate energy identity (exact). The sign convention inverted the earlier (sign-flipped) reading: most urban engine-on time is classified as charge-and-drive or fully banked, not battery-assisting (point shares, no interval). It covers the fuel-instrumented drives only (engine-on seconds; engine-off EV driving excluded by construction), §4a's M41/M42 decomposition of the high-speed gen+battery-discharge state reports no event on the declared saturation screen; generator reserve is not logged (not tested here).",
+   "The per-second ‘supply split by vehicle speed’ sub-analysis was rebuilt from recon_engine.py’s per-drive reconstruction (central_estimate_v2_persample, a copy of the aggregate formula that additionally exposes per-second arrays) and recomputed on the live corpus at ingestion on raw/ = sha256-verified originals (M366). Before the speed-binned output was used, the per-drive sums were checked against fuel_recon_master.csv’s figures to <0.01 kWh/100km; the number of drives checked and matched is stated in the speed-split text above (script-written, from the M373 run). The 120+ bin is thin; read as indicative."
   ],
   "sources": {
    "tr89": "Nissan Technical Review No.89 (2023) — 217 g/kWh BSFC floor, engine architecture.",
@@ -364491,7 +364491,7 @@
    "products": "Four elevation products classify the same stretches; the bracket is their minimum and maximum, not an interval. Classes where another product lies outside the FABDEM interval: -3 to -1 pp, -1 to 1 pp, 1 to 3 pp; stable across products: below -3 pp, above 3 pp. GLO-30 is FABDEM's base (not independent), and FABDEM is the most central product: random DEM noise moves share out of the -1 to 1 pp class, so the bracket is not symmetric.",
    "labels": "Estimated DEM step grade (inter-product DEM error only, assumption-conditional, common-mode error not identified; not the error against the road grade). Not per-stretch labels: the class of a stretch differs between FABDEM and NASADEM on 15.6 % and AW3D30 on 14.6 % of the stretches.",
    "excluded": "27 stretches (0.22 %) with an estimated grade beyond 8 pp (15 steeper than -8, 12 steeper than +8) are excluded as likely bridges, cuttings or position artefacts; the outer classes therefore cover 3 to 8 pp.",
-   "locked": "Regeneration, apparent KE recovery, fuel and traction energy by grade class are not shown here: they are a separate analysis (M768) that needs its own review before display.",
+   "locked": "Regeneration, apparent KE recovery, fuel and traction energy by grade class are not shown here: they are a separate analysis that needs its own review before display.",
    "plain": {
     "what": "How much of the driving we can place on the map goes downhill, uphill or on the level. Each short stretch of road (300 to 900 m) is given an estimated slope from one public elevation map (FABDEM); the bar splits all 12,083 stretches into five slope groups.",
     "slope": "Slope is metres of rise per 100 m driven (1 % = 1 m per 100 m). Gentle means 1 to 3 %, steep means more than 3 %.",
@@ -429804,7 +429804,7 @@
   },
   "referenceOfRecord": "published master/arrays (drive_master.csv MD5 in meta/rawManifest); the rebuild is a provenance-sensitivity analysis, not a correction",
   "disclosure": "raw/ holds the sha256-verified originals: the 333 lower-precision re-exports among the 948 canonical files were replaced by them (M366, owner decision 2026-10-04), so 948/948 canonical files match raw_manifest.json; the removed re-exports are archived outside the repo with their sha256 list. 1480 of 1485 CI-checkable estimates remain inside their previous 95% CIs after the replacement; the 5 outside are all FUEL-12 (Fuel tab; M366 headline gate); drive_master.csv is unchanged. ML/refit columns still drift on a clean-room refit (open item), the clean-room raw-to-master rebuild therefore remains open; the originals' inventory is originals_manifest.json (a second sha256-manifested archive, not the archive of record).",
-  "sensitivityStatement": "Before M366, a provenance-sensitivity rebuild from the lower-precision re-exports changed the cell-spread slope (sign and magnitude); the difference arose only in the files that were re-exports and could not be separated from calendar month. raw/ now holds the sha256-verified originals; the no-new-drive control build (M366) shows no change in degradationTrends. The earlier rebuild result is kept as history in analyses/F03, not as a finding.",
+  "sensitivityStatement": "Before M366, a provenance-sensitivity rebuild from the lower-precision re-exports changed the cell-spread slope (sign and magnitude); the difference arose only in the files that were re-exports and could not be separated from calendar month. raw/ now holds the sha256-verified originals; the no-new-drive control build shows no change in degradationTrends. The earlier rebuild result is kept as history in analyses/F03, not as a finding.",
   "wording": [
    "state the cell-spread trend status from its released interval (degradationTrends.cellSpread.clusterRobustOLS.ci95) over the 7.46-month window: 'trend not resolved' only when the interval includes zero, 'a positive/negative conditional slope' when it excludes zero; equivalence not established; never 'no degradation' and never a capacity or SOH change (M427, audit F01)",
    "provenance sensitivity, never 'correction' or 'error'",

@@ -146,7 +146,7 @@ def build(res, pin=SRC_SHA, rel=SRC_REL):
                 ", ".join(dep) if dep else "none", ", ".join(stable) if stable else "none"),
             "labels": "Estimated DEM step grade (inter-product DEM error only, assumption-conditional, common-mode error not identified; not the error against the road grade). Not per-stretch labels: the class of a stretch differs between FABDEM and NASADEM on %s %% and AW3D30 on %s %% of the stretches." % (r1(mis["N"]), r1(mis["A"])),
             "excluded": "%d stretches (%s %%) with an estimated grade beyond 8 pp (%d steeper than -8, %d steeper than +8) are excluded as likely bridges, cuttings or position artefacts; the outer classes therefore cover 3 to 8 pp." % (exc["n_steps"], r2(exc["share_of_steps_after_masks_pct"]), exc["below_minus_8"], exc["above_8"]),
-            "locked": "Regeneration, apparent KE recovery, fuel and traction energy by grade class are not shown here: they are a separate analysis (M768) that needs its own review before display.",
+            "locked": "Regeneration, apparent KE recovery, fuel and traction energy by grade class are not shown here: they are a separate analysis that needs its own review before display.",
             "plain": {
                 "what": "How much of the driving we can place on the map goes downhill, uphill or on the level. Each short stretch of road (300 to 900 m) is given an estimated slope from one public elevation map (FABDEM); the bar splits all %s stretches into five slope groups." % format(n_all, ","),
                 "slope": "Slope is metres of rise per 100 m driven (1 % = 1 m per 100 m). Gentle means 1 to 3 %, steep means more than 3 %.",
