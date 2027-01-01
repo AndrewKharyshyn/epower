@@ -1,7 +1,7 @@
 Plan and order of work: `docs/next_steps_plan.md` (2026-12-26).
 - [OPEN, from M977] Plainer wording, later parts: other tabs, payload-generated text, methodology blocks. M981 did 15 sentences and the codes and hashes on other tabs, and bound the typed 'about 38% engine load' to `S.highSpeedEngineLoad`; left: milestone codes inside payload-generated text and the frozen `summary_config.json` texts.
 - [WAITS, from M979] Isolated coolant / oil excursion rule is HELD (owner 2026-12-21: leave in range, flag only). The rule is frozen as written in `analyses/M979b_excursion_rule_held.md`; test it read-only on winter drives logged after 2026-12-26, then ask the owner.
-- [CLOSED, M1010] -36 C (coolant 6, oil 4 samples; short dropouts, inside the bounds) stays under the owner's 2026-12-21 rule (keep and flag; the held excursion rule covers it); the 3 fuel-rail -40 C samples (one file, 2026-12-11) are read by no calculation. No change.
+- [CLOSED, M1011] -36 C (coolant 6, oil 4 samples; short dropouts, inside the bounds) stays under the owner's 2026-12-21 rule (keep and flag; the held excursion rule covers it); the 3 fuel-rail -40 C samples (one file, 2026-12-11) are read by no calculation. No change.
 # Open items and the next-ingestion checklist (written 2026-11-16, after M705)
 
 - [CLOSED, M970] Daily-profile stability index now counts each bootstrap day once.
@@ -11,13 +11,13 @@ Plan and order of work: `docs/next_steps_plan.md` (2026-12-26).
 - [CLOSED, M980] `_daily_fingerprints` reported 0 engine starts for a drive the frame loader does not serve: such a drive now stops the build, and a drive without rpm has a missing count (no value changed).
 - [OPEN, from M961] Not changed because each defines a column or a method: heat-soak fits keep the naive local gap (M904); isolated speed spikes.
 - [CLOSED, M980] `socBandReset` treats drives as independent: day-clustered and highway-interval limits, docstring without typed statistics, midnight wrap of `time_end`. The longest 130+ km/h run now ends at a time step above 5 s (no value changed). Missing rpm: excluded from the older regeneration charts; the master columns keep their rule and `energyPath.rpmUnknown` states the size.
-- [CLOSED, M1010] Older regeneration charts forming a speed difference across missing seconds: already fixed by M1004 (A13, adjacent 1 s rows only).
+- [CLOSED, M1011] Older regeneration charts forming a speed difference across missing seconds: already fixed by M1004 (A13, adjacent 1 s rows only).
 - [WAITS, from M980] `tools/scenario_frame.py:190` counts a drive without rpm the same way as the old start counters. The file is pinned by the scenario freeze: change it only after the predictions are scored.
 - [CLOSED, M981] `nBelow` / `nAbove` (M961) are in `cohort_arrays.json` only; no chart of the shipped dashboard reads that file, so none drops these values. The companion generator `build_seasonal_dashboard.py` now prints both counts with "not drawn".
 - [CLOSED, M981] Highway vs city, High-Speed Power Blending: the paragraph "three signs argue against saturation" is replaced by the bound load comparison (Director decision, `analyses/M981_spec.md`).
-- [CLOSED, M1010] Supersession note added to the dated M41 record dischargeDecomp (record kept as written).
+- [CLOSED, M1011] Supersession note added to the dated M41 record dischargeDecomp (record kept as written).
 - [CLOSED, M961] The 14 master drives without battery energy: 10 drives of 2026-05-11 to 05-15 have no usable pack current (absent; 2 samples in one); 2 of 2026-08-13 were already explained; 2 highway drives of 2026-08-16 logged no BMS PID at all.
-- [CLOSED, M1010] M956 leftovers: hashes moved to hover titles (M981); test_crate_axes.js in CI (M961); the pack/probe offsets on Health and Conclusions are bound to computed S.* values and name what they compare.
+- [CLOSED, M1011] M956 leftovers: hashes moved to hover titles (M981); test_crate_axes.js in CI (M961); the pack/probe offsets on Health and Conclusions are bound to computed S.* values and name what they compare.
 
 Owner decision (Andrii, 2026-11-16, chat): the remaining backlog items continue **with the next ingestion**. This file is the hand-over for a fresh session. Disk is ground truth: verify against `STATE.md`, the CHANGELOG head and `git log` before acting. Numbers here are pointers; every figure comes from a script-written JSON.
 
@@ -151,7 +151,7 @@ Dropped by the owner 2026-12-22: stripping milestone sentences from the Sessions
 - [CLOSED, M998] `regressionModel` display caveat: the displayed regression carries the logger-cadence caveat since M998. Still open: a density-stable first-start definition before any thesis use of the first-start statistic.
 - [OPEN] M852 All-year model: Director escalation on the legacy comparison (new GTC per year about 1,724 vs the legacy band 1,842 to 1,980; payload only), season pooling (F1'; testable at two supported months per season), cloud day-level grade and load factors (no series on disk). No years-of-life output (M114 / M653). The registered sensitivities were EXECUTED in M853 [CLOSED part].
 - [OPEN] Display steps waiting for a rendered-text check: M868 (`powerPeakTemperature` bracket), M869 (event-detector family brackets); the M864 p95 bracket is displayed since M866. M873 25 A screen: any display or threshold use needs a new spec.
-- [OPEN] M876: the displayed sentence 'P(stop) rises with SoC' was loose: DONE (M981); the `nStartsRaw` - `nStartEvents` - `nExcludedFromTraining` residual (19 natively) is a documentation item. M817 batteryVsAmbient wording: fixed (M1010) [was: 'pack-mean (4-sensor)'.
+- [OPEN] M876: the displayed sentence 'P(stop) rises with SoC' was loose: DONE (M981); the `nStartsRaw` - `nStartEvents` - `nExcludedFromTraining` residual (19 natively) is a documentation item. M817 batteryVsAmbient wording: fixed (M1011) [was: 'pack-mean (4-sensor)'.
 - [OPEN] Heat-soak: the definition text of the retained fraction (the 24 h+ medians are negative by definition: residual excess below ambient; it must not read as 'heat retained'); F4 `pm_peak` / `pm_min` diagnostic was done in M815 [CLOSED].
 - [CHECK] Scenario gate wording: the M832 entry says the payload `scenarioGates.supportStatus` wording still says the pass is not credited; the key lives at `exposureScenarios.supportStatus` (path verified 2026-12-14, wording not read); if confirmed, align it at the next `scenario_refresh` with a Director wording review (M832 ruling stays: restricted S1 credit at the 796-drive master only; cold outputs NOT SUPPORTED).
 - [OPEN] `cloudCrossChecks`: X1, X2 and X4 were refreshed to 796 drives in M840; X3 was re-specified in M842 (stage `thermal_forcing`, permanent 717 control). The older 'stays carried at 717' lines are [CLOSED]; what remains is the M842 read in 0.1.5.
@@ -251,7 +251,7 @@ Recovered from memory notes retired on 2026-11-30 (copies: `<Investigation>/repo
 - M776 cloud monthly-coverage snapshot is refreshed at the next ingestion via `tools/cloud_monthly_coverage.py` with `XT_CLOUD_STORE` set to `<Investigation>/mynissan_store`.
 - Older follow-up lists (M392 power study and carry-forward pooling, M467-M475 day-clustered GTR ratio CI and null `eta_eng` on 30 drives, M427 Wave B leftovers) were not re-verified; check the CHANGELOG entries before treating any as open.
 
-- M817: DONE (M837): the `batteryVsAmbientPeakConvention` block is a builder stage (`peak_convention_payload`), recomputed at every ingestion on the live master; the payload methodology text of `batteryVsAmbient` (`compute_summary_arrays.py` ~18615, wording fixed in M1010.
+- M817: DONE (M837): the `batteryVsAmbientPeakConvention` block is a builder stage (`peak_convention_payload`), recomputed at every ingestion on the live master; the payload methodology text of `batteryVsAmbient` (`compute_summary_arrays.py` ~18615, wording fixed in M1011.
 
 M825 (2026-12-01): `bmsRegenState` (merged MF + Wave E, Part B) is built and spliced but NOT DISPLAYED. At the next ingestion the stage `bms_regen_state` refreshes it (needs `regen_v2`); then read `bmsRegenState.eraStratum.*.partB.byTempBin` for cells with `bothSupported` (the new cold drives should fill the 0-10 C and below-0 C bins), run a targeted blind audit on those cells, and ask the Director to rule on the rendered text (row inside the M779 section, one era x stratum at a time, no difference drawn) before any display edit. The census check (`census.*.matchesFrozen`) must stay true; if the plateau or step differs the block stops and the Director rules.
 
