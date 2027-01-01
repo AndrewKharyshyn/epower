@@ -154,7 +154,7 @@ One pre-registered spec set and audit round (blind audit, Director). Split into 
 | D5, D6 | State at scoring that post-freeze drives already feed displayed resistance and hazard fits | done (M1016: stated on the Methods tab) |
 | M495 | One-shot held-out look (decision 1), after the above is frozen | done (M1022): run once; not established on both sides |
 | A1 | Buffer by time scale (1 s to 30 min) and required buffer size; uses the torque decoder | done (M1023): computed and audited; verdict not established (fast stratum below floor); dashboard card not built |
-| A2 | Resistance map from the circuit model (secondary) | todo |
+| A2 | Resistance map from the circuit model (secondary) | done (M1020 registration, M1026 map): descriptive, not for display |
 | A3 | Censored (Tobit) input-limit map and utilisation by temperature (M998-16); BMS limits as a smooth map in coldest probe and SoC; register values, never delivered power | todo |
 | A4 | Uncertainty displays: monthly closure residuals (N08), weeks and timing flags on the power map (N09), paired resistance estimates (M998-14), spread step/cadence sensitivity (M998-15) | todo |
 | A5 | Within-trip temperature hours with an unknown row (M998-17) | todo |
