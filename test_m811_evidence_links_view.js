@@ -3,6 +3,8 @@
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
+// M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
+// M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1012: pins re-pinned (audit 2026-12-31 wording corrections and corrected peak table); old pins are the ones that pass on the origin/main build.
 // M1012: pins re-pinned (audit 2026-12-31 wording corrections and corrected peak table); old pins are the ones that pass on the origin/main build.
 // M1012: pins re-pinned (audit 2026-12-31 wording corrections and corrected peak table); old pins are the ones that pass on the origin/main build.
@@ -97,18 +99,18 @@ const PIN_OTHER = {
   "compare": "03c0232e78381760aa0e4b5ef6cb2bf09293634139164393a643b341fe5063a7"
  },
  "highway vs city": {
-  "all": "ae11f05e62dcc17d1211462da564d9592ce0d6bdfebd827c3326fe1620911d38",
-  "warm": "9c1b8be9503d46b5aba8128afc0690c54bba0616abb458d6e871121b5c577195",
-  "shoulder": "d57de61d7edcb2a507b25bfb365622e59087024003db4ac28ee070bfafcd5280",
-  "cold": "fe78377849118b6e0e49d719da4f238aa8a4a7a494912134e9254f0ab5fc8047",
-  "compare": "05308be864c8f8169bec68ad09cbf8de485fd1218b2ba346cbd9ab549eabf314"
+  "all": "63371e92118e9fe14447ccc2ba8f1ec01fe60b5e53b1f49d8fe0a1ffeed7d8c4",
+  "warm": "de016664635953bf2b4cc73ba79bf11e008b3fb4b04a49fb5ec333f7f8b45a34",
+  "shoulder": "a8fe018072bfe6ba97aeccda0ba60d30f3bdce3e723435de50d50b8152780908",
+  "cold": "3a8909cb6a291fdb83a13699d6ae901c10d192366d81b5f2342d5da468ad604d",
+  "compare": "f612c1c8339e75b7800ce61ec0fe7acacbb4cd9511e27835501535755a107625"
  },
  "thermal": {
-  "all": "124c34ae2129a83d8d2b20496e357e6a81c6e72d638cf37fb917cf3f54b8e26d",
-  "warm": "f0594efdd73a63c25651e8e0d195989ef9de8b0562ca56ed369632c7b4176765",
-  "shoulder": "f0594efdd73a63c25651e8e0d195989ef9de8b0562ca56ed369632c7b4176765",
-  "cold": "1636a37f2dbf73335a282ec961c191b7b8496347466308ddd184a5dc96cc0762",
-  "compare": "80f3f240f8d000fc8c4260a0495e8546dfdcfe9e8b240970aa7ff3424bb72ec8"
+  "all": "1310a9f8c1f7a99557d468dd483615ada228f0dc47b11839eeb97a7a538c2bf7",
+  "warm": "0f23770a12532e6ce8239fce071a020bce89dcd9c5ec1949cd0bb72e7a4b650e",
+  "shoulder": "0f23770a12532e6ce8239fce071a020bce89dcd9c5ec1949cd0bb72e7a4b650e",
+  "cold": "b0ea615c67592b94df8a16ed5a4390448af7c84fbd34167141bafe526224b4e3",
+  "compare": "82985dd2cadd1bbc0d27237ae674f05a334d6fe5f9fb3ec22b374cc829c08f8b"
  },
  "records": {
   "all": "eb990be8231558fca8464967fc3ed31c3460d8e41e231968a4a6683e2de70d81",
