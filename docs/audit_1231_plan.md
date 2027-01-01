@@ -139,9 +139,9 @@ Done when: every High row of report section 5 is gone from the rendered page and
 
 | Item | Content | Status |
 |---|---|---|
-| R1 | Onset trigger definition: the blind reproduction counts 10,283 onsets against 10,257 (supported share agrees, 72.7 %); find the 26-onset difference and write the definition into the payload | todo |
-| R2 | Derive the highway SoC band direction words from the sign of the differences (they are fixed text; 23 highway drives, no interval) | todo |
-| R3 | Evidence ledger is built before the ladder refresh in an ingestion, so it can go stale: order the stages and test it | todo |
+| R1 | Onset trigger definition: the blind reproduction counts 10,283 onsets against 10,257 (supported share agrees, 72.7 %); find the 26-onset difference and write the definition into the payload | done (M1015): detector agrees on every drive (10,283); the published set is canonical-clean drives with distance and class, which leaves out 24 starts (excluded drives) and 2 (no distance or class) |
+| R2 | Derive the highway SoC band direction words from the sign of the differences (they are fixed text; 23 highway drives, no interval) | done (M1015) |
+| R3 | Evidence ledger is built before the ladder refresh in an ingestion, so it can go stale: order the stages and test it | done (M1015): CI test compares the ledger with the model block, so a stale ledger fails whatever the stage order |
 
 ## M1012: registrations first (freeze before winter data are seen; hard date 2027-02-11), then new analyses
 One pre-registered spec set and audit round (blind audit, Director). Split into two PRs only if the registrations would miss February.
