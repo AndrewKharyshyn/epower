@@ -1,0 +1,152 @@
+{
+ "claim": "M1020 s1 applied to the M948 source list gives the per-drive R0, eligibility and map in M1020_dev_drives.csv / M1020_freeze.json; score mode behaves on synthetic input",
+ "reproduced": {
+  "n_drives": 447,
+  "n_days": 155,
+  "estimate_name": "map coefficient of 1000/T_K-1000/298.15",
+  "estimate": 2.16228,
+  "ci95": [
+   2.0942,
+   2.2304
+  ],
+  "ci_note": "normal approx from own day-clustered bootstrap SE"
+ },
+ "agrees": true,
+ "abs_diff": 0.000264,
+ "criteria": {
+  "R0_within_0.5pct": {
+   "pass": true,
+   "predeclared_zero_state_reset": "446/447 (99.78%), max rel diff 0.77%",
+   "state_reset_to_first_current": "447/447, max 2e-11"
+  },
+  "eligible_set": {
+   "pass": true,
+   "eligible": 447,
+   "short": 417,
+   "ens_or_flag_missing": 14,
+   "mismatches": 0,
+   "raw_sha256_mismatch": 0
+  },
+  "map_coefficients_0.05SE": {
+   "pass": true,
+   "max_diff_over_SE": 0.0243,
+   "on_frozen_dev_table": 0.0
+  },
+  "term_choice": {
+   "pass": true,
+   "terms": [
+    "dt",
+    "iT2",
+    "soc"
+   ]
+  },
+  "support_heldMonth": {
+   "pass": true,
+   "note": "cells and held month identical; ranges identical from the frozen table"
+  },
+  "score_planted": {
+   "pass": true,
+   "plus5_Dpct": 4.64,
+   "minus5_Dpct": -4.89,
+   "higher_lower_in_20_seeds_each": [
+    20,
+    20
+   ],
+   "mean_D": [
+    5.11,
+    -4.9
+   ]
+  },
+  "score_null": {
+   "pass": true,
+   "main_panel": "within the margin, D=-0.46 [-1.75,0.88]",
+   "seeds_20": {
+    "within": 18,
+    "not_resolved": 1,
+    "higher": 1
+   }
+  },
+  "score_floor": {
+   "pass": true,
+   "not_attainable": [
+    "29/25",
+    "30/19",
+    "40/19"
+   ],
+   "computed": "30/20"
+  },
+  "score_parity_own_code": "D, n, days identical; CI differs <=0.08 pp (Monte Carlo)"
+ },
+ "spec_ambiguities": [
+  "LP state value at reset unstated: frozen values correspond to state=first current sample, not 0",
+  "covariates and the 300/480 s floor are taken over used samples BEFORE trimming (matches soc, lnrms); residual T <=0.005 C, dt 0.035 s on at least one drive",
+  "drive start = first current sample",
+  "squared temperature term = (1000/T-1000/298.15)^2",
+  "CV error = mean of fold day-weighted RMSE"
+ ],
+ "method_concerns": [
+  "score_tables computes D for data ending before 2027-05-11 and labels it 'formal scoring'; spec forbids interim D (CLI guard not checked)",
+  "margin uses 0.5439/121.825 (0.446460 %/month), spec says 0.446; M is 0.10% larger",
+  "null panel: S2 fast 'not resolved' alone triggers 'depends on the model form' (literal spec, mostly a power effect)",
+  "not checked: split-half, half-width forecast, master MD5 (hook blocked the command)"
+ ],
+ "language_concerns": [
+  "status 'formal scoring' printed regardless of data end date"
+ ],
+ "verdict": "accept",
+ "audit_files": [
+  "audit/tmp/m1020_blind/repro.py",
+  "audit/tmp/m1020_blind/cmp.py",
+  "audit/tmp/m1020_blind/map.py",
+  "audit/tmp/m1020_blind/map.json",
+  "audit/tmp/m1020_blind/score.py",
+  "audit/tmp/m1020_blind/score2.py",
+  "audit/tmp/m1020_blind/score3.py",
+  "audit/tmp/m1020_blind/score4.py",
+  "audit/tmp/m1020_blind/sens.py"
+ ],
+ "sensitivity_columns_check": {
+  "R1_zero_reset": {
+   "n": 447,
+   "theirs_nan": 0,
+   "within": 446,
+   "max_rel": 0.005162565028331234,
+   "max_abs_mohm": 0.749233860098542
+  },
+  "R1_first_current_reset": {
+   "n": 447,
+   "theirs_nan": 0,
+   "within": 447,
+   "max_rel": 4.496980565704689e-11,
+   "max_abs_mohm": 3.467818032731884e-09
+  },
+  "R_2rc_zero_reset": {
+   "n": 447,
+   "theirs_nan": 0,
+   "within": 404,
+   "max_rel": 0.07056406394165649,
+   "max_abs_mohm": 7.669159218995617
+  },
+  "R_2rc_first_current_reset": {
+   "n": 447,
+   "theirs_nan": 0,
+   "within": 447,
+   "max_rel": 6.7414962501288755e-12,
+   "max_abs_mohm": 1.293585683015408e-09
+  },
+  "R_static_zero_reset": {
+   "n": 447,
+   "theirs_nan": 0,
+   "within": 447,
+   "max_rel": 2.4704238654749133e-11,
+   "max_abs_mohm": 3.4418121686030645e-09
+  },
+  "R_static_first_current_reset": {
+   "n": 447,
+   "theirs_nan": 0,
+   "within": 447,
+   "max_rel": 2.4704238654749133e-11,
+   "max_abs_mohm": 3.4418121686030645e-09
+  }
+ }
+}

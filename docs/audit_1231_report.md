@@ -4,23 +4,23 @@ Written 2027-01-01 from `docs/audit_1231_plan.md` (the ledger, which holds the s
 
 | Status | Rows |
 |---|---|
-| done | 71 |
+| done | 75 |
 | partly | 16 |
-| not started | 46 |
+| not started | 42 |
 | waiting | 16 |
 | total | 149 |
 
-Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 680 to 684), and M1018 (the pull request that carries this report). `drive_master.csv` is unchanged (948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`). No figure was approved for the article.
+Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 680 to 684), M1018 (PR 685) and M1020 (registrations). `drive_master.csv` is unchanged (948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`). No figure was approved for the article.
 
 ## What matters most among the open items
 
-1. **Registrations before 2027-02-11** (hard date): circuit-model resistance estimator (Reg 1), alpha plan (D4), claims registry (D7). The one-shot M495 held-out look comes after them and was deliberately not run: it cannot be repeated, and its registrations are not frozen.
+1. **The one-shot M495 held-out look**: the registrations it waited for are done (M1020); it runs next, once, as its own milestone.
 2. **New analyses** A1 to A5 and the M852 amendment: none started.
 3. **Laptop readability and charts** (about 15 rows): none started.
 4. **Disclosures that need a computation**: current offset and channel choice (Precision), GPS distance scale (Dist), torque alignment.
 5. **Owner's own action**: keep logging with frozen logger settings to mid-June 2027.
 
-## Not started (46)
+## Not started (42)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -35,10 +35,6 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | Torque | Alignment sensitivity beside the charge split | todo |
 | D8 | `mde*` keys renamed or recomputed (true detectable effect 1.43x) | todo |
 | M998-14 | Resistance presentation wording | todo |
-| Reg 1 | Circuit-model resistance (one 10 s RC term) as registered secondary estimator with margin and estimator freeze date; a simpler mixed model before any Kalman / Gaussian-process version; fast-logger drives alone give -0.95 %/month, so register an estimator, not a trend; consider a pair estimator (equivalence test looks attainable by May 2027 with it, unlikely with the registered design) | todo |
-| D4 / alpha | Alpha plan reserved for 2027-05-11; earlier looks labelled interim | todo |
-| D7 | Claims registry: claim, primary estimator, alternatives, looks | todo |
-| M495 | One-shot held-out look (decision 1), after the above is frozen | todo |
 | A1 | Buffer by time scale (1 s to 30 min) and required buffer size; uses the torque decoder | todo |
 | A2 | Resistance map from the circuit model (secondary) | todo |
 | A3 | Censored (Tobit) input-limit map and utilisation by temperature (M998-16); BMS limits as a smooth map in coldest probe and SoC; register values, never delivered power | todo |
@@ -79,7 +75,7 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | M998-18 | Per-analysis profile; cold, warm, one-trip, 70-drive, cloud-only, resume timing record (timings recorded at the next ingestion) | partly: XT_TIMINGS on in run_ingest; table in docs/ingest_recovery_m1010.md filled at the next ingestions |
 | Opt 1 | Rehearse stamp and post-step checks before the long stages | partly: stage stamp_rehearsal rehearses the re-stamp plan; post-step checks are not rehearsed |
 | Accept | Tests: no-change run rebuilds nothing numeric; label change does not reread raw; cloud-only addition refreshes only coverage-dependent blocks; editing one old drive rebuilds neighbours and dependent fits; kill between staging and publishing leaves the last release intact | partly: table in docs/ingest_recovery_m1010.md (label change and neighbour rebuild need the target design) |
-| F3 | Saved fit bound to the frozen count (606 drives to 10-17); criteria status shown | partly (M1012): frozen date and drive / day floors shown; registered evaluation not run (M495 look is in the next package) |
+| F3 | Saved fit bound to the frozen count (606 drives to 10-17); criteria status shown | partly (M1022): the registered evaluation was run once; the dashboard paragraph still to be updated |
 | F5 | Logged km and odometer both labelled | partly (M1012): logged km and odometer labelled in the Health row; other mentions not swept |
 | F6 | Per-block "as of date, N drives" | partly (M1012): sentence limited to the stamped blocks; per-block date tags not built |
 | F8 | Debt recovery as cumulative incidence with n | partly (M1012): text corrected; cumulative-incidence estimate and n per horizon not built |
@@ -113,7 +109,7 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | Season | Spring-against-autumn matching | waits (spring) |
 | Paper | One paper (section 9 of the report): outline only on request; readiness items above | waits (owner) |
 
-## Done (71)
+## Done (75)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -185,6 +181,10 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | R1 | Onset trigger definition: the blind reproduction counts 10,283 onsets against 10,257 (supported share agrees, 72.7 %); find the 26-onset difference and write the definition into the payload | done (M1015): detector agrees on every drive (10,283); the published set is canonical-clean drives with distance and class, which leaves out 24 starts (excluded drives) and 2 (no distance or class) |
 | R2 | Derive the highway SoC band direction words from the sign of the differences (they are fixed text; 23 highway drives, no interval) | done (M1015) |
 | R3 | Evidence ledger is built before the ladder refresh in an ingestion, so it can go stale: order the stages and test it | done (M1015): CI test compares the ledger with the model block, so a stale ledger fails whatever the stage order |
+| Reg 1 | Circuit-model resistance (one 10 s RC term) as registered secondary estimator with margin and estimator freeze date; a simpler mixed model before any Kalman / Gaussian-process version; fast-logger drives alone give -0.95 %/month, so register an estimator, not a trend; consider a pair estimator (equivalence test looks attainable by May 2027 with it, unlikely with the registered design) | done (M1020): one-RC R0 frozen as secondary, 447 drives, blind audit and Director; no second pair-proxy equivalence reading (Director) |
+| D4 / alpha | Alpha plan reserved for 2027-05-11; earlier looks labelled interim | done (M1020): one confirmatory test (M622 month 12), others secondary; page already labels between-look verdicts as not a formal test |
+| D7 | Claims registry: claim, primary estimator, alternatives, looks | done (M1020): docs/claims_registry.md, checked in CI |
 | D5, D6 | State at scoring that post-freeze drives already feed displayed resistance and hazard fits | done (M1016: stated on the Methods tab) |
+| M495 | One-shot held-out look (decision 1), after the above is frozen | done (M1022): run once; not established on both sides |
 | D9, D10 | One car, one driver as a limit; about 2,000 km of cloud movement outside the logs (bounded) | done (M1016: one car and driver; distance outside the logs bound to the cloud block) |
 | Limits text | Belt state cannot count occupants; wiper state cannot measure rain; cloud RPM, cruise setting, passenger presence empty | done (M1016) |

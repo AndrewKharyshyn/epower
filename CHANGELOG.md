@@ -4,6 +4,18 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1022 — the one-shot held-out look of the frozen engine start and stop hazard fit (2027-01-01)
+
+Run once, as the owner decided, with the protocol and tool committed before any held-out metric (`analyses/M1022_spec.md` Rev 1, `tools/m1022_heldout.py`; result `analyses/M1022_result.json`). Director: accepted; blind audit: exact reproduction (`analyses/M1022_audit.json`). Model-derived hazards, detector-derived events; the frozen 606-drive fit applied unchanged.
+
+In the one-shot out-of-time look (secondary, not alpha-controlled, not fully blinded), absence of material degradation of the frozen 606-drive hazard fit was not established on either side: D2 indeterminate, D3 MATERIAL [extrapolation].
+
+- Start: 341 drives, 57 days, skill vs the constant rate 0.046 [0.013, 0.070], observed/expected 1.29 [1.19, 1.39] (starts under-predicted). Skill vs the SOC-only baseline 0.025 [-0.005, 0.047] includes 0; median per-drive skill -0.047, 41% of 131 drives above 0.
+- Stop: 297 drives, 57 days, skill vs the constant rate 0.152 [0.118, 0.179], observed/expected 0.90 [0.77, 1.01]. 45 of the 342 held-out drives have no complete stop-risk rows.
+- The extrapolation comes from pack temperature outside the training 1st-99th percentiles (excess 35 points start, 44 points stop); this is not a temperature effect. Autumn and early winter only.
+
+Disclosures: intervals exclude training uncertainty; none is given for calibration slope, Brier or log-loss in the result (post hoc, audit only: slope start 0.645 [0.487, 0.753], stop 0.985 [0.864, 1.062]); the jackknife used the bias-corrected centre, which the spec did not state (centring on the full estimate moves interval ends by at most 0.0048, states unchanged); the M984 refit and rolling CV had already seen later-period outcomes and M495 had flagged origin 2; the audit checked 7 held-out raw files, not the master MD5 or every raw identity. No refit, no threshold change. The dashboard still says the evaluation has not been run: corrected in a following change.
+
 ## M1021 (2027-01-01): Dashboard text no longer carries bracketed milestone codes
 
 **Rationale.** Wording only: bracketed milestone codes and the 'M41 (2026-07-17) reframing' prefix are removed from reader text outside Methods, at their sources and in the published strings; the required raw/ originals (M366) label stays. Every rendered difference is a deleted code; no figure changes. Director wording review (go-with-changes, applied).
@@ -16,6 +28,20 @@ analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27a
 
 **Files.** `analyses/M1021_spec.md`, `analyses/M1021_result.json`.
 
+
+## M1020 (2027-01-01): Registrations before the winter scoring (general audit of 2026-12-31, Reg 1, D4, D7)
+
+**Why.** The formal looks of 2027-05-11 need their estimators, significance plan and claims fixed before the winter drives are seen.
+
+**Change.** Spec `analyses/M1020_spec.md` Rev 1 (Director: accept with ten changes, applied before any code). (a) A circuit-model resistance estimator (one 10 s RC term, model-derived, never measured) is frozen as a **secondary** estimator on the M948 source list: `analyses/M1020_freeze.json`, `M1020_dev_drives.csv`, `M1020_dev_result.json`; 447 of 864 drives eligible on 155 days (417 too short). No change in resistance has been tested. Scored once, data to 2027-05-11, on drives starting after this merge (`tools/m1020_ecm.py score`). (b) Alpha plan: one confirmatory test, the M622 month-12 equivalence test; everything else secondary and not alpha-controlled; M622 R7's separate alpha for the cell-spread test is withdrawn (dated amendment in the spec). (c) `docs/claims_registry.md`, checked in CI.
+
+**Audit and decision.** Blind reproduction (`analyses/M1020_audit.json`): same 447 drives, R0 within 0.5 % on 446 of them, coefficients within 0.024 bootstrap SE, score mode behaves on synthetic input. Director: go, after four registry wording edits (applied).
+
+**Clarifications, not deviations.** The low-pass state at a reset is the current at that point (all columns, including the two-term, static and R1 values, then reproduce exactly; with a zero state one R0 differs by 0.77 % and 10 % of two-term values differ by more than 0.5 %, up to 7 %); covariates and the 300-sample / 480 s floor use samples before trimming; the margin is 0.5439/121.825 per month (0.446 % is its rounding); M573 calls its cell-spread test confirmatory and it has had interim looks, under this plan it is secondary.
+
+**Owner may overrule before the winter ingestion:** the alpha option of 2026-11-12 (chosen by the agent under delegation) and the cell-spread demotion.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116` (unchanged). No payload or dashboard figure changes. Not an article figure.
 
 ## M1019 (2027-01-01): Day-resampled intervals for the turnover-per-km figures
 

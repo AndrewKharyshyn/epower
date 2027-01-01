@@ -1,0 +1,113 @@
+{
+ "milestone": "M1020",
+ "label": "development set, descriptive; not for display; model-derived, never measured resistance",
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "scriptSha256": "6b7be5c314c148138d1364d721c9813b38e4b08203f0aae1e42932331a5b1752",
+ "nDrives": 447,
+ "nDays": 155,
+ "medianR0mohm": 115.98104367720552,
+ "medianR1mohm": 96.02200445513809,
+ "terms": [
+  "dt",
+  "iT2",
+  "soc"
+ ],
+ "cvTable": [
+  {
+   "terms": [
+    "dt"
+   ],
+   "cvRmseMohm": 14.190960445395666,
+   "within1se": false
+  },
+  {
+   "terms": [
+    "dt",
+    "iT2"
+   ],
+   "cvRmseMohm": 9.16091803424795,
+   "within1se": false
+  },
+  {
+   "terms": [
+    "dt",
+    "soc"
+   ],
+   "cvRmseMohm": 14.229962798005298,
+   "within1se": false
+  },
+  {
+   "terms": [
+    "dt",
+    "lnrms"
+   ],
+   "cvRmseMohm": 14.225331500883314,
+   "within1se": false
+  },
+  {
+   "terms": [
+    "dt",
+    "iT2",
+    "soc"
+   ],
+   "cvRmseMohm": 8.455650756090733,
+   "within1se": true
+  },
+  {
+   "terms": [
+    "dt",
+    "iT2",
+    "lnrms"
+   ],
+   "cvRmseMohm": 9.260230311094242,
+   "within1se": false
+  },
+  {
+   "terms": [
+    "dt",
+    "soc",
+    "lnrms"
+   ],
+   "cvRmseMohm": 14.269760142358262,
+   "within1se": false
+  },
+  {
+   "terms": [
+    "dt",
+    "iT2",
+    "soc",
+    "lnrms"
+   ],
+   "cvRmseMohm": 8.5442477555039,
+   "within1se": true
+  }
+ ],
+ "splitHalf": {
+  "R0": {
+   "nDrives": 425,
+   "correlation": 0.9250118042875918,
+   "medianRelDiffPct": 4.410343340413589
+  },
+  "R1": {
+   "nDrives": 425,
+   "correlation": 0.7166096404871166,
+   "medianRelDiffPct": 10.03395852403634
+  },
+  "R0plusR1": {
+   "nDrives": 425,
+   "correlation": 0.9402424145783987,
+   "medianRelDiffPct": 4.629116562860783
+  }
+ },
+ "m948CommonDrives": {
+  "nDrives": 447,
+  "nDays": 155,
+  "medianRpairMohm": 116.900605987,
+  "corrLnR": 0.9793613572192588
+ },
+ "forecast": {
+  "basis": "40 development days at or below the median pack temperature as a stand-in scoring set; no decision weight",
+  "halfWidth90Pct": 1.488954330192943,
+  "marginPct": 2.536520086131969
+ }
+}
