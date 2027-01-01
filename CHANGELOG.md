@@ -4,6 +4,12 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1031 — uncertainty beside the closure term and the power maps (2027-01-01)
+
+Item A4 of the 2026-12-31 audit. Protocol `analyses/M1031_spec.md` (Rev 1 before any value), result `analyses/M1031_result.json`, blind audit reproduced both exactly (`analyses/M1031_audit.json`), Director accepted with text changes.
+
+Monthly residuals of the closure term (`S.additiveCompanions.netEnergy.monthly`) and week / 1 s shift flags on the SoC-speed power maps (`S.socControlSurface.cellFlags`) added as descriptive, unadjusted checks; 64 of 143 shown cells are timing-sensitive under an assumed 1 s shift, 63 by size only and 1 by sign; existing values unchanged. One sentence calling a voltage-to-current ratio an estimate of internal resistance now calls it a proxy (M998-14). The spread step and cadence test (M998-15) is closed as already covered. The monthly table is computed by `tools/m1005_companions.py`, which an ingestion does not run: it is carried until rerun.
+
 ## M1030 — matched-condition comparisons closed, and the limit on reading differences between periods (2027-01-01)
 
 Item D3 of the 2026-12-31 audit. Closed without computing (Director decision): each period is one block of the calendar, so matching on temperature, charge level and trip type would leave season, elapsed time and logger settings aliased, and a difference between periods would have no identifiable cause. Resistance at matched conditions is already registered (M948, M1020); the cold-warm drive outcomes are in the Compare view. One sentence saying so is added to the standing limitations list; no figure changes. Reopen only if spring 2027 drives overlap autumn 2026 in pack temperature under one unchanged logger setting (covariate-only support count first).
