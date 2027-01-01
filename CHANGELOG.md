@@ -4,6 +4,15 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1032 (2027-01-01): Chart text is at least 11 px on screen
+
+**Rationale.** Readability only: small chart text is enlarged (mostly by drawing the same chart larger), labels cut at a chart edge are uncovered, and the Compare-mode flow sketches are stacked. Every chart label and data-mark count is unchanged. At 1366 px, SVG text under 11 px on screen went from 2074 pieces to 0 and overlapping label pairs from 203 to 103. Correction to M1029: its 11 px mark was compared with CSS sizes before the page zoom of 1.25, so it overstated how much text was small.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
+
+**Files.** `analyses/M1032_spec.md`, `analyses/M1032_result.json`.
+
+
 ## M1030 — matched-condition comparisons closed, and the limit on reading differences between periods (2027-01-01)
 
 Item D3 of the 2026-12-31 audit. Closed without computing (Director decision): each period is one block of the calendar, so matching on temperature, charge level and trip type would leave season, elapsed time and logger settings aliased, and a difference between periods would have no identifiable cause. Resistance at matched conditions is already registered (M948, M1020); the cold-warm drive outcomes are in the Compare view. One sentence saying so is added to the standing limitations list; no figure changes. Reopen only if spring 2027 drives overlap autumn 2026 in pack temperature under one unchanged logger setting (covariate-only support count first).
