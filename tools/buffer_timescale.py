@@ -265,6 +265,8 @@ def main():
     with open(os.path.join(ROOT, "analyses", "M698_tau0_obd.json"), encoding="utf-8") as fh:
         tau0_obd = json.load(fh)["tau0Nm"]
     bad = C._canonical_bad(dm)
+    seas = pd.read_csv(os.path.join(ROOT, "seasonal_drive_master.csv"), low_memory=False)
+    thermal = {f: str(v).replace("_insufficient", "") for f, v in zip(seas["file"], seas["thermal_regime"])}
     loader = raw_loader()
     os.makedirs(CACHE, exist_ok=True)
     with open(os.path.abspath(__file__), "rb") as fh:
@@ -292,7 +294,7 @@ def main():
             counts["missingChannel"] += 1
             continue
         day = C._day_key(fn)
-        meta[fn] = {"cadence": cad.get(fn), "thermal": r.get("thermal_regime")}
+        meta[fn] = {"cadence": cad.get(fn), "thermal": thermal.get(fn)}
         counts["drives"] += 1
         counts["gridSeconds"] += int(len(g["pb"]))
         counts["ambiguousSeconds"] += int(g["ambiguous"].sum())
@@ -320,6 +322,9 @@ def main():
            "counts": counts, "reading": verdict, "primary": prim, "variants": var, "secondary": secondary, "batterySwingFasterThanTau": swing_summary(swings)}
     for block in [prim, *var.values(), *secondary.values()]:
         block.pop("_levels", None)
+        if "ci95" in block:                                            # Rev 2: arbitrary units; only whether the contrast interval lies above or below 0 is published
+            lo, hi = block["ci95"].pop("contrast")
+            block["contrastInterval"] = "above 0" if lo > 0 else ("below 0" if hi < 0 else "includes 0")
     with open(os.path.join(ROOT, "drive_master.csv"), "rb") as fh:
         res["provenance"] = {"masterMd5": hashlib.md5(fh.read()).hexdigest(), "scriptSha256Prefix": src, "bootB": NBOOT, "seed": SEED, "tau0": tau0,
                              "specSha256": hashlib.sha256(open(os.path.join(ROOT, "analyses", "M1023_spec.md"), "rb").read()).hexdigest()}
