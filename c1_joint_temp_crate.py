@@ -24,6 +24,7 @@ import io
 import sys
 import time
 import pandas as pd
+from tools.fast_parse import mixed_time
 import numpy as np
 
 RAW_DIR = "/mnt/project"
@@ -86,7 +87,7 @@ def process_one(path, fname):
     df = df.rename(columns=rename)
     if 'I' not in df.columns or 'T1' not in df.columns or 'V' not in df.columns:
         return None
-    t = pd.to_datetime(df['time'], format='mixed', errors='coerce')
+    t = mixed_time(df['time'])
 
     I = _series(df, t, 'I')
     if I is None:

@@ -8,6 +8,7 @@ import argparse, bisect, csv, glob, hashlib, json, math, os, re, sys
 from datetime import datetime
 import numpy as np
 import pandas as pd
+from fast_parse import mixed_time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -393,7 +394,7 @@ def obd_coolant(path, t0_epoch):
     cc = [c for c in df.columns if COOL_COL in c and "HV" not in c]
     if not cc:
         return []
-    ts = pd.to_datetime(df["time"].astype(str), format="mixed", errors="coerce")
+    ts = mixed_time(df["time"].astype(str))
     sec = (ts.dt.hour * 3600 + ts.dt.minute * 60 + ts.dt.second + ts.dt.microsecond / 1e6).values
     if len(sec) == 0 or np.isnan(sec[0]):
         return []

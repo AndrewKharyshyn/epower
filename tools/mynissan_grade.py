@@ -7,6 +7,7 @@ Usage: python tools/mynissan_grade.py [--store DIR] [--out-dir analyses] [--raw-
 import argparse, bisect, glob, json, math, os, re, sys
 import numpy as np
 import pandas as pd
+from fast_parse import mixed_time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -187,7 +188,7 @@ def read_obd(path, t0_epoch):
         return None
     if LAT_COL not in df.columns or LON_COL not in df.columns:
         return None
-    ts = pd.to_datetime(df["time"].astype(str), format="mixed", errors="coerce")
+    ts = mixed_time(df["time"].astype(str))
     sec = (ts.dt.hour * 3600 + ts.dt.minute * 60 + ts.dt.second + ts.dt.microsecond / 1e6).values
     if len(sec) == 0 or np.isnan(sec[0]):
         return None

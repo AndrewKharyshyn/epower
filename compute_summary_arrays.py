@@ -38,6 +38,7 @@ import io
 import json
 import numpy as np
 import pandas as pd
+from tools.fast_parse import mixed_time
 import os as _os_xf
 from drive_raw_cache import fast_time as _ft   # M386 (audit F21): exact, faster replacement of pd.to_datetime on raw time strings
 from soc_spike import soc_range_clean as _soc_range_clean   # M919 (analyses/M919_spec.md Rev 2): range test for raw SoC readers without a time vector
@@ -102,10 +103,7 @@ ENGINE_ONSET_RPM = ENGINE_ON_STORED_RPM
 ENGINE_OFF_PROXY_RPM = ENGINE_ON_STORED_RPM
 engine_on_runs, engine_on_by_speed = _EOB.engine_on_runs, _EOB.engine_on_by_speed
 turbo_by_rpm_band, turbo_by_speed_zone, hvc_turbo_counts = _EOB.turbo_by_rpm_band, _EOB.turbo_by_speed_zone, _EOB.hvc_turbo_counts
-try:
-    import m119v2_model              # M147: M119-v2 five-variable hazard model
-except Exception:                    # pragma: no cover - keeps arrays build resilient
-    m119v2_model = None
+import m119v2_model                  # M147: M119-v2 five-variable hazard model (M1010, audit E8: an import failure stops the build)
 try:
     import energy_mc_precompute      # M217: H-01/F-12 auto-recompute wiring
     import energy_uncertainty_mc
@@ -7140,13 +7138,15 @@ def _headroom_utilization_events(csv_bytes, filename):
     import compute_drive_summary_v6 as _v6
     try:
         head = pd.read_csv(io.BytesIO(csv_bytes), nrows=0).columns
-    except Exception:
+    except Exception as _ex:
+        _drive_err('_headroom_utilization_events', filename, _ex)
         return None
     if not any(c in head for pair in _HDRM_PP_COLS.values() for c in pair):
         return None
     try:
         df_raw = pd.read_csv(io.BytesIO(csv_bytes), low_memory=False)
-    except Exception:
+    except Exception as _ex:
+        _drive_err('_headroom_utilization_events', filename, _ex)
         return None
     df = df_raw.rename(columns={k: v for k, v in _v6.COL_MAP.items() if k in df_raw.columns})
     t = _ft(df['time'], mixed=True)
@@ -8378,7 +8378,8 @@ def _thermal_step_response(dm, raw_loader, frame_loader=None,
                     return None
                 df = pd.read_csv(io.BytesIO(raw), usecols=['time'] + use,
                                  low_memory=False)
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_packmean', fn, _ex)
             return None
         t = _ft(df['time'], mixed=True)
         g = pd.DataFrame({'t': t})
@@ -13051,14 +13052,16 @@ def _hf_perdrive(fn, raw_loader, raw_dir):
         try:
             with open(os.path.join(raw_dir, fn), 'rb') as fh:
                 raw = fh.read()
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_hf_perdrive', fn, _ex)
             return None
     if not raw:
         return None
     want = (_HF_FUEL, _HF_SOC, _HF_SPD_VCM, _HF_SPD_OBD, 'time')
     try:
         df = pd.read_csv(io.BytesIO(raw), usecols=lambda c: c in want, low_memory=False)
-    except Exception:
+    except Exception as _ex:
+        _drive_err('_hf_perdrive', fn, _ex)
         return None
     if _HF_FUEL not in df.columns:
         return None
@@ -13827,14 +13830,16 @@ def _vgt_drive(fn, raw_loader, raw_dir):
         try:
             with open(os.path.join(raw_dir, fn), 'rb') as fh:
                 raw = fh.read()
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_vgt_drive', fn, _ex)
             return None
     if not raw:
         return None
     want = (_VGT_CMD, _VGT_ACT, _VGT_BOOST, _VGT_RPM, _VGT_MAF, _VGT_AFR, 'time') + tuple(_VGT_RENAMED)
     try:
         df = pd.read_csv(io.BytesIO(raw), usecols=lambda c: c in want, low_memory=False)
-    except Exception:
+    except Exception as _ex:
+        _drive_err('_vgt_drive', fn, _ex)
         return None
     df = df.rename(columns={k: v for k, v in _VGT_RENAMED.items() if k in df.columns and v not in df.columns})   # M827: renamed by the logger app from 2026-11-21
     if _VGT_ACT not in df.columns or _VGT_CMD not in df.columns:
@@ -14589,7 +14594,7 @@ def _soc_control_surface(dm, frame_loader=None):
             continue
         n_drives += 1
         # S4: seconds that carry their own voltage AND current sample (same ranges as the grid gate)
-        t = pd.to_datetime(fr['time'], format='mixed', errors='coerce')
+        t = mixed_time(fr['time'])
         ok = t.notna().to_numpy()
         native = np.ones(len(g), dtype=bool)
         for col, lo, hi in ((m119v2_model.V_COL, 100.0, 500.0), (m119v2_model.I_COL, -1000.0, 1000.0)):
@@ -14872,14 +14877,16 @@ def _bc_aligned(fn, raw_loader, raw_dir):
         try:
             with open(os.path.join(raw_dir, fn), 'rb') as fh:
                 raw = fh.read()
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_bc_aligned', fn, _ex)
             return None
     if not raw:
         return None
     want = (_BC_BARO, _BC_MAP, _BC_BOOST, _BC_MAF, _BC_RPM, 'time')
     try:
         df = pd.read_csv(io.BytesIO(raw), usecols=lambda c: c in want, low_memory=False)
-    except Exception:
+    except Exception as _ex:
+        _drive_err('_bc_aligned', fn, _ex)
         return None
     if _BC_BARO not in df.columns or 'time' not in df.columns:
         return None
@@ -15192,7 +15199,8 @@ def _fcs_snapshot(fn, raw_loader, raw_dir):
         try:
             with open(os.path.join(raw_dir, fn), 'rb') as fh:
                 raw = fh.read()
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_fcs_snapshot', fn, _ex)
             return None
     if not raw:
         return None
@@ -15200,7 +15208,8 @@ def _fcs_snapshot(fn, raw_loader, raw_dir):
     want = set(cell_cols) | {_FCS_SOC, 'time'}
     try:
         df = pd.read_csv(io.BytesIO(raw), usecols=lambda c: c in want, low_memory=False)
-    except Exception:
+    except Exception as _ex:
+        _drive_err('_fcs_snapshot', fn, _ex)
         return None
     present = [c for c in cell_cols if c in df.columns]
     if len(present) < 10:
@@ -15321,7 +15330,8 @@ def _of_grid(fn, raw_loader, raw_dir):
         try:
             with open(os.path.join(raw_dir, fn), 'rb') as fh:
                 raw = fh.read()
-        except Exception:
+        except Exception as _ex:
+            _drive_err('_of_grid', fn, _ex)
             return None
     if not raw:
         return None
@@ -15329,7 +15339,8 @@ def _of_grid(fn, raw_loader, raw_dir):
            _OF_SPD_OBD, _OF_OIL, 'time'}
     try:
         df = pd.read_csv(io.BytesIO(raw), usecols=lambda c: c in want, low_memory=False)
-    except Exception:
+    except Exception as _ex:
+        _drive_err('_of_grid', fn, _ex)
         return None
     if _OF_FUEL not in df.columns or _OF_COOL not in df.columns or 'time' not in df.columns:
         return None
@@ -18660,18 +18671,15 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
         elif m119v2_model is not None:
             # No prior block available (first run ever) -- compute once
             # regardless of the flag, so the key is never silently absent.
-            try:
-                _v2 = m119v2_model.build_m119v2(
-                    dm, raw_loader=raw_loader, raw_dir=raw_dir)
-                if _v2:
-                    _v2['recomputeMode'] = 'fresh'
-                    _v2['corpusSizeAtRecompute'] = int(len(dm))
-                    _v2['frozenBasis'] = False
-                    _v2['recomputeBlockedReason'] = None
-                    _v2['recomputePolicy'] = _M119V2_RECOMPUTE_POLICY
-                arrays['socHysteresisV2'] = _v2
-            except Exception:
-                arrays['socHysteresisV2'] = None
+            _v2 = m119v2_model.build_m119v2(
+                dm, raw_loader=raw_loader, raw_dir=raw_dir)
+            if _v2:
+                _v2['recomputeMode'] = 'fresh'
+                _v2['corpusSizeAtRecompute'] = int(len(dm))
+                _v2['frozenBasis'] = False
+                _v2['recomputeBlockedReason'] = None
+                _v2['recomputePolicy'] = _M119V2_RECOMPUTE_POLICY
+            arrays['socHysteresisV2'] = _v2
         else:
             arrays['socHysteresisV2'] = _prev_v2
         # M222.1 (enhancement plan item M222): rolling-origin CV,
@@ -18698,12 +18706,9 @@ def build_summary_arrays(dm, raw_loader=None, with_raw=True, odometer_km=None,
             if isinstance(_prev_v2, dict) else None
         if arrays.get('socHysteresisV2') and isinstance(arrays['socHysteresisV2'], dict):
             if recompute_rolling_origin_cv or _prev_ro is None:
-                try:
-                    _ro = m119v2_model.rolling_origin_validation(
-                        dm, raw_loader=raw_loader, raw_dir=raw_dir) \
-                        if m119v2_model is not None else None
-                except Exception:
-                    _ro = _prev_ro
+                _ro = m119v2_model.rolling_origin_validation(
+                    dm, raw_loader=raw_loader, raw_dir=raw_dir) \
+                    if m119v2_model is not None else None
             else:
                 _ro = _prev_ro
             if _ro is not None and isinstance(arrays['socHysteresisV2'].get('sensitivity'), dict):

@@ -1609,14 +1609,10 @@ def analyze_bytes(csv_bytes, filename):
     _pp = lambda: (_df.copy(), _t.copy())
     r = _v5_analyze_bytes(csv_bytes, filename, _prep=_pp())
     r['pipeline_version'] = 6
-    try:
-        r.update(_vsag_metrics(csv_bytes, _prep=_pp()))
-    except Exception:
-        pass                                   # proxy columns simply absent
-    try:
-        r.update(_ev_metrics(csv_bytes, _prep=_pp()))       # M53 pure-electric census
-    except Exception:
-        pass                                   # ev_* columns simply absent
+    # M1010 (audit E2): a failure here must stop the ingestion. An absent channel is handled inside the
+    # two functions; a swallowed error froze a row with missing columns into the master.
+    r.update(_vsag_metrics(csv_bytes, _prep=_pp()))
+    r.update(_ev_metrics(csv_bytes, _prep=_pp()))       # M53 pure-electric census
     # M49: filename-derived date/time_start. Populate only when missing or
     # null so a real parsed value from the log always wins.
     d, tm = _date_from_name(filename)

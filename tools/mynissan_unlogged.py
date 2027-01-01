@@ -7,6 +7,7 @@ import argparse, bisect, csv, glob, hashlib, json, math, os, re, sys
 from datetime import datetime
 import numpy as np
 import pandas as pd
+from fast_parse import mixed_time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -199,7 +200,7 @@ def read_obd_speed_shares(path):
         df = pd.read_csv(path, usecols=lambda c: c == "time" or c in SPD_COLS, low_memory=False)
     except Exception:
         return None
-    ts = pd.to_datetime(df["time"].astype(str), format="mixed", errors="coerce")
+    ts = mixed_time(df["time"].astype(str))
     sec = (ts.dt.hour * 3600 + ts.dt.minute * 60 + ts.dt.second + ts.dt.microsecond / 1e6).values
     v = np.full(len(df), np.nan)
     for c in SPD_COLS:

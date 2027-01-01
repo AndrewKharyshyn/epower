@@ -44,7 +44,8 @@ def main():
         assert CF.store_state(store) == ("d1", "2026-12-27")
         write(os.path.join(tmp, "m", "M776_cloud_monthly.json"), '{"exportSpanKyiv": ["2026-05-10T12:00:00+03:00", "2026-12-27T11:34:39+02:00"]}')
         hand = {"monthlyDir": "m"}
-        assert CF.stale_reason(hand, "aa", "aa", "d1", "2026-12-27", tmp) is None
+        assert CF.stale_reason(hand, "aa", "aa", "d1", "2026-12-27", tmp) is not None          # M1010: a registration without a store digest is not a no-op
+        assert CF.stale_reason(dict(hand, storeDigest="d1"), "aa", "aa", "d1", "2026-12-27", tmp) is None
         assert CF.stale_reason(hand, "aa", "aa", "d2", "2026-12-31", tmp) is not None          # newer export, unchanged master
         assert CF.stale_reason(hand, "bb", "aa", "d1", "2026-12-27", tmp) is not None
         reg = dict(hand, storeDigest="d1", monthlyPins={"M776_cloud_monthly.json": CF.sha256(os.path.join(tmp, "m", "M776_cloud_monthly.json"))})
@@ -52,6 +53,14 @@ def main():
         assert CF.stale_reason(reg, "aa", "aa", "d2", "2026-12-27", tmp) is not None
         write(os.path.join(tmp, "m", "M776_cloud_monthly.json"), "{}")
         assert CF.stale_reason(reg, "aa", "aa", "d1", "2026-12-27", tmp) is not None           # a registered result changed
+
+        mo = lambda k, km, partial=False: {"month": k, "cloudOutsideKm": km, "partial": partial}
+        old_b = {"months": [mo("2026-09", 10.0), mo("2026-10", 413.0), mo("2026-12", 5.0, True)]}
+        assert CF.month_changes(old_b, old_b) == []
+        assert len(CF.month_changes(old_b, {"months": [mo("2026-10", 413.0), mo("2026-12", 7.0, True)]})) == 1          # a deleted month
+        assert CF.month_changes(old_b, {"months": [mo("2026-09", 10.0), mo("2026-10", 10.0, True), mo("2026-12", 5.0, True)]}) == ["2026-10 413.0 km (closed) -> 10.0 km (partial)"]
+        res = lambda v: {"E2_retained_fraction_shift": {"k": [{"gapLoH": 4, "B": {"verdict": v}}]}}
+        assert CF.verdict_changes(res("x"), {"E2_retained_fraction_shift": {}}) == ["k 4 B: x -> absent"]
 
         changed_lines = ["2026-10 100.0 -> 103.0 km"]
         write(os.path.join(tmp, "ack.md"), "master aa digest d2\n2026-10 100.0 -> 103.0 km\n")

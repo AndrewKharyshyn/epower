@@ -262,7 +262,9 @@ def load_records(only=None):
             try:
                 I, V = IS.load_iv(io.BytesIO(b))
                 rec = {"ok": True, "rec": drive_record(I, V)} if (I is not None and V is not None and len(I) >= 3 and len(V) >= 3) else {"ok": False}
-            except Exception as ex:
+            except ValueError as ex:
+                if "Usecols do not match columns" not in str(ex):      # M1010 (E7): only "channel absent" may be cached for this file content; a transient error is not
+                    raise
                 rec = {"ok": False, "error": repr(ex)}
             with open(cp, "w", encoding="utf-8") as f:
                 json.dump(rec, f)

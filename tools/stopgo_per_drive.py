@@ -77,10 +77,7 @@ def build_rows(dm, rebuild=False):
         o = old.get(fn)
         if o is not None and digest is not None and o["raw_sha256"] == digest and o["method_hash"] == mh:
             rows.append({k: o[k] for k in COLS}); stats["reused"] += 1; continue
-        try:
-            g = C._csg_grid(fn, R.raw_loader, fl)
-        except Exception:
-            g = None
+        g = C._csg_grid(fn, R.raw_loader, fl)
         r = C._csg_events(g) if g is not None else None
         if r is None:
             stats["noGrid"] += 1; continue

@@ -30,7 +30,7 @@ os.chdir(ROOT)
 
 ML16 = ['drive_cluster_k3', 'iso_outlier', 'iso_score', 'lof_score', 'f_iso', 'f_lof', 'f_mad', 'f_domain', 'ens_outlier',
         'f_domain_2p', 'f_iso_i', 'f_lof_i', 'f_mad_i', 'ens_invalid', 'ens_extreme', 'ens_outlier_v2']
-OUT_FILES = ["drive_master.csv", "raw_manifest.json", "summary_config.json", "summary_arrays.json", "battery_temp_extremes.csv", "ah_throughput.csv", "ah_throughput_summary.json", "throughput_c1.csv", "throughput_c1_summary.json"]   # M422: the Ah sidecar is written inside this step
+OUT_FILES = ["drive_master.csv", "raw_manifest.json", "summary_config.json", "summary_arrays.json", "battery_temp_extremes.csv", "ah_throughput.csv", "ah_throughput_summary.json", "throughput_c1.csv", "throughput_c1_summary.json", "drive_mass.csv", "drive_mass_meta.json", "signal_representation.json"]   # M422: the Ah sidecar is written inside this step
 STAGING = os.path.join(ROOT, "raw_only")
 
 
@@ -399,8 +399,8 @@ def _function_source(name):
 def step4_arrays(dm, raw_stage, recompute_m119v2):
     import compute_summary_arrays as csa
     import drive_raw_cache as drc
-    cfg = json.load(open(os.path.join(ROOT, "summary_config.json")))
-    prev = json.load(open(os.path.join(ROOT, "summary_arrays.json")))
+    cfg = json.load(open(os.path.join(ROOT, "summary_config.json"), encoding="utf-8"))
+    prev = json.load(open(os.path.join(ROOT, "summary_arrays.json"), encoding="utf-8"))
 
     def loader(fn):
         with open(os.path.join(raw_stage, fn), "rb") as f:
@@ -459,7 +459,7 @@ def main():
     rpath = os.path.join(ROOT, "tools", "ingest_core_report.json")
     if not new_paths:
         report.update(status="noop", rows_after=len(dm_old), md5_after=report["md5_before"])
-        json.dump(report, open(rpath, "w"), indent=1)
+        json.dump(report, open(rpath, "w", encoding="utf-8"), indent=1)
         print(json.dumps(report, indent=1)); return 0
     # M308 input-plausibility gate (fail closed): a flagged NEW file is quarantined = the whole ingestion stops, nothing is written,
     # nothing is repaired. Andrii decides (Director review before any flagged file is ingested).
@@ -479,7 +479,7 @@ def main():
     if quarantined:
         report["status"] = "quarantined"
         report["note"] = "input-plausibility gate (M308) flagged new file(s); nothing ingested and no corpus file written (only this report); Andrii/Director decide"
-        json.dump(report, open(rpath, "w"), indent=1)
+        json.dump(report, open(rpath, "w", encoding="utf-8"), indent=1)
         print(json.dumps(report, indent=1)); return 1
     if a.dry_run:
         report["status"] = "dry_run"
@@ -506,7 +506,7 @@ def main():
         _atomic(os.path.join(ROOT, "drive_master.csv"), lambda t: dm_new.to_csv(t, index=False))
         write_json(os.path.join(ROOT, "raw_manifest.json"), man, indent=1, ensure_ascii=False)
         block, _ = step3_determinism(os.path.join(ROOT, "drive_master.csv"))
-        cfg = json.load(open(os.path.join(ROOT, "summary_config.json")))
+        cfg = json.load(open(os.path.join(ROOT, "summary_config.json"), encoding="utf-8"))
         cfg.setdefault("auditMetadata", {})["determinism"] = block
         write_json(os.path.join(ROOT, "summary_config.json"), cfg, ensure_ascii=False, indent=1)
         mark("step3_determinism")
@@ -563,7 +563,7 @@ def main():
         report["phases"] = list(PHASES)
         if RUN["dir"] and os.path.isdir(RUN["dir"]):
             json.dump({"phases": PHASES, "totalSeconds": round(sum(x["seconds"] for x in PHASES), 1)}, open(os.path.join(RUN["dir"], "phases.json"), "w", encoding="utf-8"), indent=1)
-    json.dump(report, open(rpath, "w"), indent=1)
+    json.dump(report, open(rpath, "w", encoding="utf-8"), indent=1)
     print(json.dumps({k: v for k, v in report.items() if k != "trace"}, indent=1))
     return rc
 
