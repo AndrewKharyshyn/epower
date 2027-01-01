@@ -133,6 +133,19 @@ def compose(tabs, support, seasons, boot):
     return ann, AE.annual_from_months(draws, support, seasons)[0], AE.bracket(point, support)
 
 
+def disclose(res, n_with_readings, n_months_unsupported):
+    """Director decision on the M1028 result: notes only, no number changes."""
+    h10 = res["holdSensitivity"]["10 s"]["windowHours"]["unknown"]
+    res["notes"] += [
+        "annual values are a range only (%d of 12 calendar months unsupported); the paired differences have no bracket; intervals are conditional on day sampling and the bands are not adjusted for multiplicity" % n_months_unsupported,
+        "the two-band shares are over the %d drives with readings, not over all %d" % (n_with_readings, res["nDrives"]),
+        "a 10 s hold raises the unknown window hours from %.2f to %.2f; the matched row is not recomputed there, so the hold sensitivity of the shift is untested" % (res["windowHours"]["time"]["unknown"], h10),
+        "window hours carry no interval",
+        "the blind audit did not review the code, the test or the order of protocol and result",
+    ]
+    return res
+
+
 def main():
     from ah_throughput import raw_loader
     d = AE.load()
@@ -183,6 +196,7 @@ def main():
                         "rows": {b: {"m852": round(m852["annual"]["h_" + b]["point"], 2), "here": annual[b]["average"]["point"]} for b in BANDS}}
     with open(os.path.abspath(__file__), "rb") as fh:
         res["provenance"] = {"masterMd5": md5, "scriptSha256": hashlib.sha256(fh.read()).hexdigest(), "bootB": AE.NB, "seed": AE.SEED}
+    disclose(res, len(withT), sum(1 for m in support if not support[m]["supported"]))
     with open(os.path.join(ROOT, "analyses", "M1028_result.json"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(res, indent=1) + "\n")
     print(json.dumps({"nDrives": len(d), "unknownHours": causes, "mismatches": len(mism), "sameMaster": res["m852Check"]["sameMaster"]}))

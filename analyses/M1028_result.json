@@ -339,7 +339,12 @@
  },
  "notes": [
   "intervals resample calendar days only; they do not cover the hold rule or probe error",
-  "unknown is not redistributed"
+  "unknown is not redistributed",
+  "annual values are a range only (5 of 12 calendar months unsupported); the paired differences have no bracket; intervals are conditional on day sampling and the bands are not adjusted for multiplicity",
+  "the two-band shares are over the 938 drives with readings, not over all 943",
+  "a 10 s hold raises the unknown window hours from 5.74 to 23.81; the matched row is not recomputed there, so the hold sensitivity of the shift is untested",
+  "window hours carry no interval",
+  "the blind audit did not review the code, the test or the order of protocol and result"
  ],
  "m852Check": {
   "m852MasterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -365,7 +370,7 @@
  },
  "provenance": {
   "masterMd5": "9d43013775f03224b12ac0d00da2d116",
-  "scriptSha256": "6bbfbf0d10f7ad75f857a8be5b72eaa08a321d74a4daf50839c9bf28694965f9",
+  "scriptSha256": "11a89dc2f4ae83429f5e90f0f2ca36ba6bf837dfd5d1c144293d23d38330bdd8",
   "bootB": 4000,
   "seed": 42
  }

@@ -4,6 +4,14 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1028 — drive hours by battery temperature, second by second (2027-01-01)
+
+Item A5 of the 2026-12-31 audit. The All-year model puts each whole drive into one pack-temperature band by its average; here each second is placed by the reading held at that time (at most 60 s), with an unknown row. Protocol `analyses/M1028_spec.md` (Rev 1 before any value), tool `tools/m1028_temp_hours.py`, result `analyses/M1028_result.json`. Blind audit reproduced every compared value (`analyses/M1028_audit.json`); Director accepted with notes. Descriptive; no dashboard or model change (replacing or showing the All-year row is a separate decision).
+
+In the logged window (943 drives, 177 days), held-reading hours at 25-35 C are 95.82 h placed by time against 109.3 h for the same seconds placed by the drive average; at 35 C and above 105.86 against 97.1 h; 5.74 h unknown. The annual composition is range-only; no annual shift is claimed.
+
+Notes: intervals resample calendar days only; they do not cover the hold rule or probe error; unknown is not redistributed; annual values are a range only (5 of 12 calendar months unsupported); the paired differences have no bracket; intervals are conditional on day sampling and the bands are not adjusted for multiplicity; the two-band shares are over the 938 drives with readings, not over all 943; a 10 s hold raises the unknown window hours from 5.74 to 23.81; the matched row is not recomputed there, so the hold sensitivity of the shift is untested; window hours carry no interval; the blind audit did not review the code, the test or the order of protocol and result.
+
 ## M1027 — how far the input limit sits below its maximum, by temperature and charge level (2027-01-01)
 
 New analysis 3 of the 2026-12-31 audit. BMS-reported input possible power (logged / app-calculated) by coldest probe and SoC, and how much of it the logged charge power uses. Protocol `analyses/M1027_spec.md` (Rev 1 before any value), tool `tools/m1027_input_limit.py`, result `analyses/M1027_result.json`. Blind audit reproduced every cell (`analyses/M1027_audit.json`); Director accepted with caveats. Descriptive, not for display or article; no dashboard change. Recorded deviation from the audit item: no censored (Tobit) model, since it would add nothing below the maximum and rest on an untestable assumption above it.
