@@ -158,6 +158,7 @@ jobs:
           python tests/synthetic/test_m1022_heldout.py
           python tests/synthetic/test_m1023_buffer_timescale.py
           python tests/synthetic/test_m1026_r_map_view.py
+          python tests/synthetic/test_m1027_input_limit.py
           python tests/synthetic/test_m949_spread.py
           python tests/synthetic/test_m950_integration.py
           python tests/synthetic/test_m951_throughput.py

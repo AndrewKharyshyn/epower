@@ -4,9 +4,9 @@ Written 2027-01-01 from `docs/audit_1231_plan.md` (the ledger, which holds the s
 
 | Status | Rows |
 |---|---|
-| done | 78 |
-| partly | 15 |
-| not started | 40 |
+| done | 84 |
+| partly | 16 |
+| not started | 33 |
 | waiting | 16 |
 | total | 149 |
 
@@ -20,22 +20,15 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 4. **Disclosures that need a computation**: current offset and channel choice (Precision), GPS distance scale (Dist), torque alignment.
 5. **Owner's own action**: keep logging with frozen logger settings to mid-June 2027.
 
-## Not started (40)
+## Not started (33)
 
 | Item | What the audit asked | Status |
 |---|---|---|
 | Precision | Disclose where absent: 0.2 A current offset moves net energy about 20 kWh of 75; current-channel choice 17.6 kWh | todo |
 | F22 | Five cooling time constants in one table | todo |
-| Low a | Annual-distance and GTC bases labelled | todo |
-| Low b | Capacity and resistance definitions unified | todo |
-| Low c | Five start counts labelled | todo |
 | Low f | Developer language removed (also milestone codes in payload text) | todo |
-| Low h | `throughput_c1.csv` `gtc` / `fce` columns labelled by basis | todo |
-| Dist | GPS distance scale (-1.4 to -1.7 %) as a limitation line | todo |
-| Torque | Alignment sensitivity beside the charge split | todo |
 | D8 | `mde*` keys renamed or recomputed (true detectable effect 1.43x) | todo |
 | M998-14 | Resistance presentation wording | todo |
-| A3 | Censored (Tobit) input-limit map and utilisation by temperature (M998-16); BMS limits as a smooth map in coldest probe and SoC; register values, never delivered power | todo |
 | A4 | Uncertainty displays: monthly closure residuals (N08), weeks and timing flags on the power map (N09), paired resistance estimates (M998-14), spread step/cadence sensitivity (M998-15) | todo |
 | A5 | Within-trip temperature hours with an unknown row (M998-17) | todo |
 | Exposure | Calendar and cycling exposure: joint distributions, resampling whole weeks or journey chains; no split into two ageing rates | todo |
@@ -65,7 +58,7 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | Public package | Code, schema, derived per-drive table; no coordinates, identifiers or identifiable times; one EFC definition in the main text | todo |
 | Nissan ref | 5 Ah, 66.0 kW at 80 % SoC, 0.210 Ohm: verify pack and test conditions; never compare field values as a percentage of fade | todo |
 
-## Partly done (15)
+## Partly done (16)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -80,6 +73,7 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | F24 | Each coldest-pack statistic named | partly: statistics are named on the page where checked; not swept tab by tab |
 | F25 | One resistance sentence everywhere | partly (M1014): aside bound to the interval; one identical sentence on all tabs not built |
 | F26 | Spread-slope specification table | partly: the Health card already lists the step and no-step specifications with their intervals; one specification table not built |
+| Torque | Alignment sensitivity beside the charge split | partly (M1025): wording line; no sensitivity figure |
 | M998-01 | Interrupted-parking wording, heading above the total | partly (M1018): heading says uninterrupted-stop scenario; a parked-state model across interrupted gaps is not built |
 | Gates | Per-type max equals Records max; no live corpus count inside a frozen-study sentence; direction words from the sign; no all-empty column; one definition, interval and ID set per displayed number; each fails on the old wording | partly (M1015): highway-band direction words derived from the signs; test that the ledger matches the model block; the other listed gates not built |
 | Docs | `m998_audit_plan.md` W2-W5 status; two stale lines in `open_items.md`; open_items block list and M980 / M957 lines | partly (M1014): m998 plan closed; open_items already carries the M1011 closures |
@@ -106,7 +100,7 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | Season | Spring-against-autumn matching | waits (spring) |
 | Paper | One paper (section 9 of the report): outline only on request; readiness items above | waits (owner) |
 
-## Done (78)
+## Done (84)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -167,9 +161,14 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | F29 | Drop the 150 C motor class limit | done (M1012) |
 | F30 | "Range 41.5 points in fast-polled drives" | done (M1012) |
 | F31 | Methods ledger "text as written on each date" banner | done (M1012) |
+| Low a | Annual-distance and GTC bases labelled | done (M1025): no edit needed |
+| Low b | Capacity and resistance definitions unified | done (M1025): two glossary entries |
+| Low c | Five start counts labelled | done (M1025): start counts labelled |
 | Low d | Reference to a non-existent "Comparison tab" removed | done (M1012) |
 | Low e | "Peak load 216.5 %" says "absolute" | done (M1012) |
 | Low g | `cloud_monthly_payload.py` no longer names the M930a run | done (M1013) |
+| Low h | `throughput_c1.csv` `gtc` / `fce` columns labelled by basis | done (M1025): docstring of tools/throughput_c1.py states the basis |
+| Dist | GPS distance scale (-1.4 to -1.7 %) as a limitation line | done (M1025): limitation line, no number |
 | D2 / dec. 3 | Registered quadratic slope first, others beside it (Director) | done (M1017): the resistance card opens with the quadratic slopes; director go-with-changes applied |
 | D11 | Start-rate ratio shown by SoC bin | done (M1018) |
 | dec. 2 | Fuel headline 6.123, old value noted | done (M1013) |
@@ -186,5 +185,6 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | M495 | One-shot held-out look (decision 1), after the above is frozen | done (M1022): run once; not established on both sides |
 | A1 | Buffer by time scale (1 s to 30 min) and required buffer size; uses the torque decoder | done (M1023): computed and audited; verdict not established (fast stratum below floor); dashboard card not built |
 | A2 | Resistance map from the circuit model (secondary) | done (M1020 registration, M1026 map): descriptive, not for display |
+| A3 | Censored (Tobit) input-limit map and utilisation by temperature (M998-16); BMS limits as a smooth map in coldest probe and SoC; register values, never delivered power | done (M1027): descriptive, not for display; Tobit model dropped (recorded deviation) |
 | D9, D10 | One car, one driver as a limit; about 2,000 km of cloud movement outside the logs (bounded) | done (M1016: one car and driver; distance outside the logs bound to the cloud block) |
 | Limits text | Belt state cannot count occupants; wiper state cannot measure rain; cloud RPM, cruise setting, passenger presence empty | done (M1016) |

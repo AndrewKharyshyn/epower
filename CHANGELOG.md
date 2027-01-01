@@ -4,6 +4,14 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1027 — how far the input limit sits below its maximum, by temperature and charge level (2027-01-01)
+
+New analysis 3 of the 2026-12-31 audit. BMS-reported input possible power (logged / app-calculated) by coldest probe and SoC, and how much of it the logged charge power uses. Protocol `analyses/M1027_spec.md` (Rev 1 before any value), tool `tools/m1027_input_limit.py`, result `analyses/M1027_result.json`. Blind audit reproduced every cell (`analyses/M1027_audit.json`); Director accepted with caveats. Descriptive, not for display or article; no dashboard change. Recorded deviation from the audit item: no censored (Tobit) model, since it would add nothing below the maximum and rest on an untestable assumption above it.
+
+kW era, coldest probe 0-5 C: median BMS-reported input possible power 42.5 kW [41.5, 44.12] at SoC 40-55 % and 22.5 kW [20.75, 23.75] at 72-100 %. In supported utilisation cells the median ratio of logged charge power to the reported limit is 0.095-0.155.
+
+Caveats: utilisation: with the limit at its maximum the ratio is an upper bound if the register byte saturates; below the maximum the samples are selected on the outcome; a ratio above 1 is a pairing or register property; a zero-width interval ([0, 0] or [1, 1]) is degenerate, not certainty; the interval of the at-maximum share crosses one half, so the class is unstable, in: hp 15 C, SoC 60-66, hp 20 C, SoC 66-72; the coldest probe puts 28 % of the used seconds into another 5 C bin than the probe mean would; effective days use seconds shares; on unit shares four exploratory cells would count as supported; they stay exploratory (audit); the blind audit saw the result before writing its code, so choices the protocol left open were settled by comparison, not independently; 5972 of 81428 samples lack a probe or SoC reading and are dropped; whether they differ from the rest is not assessed; no multiplicity control.
+
 ## M1026 — the circuit-model resistance map (2027-01-01)
 
 New analysis 2 of the 2026-12-31 audit: the readable map of the estimator registered in M1020. It reads the frozen development fit only (no raw file, no later drive, no trend), so the 2027-05-11 scoring is untouched. Protocol `analyses/M1026_spec.md` (Rev 1 before any value), tool `tools/m1026_r_map_view.py`, result `analyses/M1026_result.json`. Blind audit reproduced every value (`analyses/M1026_audit.json`); Director accepted with disclosures. Descriptive, not for display; no dashboard change.
