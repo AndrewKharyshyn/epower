@@ -4,9 +4,9 @@ Written 2027-01-01 from `docs/audit_1231_plan.md` (the ledger, which holds the s
 
 | Status | Rows |
 |---|---|
-| done | 74 |
+| done | 75 |
 | partly | 16 |
-| not started | 43 |
+| not started | 42 |
 | waiting | 16 |
 | total | 149 |
 
@@ -20,7 +20,7 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 4. **Disclosures that need a computation**: current offset and channel choice (Precision), GPS distance scale (Dist), torque alignment.
 5. **Owner's own action**: keep logging with frozen logger settings to mid-June 2027.
 
-## Not started (43)
+## Not started (42)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -35,7 +35,6 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | Torque | Alignment sensitivity beside the charge split | todo |
 | D8 | `mde*` keys renamed or recomputed (true detectable effect 1.43x) | todo |
 | M998-14 | Resistance presentation wording | todo |
-| M495 | One-shot held-out look (decision 1), after the above is frozen | todo |
 | A1 | Buffer by time scale (1 s to 30 min) and required buffer size; uses the torque decoder | todo |
 | A2 | Resistance map from the circuit model (secondary) | todo |
 | A3 | Censored (Tobit) input-limit map and utilisation by temperature (M998-16); BMS limits as a smooth map in coldest probe and SoC; register values, never delivered power | todo |
@@ -76,7 +75,7 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | M998-18 | Per-analysis profile; cold, warm, one-trip, 70-drive, cloud-only, resume timing record (timings recorded at the next ingestion) | partly: XT_TIMINGS on in run_ingest; table in docs/ingest_recovery_m1010.md filled at the next ingestions |
 | Opt 1 | Rehearse stamp and post-step checks before the long stages | partly: stage stamp_rehearsal rehearses the re-stamp plan; post-step checks are not rehearsed |
 | Accept | Tests: no-change run rebuilds nothing numeric; label change does not reread raw; cloud-only addition refreshes only coverage-dependent blocks; editing one old drive rebuilds neighbours and dependent fits; kill between staging and publishing leaves the last release intact | partly: table in docs/ingest_recovery_m1010.md (label change and neighbour rebuild need the target design) |
-| F3 | Saved fit bound to the frozen count (606 drives to 10-17); criteria status shown | partly (M1012): frozen date and drive / day floors shown; registered evaluation not run (M495 look is in the next package) |
+| F3 | Saved fit bound to the frozen count (606 drives to 10-17); criteria status shown | partly (M1022): the registered evaluation was run once; the dashboard paragraph still to be updated |
 | F5 | Logged km and odometer both labelled | partly (M1012): logged km and odometer labelled in the Health row; other mentions not swept |
 | F6 | Per-block "as of date, N drives" | partly (M1012): sentence limited to the stamped blocks; per-block date tags not built |
 | F8 | Debt recovery as cumulative incidence with n | partly (M1012): text corrected; cumulative-incidence estimate and n per horizon not built |
@@ -110,7 +109,7 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | Season | Spring-against-autumn matching | waits (spring) |
 | Paper | One paper (section 9 of the report): outline only on request; readiness items above | waits (owner) |
 
-## Done (74)
+## Done (75)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -186,5 +185,6 @@ Merged for this audit: M1009 (PR 675), M1010 (PR 677), M1012 to M1017 (PRs 678, 
 | D4 / alpha | Alpha plan reserved for 2027-05-11; earlier looks labelled interim | done (M1020): one confirmatory test (M622 month 12), others secondary; page already labels between-look verdicts as not a formal test |
 | D7 | Claims registry: claim, primary estimator, alternatives, looks | done (M1020): docs/claims_registry.md, checked in CI |
 | D5, D6 | State at scoring that post-freeze drives already feed displayed resistance and hazard fits | done (M1016: stated on the Methods tab) |
+| M495 | One-shot held-out look (decision 1), after the above is frozen | done (M1022): run once; not established on both sides |
 | D9, D10 | One car, one driver as a limit; about 2,000 km of cloud movement outside the logs (bounded) | done (M1016: one car and driver; distance outside the logs bound to the cloud block) |
 | Limits text | Belt state cannot count occupants; wiper state cannot measure rain; cloud RPM, cruise setting, passenger presence empty | done (M1016) |

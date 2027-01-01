@@ -1,0 +1,204 @@
+{
+ "claim": "analyses/M1022_result.json follows from M1022_spec.md + M495_frozen_fit.json on the held-out complete-case rows",
+ "verdict": "accept",
+ "authorCodeRead": false,
+ "items": {
+  "hardStops_trainingCounts_predictions_p1p99": "pass (relative diff <= 2.3e-16)",
+  "shas_fit_model_tables_spec_tool": "pass (match recorded values)",
+  "counts": "pass (equal)",
+  "pointValues": "pass (all equal at stored rounding)",
+  "primaryIntervals95and975": "pass (identical, seed 42)",
+  "jackknifeIntervals": "pass with note: equal only with the bias-corrected jackknife centre, which the spec does not state; centring on the full estimate shifts ends by <= 0.0048, D-states unchanged",
+  "supportSplitIntervals": "pass (within Monte Carlo error, 10 other seeds, |z| <= 2.6)",
+  "support_D3_bands_perDrive": "pass",
+  "statesAndWording": "pass (equal)",
+  "rawSpotCheck": "pass: 7 drives, all rows and columns equal; 7 sha256 present in the raw manifest",
+  "noHeldoutRawDriveMissingFromTables": "pass (342 of 342)",
+  "protocolOrder": "pass: spec+tool commit 12:29:17, tables 12:39, result commit 12:49; spec and tool unchanged since; one-run rule itself not verifiable"
+ },
+ "notVerified": [
+  "master CSV MD5 and dates (shell read blocked by the repo guard hook; held-out set derived from table file names)",
+  "raw identity of all files (7 checked)",
+  "tool implementation (not read, per brief)"
+ ],
+ "reproduced": {
+  "start": {
+   "counts": {
+    "nDrives": 341,
+    "nDays": 57,
+    "atRiskSeconds": 149494,
+    "events": 1663,
+    "essDays": 37.39
+   },
+   "point": {
+    "prevalence": 0.011124192275275262,
+    "OE": 1.2938254752273892,
+    "logLoss": 0.058610184889993755,
+    "skillVsB0": 0.045990907166971406,
+    "skillVsB1": 0.02475135224166236,
+    "dLogLossB1minusModel": 0.001487498941419363,
+    "brier": 0.010819484323639583,
+    "skillVsLaterConstant": 0.04084005325054785,
+    "prAuc": 0.04880838244175356,
+    "lift": 4.3875888904074,
+    "calSlope": 0.6452128193261625,
+    "calIntercept": -1.2499002604417997
+   },
+   "ci95": {
+    "OE": [
+     1.1928541237737484,
+     1.3946678211886319
+    ],
+    "skillVsB0": [
+     0.013313889826666776,
+     0.06981508917150013
+    ],
+    "skillVsB1": [
+     -0.005426786701009549,
+     0.04673258203534305
+    ],
+    "dLogLossB1minusModel": [
+     -0.0002907875489775894,
+     0.003122243285708614
+    ],
+    "prAuc": [
+     0.031198797597118202,
+     0.06380025476277668
+    ],
+    "lift": [
+     3.472039830770968,
+     5.077462887399355
+    ],
+    "calSlope": [
+     0.4869454354683223,
+     0.7530546064248547
+    ]
+   },
+   "states": {
+    "D1": "PASS",
+    "D2": "indeterminate",
+    "D3": "MATERIAL",
+    "jackknifeD1": "PASS",
+    "jackknifeD2": "indeterminate"
+   },
+   "wording": "not established: D2 indeterminate; D3 MATERIAL [extrapolation]",
+   "perDrive": {
+    "minEvents": 3,
+    "nDrivesEligible": 131,
+    "medianSkillVsB0": -0.04747024707690861,
+    "shareSkillAbove0": 0.4122137404580153
+   },
+   "exclusions": {
+    "heldRowsAll": 151955,
+    "heldEventsAll": 1664,
+    "heldDrivesAll": 342,
+    "rowsKeptShare": 0.9838044157809878,
+    "eventsKeptShare": 0.9993990384615384,
+    "trainRowsKeptShare": 0.9608787337876077,
+    "trainEventsKeptShare": 0.9759487740121818,
+    "missingByColumn": {
+     "soc": 0.003290447829949656,
+     "speed": 7.897074791879174e-05,
+     "tpack": 0.004040669935178178,
+     "demand": 0.015168964496067914,
+     "durationS": 0.0
+    }
+   }
+  },
+  "stop": {
+   "counts": {
+    "nDrives": 297,
+    "nDays": 57,
+    "atRiskSeconds": 139747,
+    "events": 1482,
+    "essDays": 25.24
+   },
+   "point": {
+    "prevalence": 0.010604878816718784,
+    "OE": 0.8969775001841477,
+    "logLoss": 0.05121502108210766,
+    "skillVsB0": 0.15197852374341725,
+    "skillVsB1": 0.18903547641503227,
+    "dLogLossB1minusModel": 0.011938199055939076,
+    "brier": 0.010240988306088158,
+    "skillVsLaterConstant": 0.12844639584063122,
+    "prAuc": 0.05702210886918558,
+    "lift": 5.37696939820653,
+    "calSlope": 0.9850231970579283,
+    "calIntercept": -0.16895916089541774
+   },
+   "ci95": {
+    "OE": [
+     0.7675671949055997,
+     1.0061542200854354
+    ],
+    "skillVsB0": [
+     0.11826909620607405,
+     0.17891468719482878
+    ],
+    "skillVsB1": [
+     0.16544127981430878,
+     0.21972884133057677
+    ],
+    "dLogLossB1minusModel": [
+     0.010643006182118242,
+     0.013395041713966042
+    ],
+    "prAuc": [
+     0.035204907121497694,
+     0.07341768752233294
+    ],
+    "lift": [
+     3.8670151991537347,
+     6.410802943930024
+    ],
+    "calSlope": [
+     0.8635655173004162,
+     1.0616041613962526
+    ]
+   },
+   "states": {
+    "D1": "PASS",
+    "D2": "indeterminate",
+    "D3": "MATERIAL",
+    "jackknifeD1": "PASS",
+    "jackknifeD2": "indeterminate"
+   },
+   "wording": "not established: D2 indeterminate; D3 MATERIAL [extrapolation]",
+   "perDrive": {
+    "minEvents": 3,
+    "nDrivesEligible": 112,
+    "medianSkillVsB0": 0.06307687277755619,
+    "shareSkillAbove0": 0.7589285714285714
+   },
+   "exclusions": {
+    "heldRowsAll": 140936,
+    "heldEventsAll": 1494,
+    "heldDrivesAll": 301,
+    "rowsKeptShare": 0.9915635465743317,
+    "eventsKeptShare": 0.9919678714859438,
+    "trainRowsKeptShare": 0.9763586417986039,
+    "trainEventsKeptShare": 0.9772477640043935,
+    "missingByColumn": {
+     "soc": 0.0001419083839473236,
+     "speed": 0.0001064312879604927,
+     "tpack": 0.0010572174604075609,
+     "demand": 0.007698529829142306,
+     "durationS": 0.0
+    }
+   }
+  }
+ },
+ "methodConcerns": [
+  "calibration slope and intercept, Brier, prevalence and log-loss have no interval in the result (audit: start slope CI [0.487, 0.753], stop [0.864, 1.062])",
+  "jackknife centring convention not stated in the spec; no jackknife for skillVsB1 or PR-AUC",
+  "the D2 rule gives indeterminate at start although O/E 1.294 [1.193, 1.395] excludes 1: events are under-predicted",
+  "stop has 297 drives: 41 of 342 have no stop-risk rows and 4 more have none complete; state this beside the count",
+  "the frozen-fit intervals do not carry training uncertainty"
+ ],
+ "languageConcerns": [
+  "not established must not be reported as calibrated or no degradation",
+  "start: report beside skill vs B0 that skill vs B1 includes 0 and that median per-drive skill is -0.047 (41 percent of 131 drives above 0)",
+  "D3 MATERIAL comes from pack temperature below the training P1 (37 percent start, 45 percent stop); no temperature-effect reading"
+ ]
+}
