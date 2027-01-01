@@ -16,6 +16,10 @@ Status values: `todo`, `doing`, `done (M###)`, `dropped (reason)`, `waits (what)
 6. Logging to mid-June 2027 with frozen logger settings: owner's own action, not asked; remind at ingestion.
 7. Fallback mass: **keep frozen class means, versioned**.
 
+## Closing deliverables (owner 2027-01-01)
+ 1. Post-audit report: every item the audit requested mapped to its actual status.
+ 2. Every incomplete or pending item saved on GitHub and in memory for later.
+
 ## Order and merge rules
 M1009 (turnover per km, N03) is built by the session "Hidden studies and analyses" in worktree `m997-bms-review`: do not touch it.
 Then M1010, M1011, M1012, M1013, M1014. One payload branch at a time. Milestone numbers are re-checked when each PR opens.
