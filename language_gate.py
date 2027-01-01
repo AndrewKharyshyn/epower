@@ -1176,3 +1176,4 @@ RULES.append(Rule('M1007-crate-legacy', "phrase", 'M1007: the seasonal C-rate is
 RULES.append(Rule('M1007-brackets', "phrase", 'M1007 (Director): no yes/no against the unscaled 20,000 figure', phrase='scenario threshold: yes'))
 RULES.append(Rule('M1007-band', "phrase", 'M1007 (Director): no band-includes reading', phrase="a band that includes the study's assumed"))
 RULES.append(Rule('M1007-registry-legacy', "phrase", 'M1007: the threshold scenario blocks are on the rated reference', phrase='the threshold scenario blocks and the energy Monte Carlo'))
+RULES.append(Rule('M1011-pack-mean-four', "phrase", 'M1011: the batteryVsAmbient pack mean averages the probes present', phrase='pack-mean (4-sensor) first/peak'))
