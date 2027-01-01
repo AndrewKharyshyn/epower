@@ -91,7 +91,7 @@ Done when: every High row of report section 5 is gone from the rendered page and
 | F12 | Exceedance sentence from the value | done (M1012) |
 | N07 | End-of-second age clock (decision 4) | done (M1012) |
 | N10 | Observed maximum; hypothesis wording; language-gate rules | done (M1012): observed-maximum and hypothesis wording, gate rules |
-| M998-22 | 1,927.6 / 1,927.5: sum before rounding | todo |
+| M998-22 | 1,927.6 / 1,927.5: sum before rounding | done (M1013) |
 | Gen. share | Generator share stays a range, "about half"; a majority is unresolved (check the wording on the page) | todo |
 | Precision | Disclose where absent: 0.2 A current offset moves net energy about 20 kWh of 75; current-channel choice 17.6 kWh | todo |
 | F13 | Conclusions wording on "conservative" in both places | done (M1012) |
@@ -126,7 +126,7 @@ Done when: every High row of report section 5 is gone from the rendered page and
 | D2 / dec. 3 | Registered quadratic slope first, others beside it (Director) | todo |
 | D8 | `mde*` keys renamed or recomputed (true detectable effect 1.43x) | todo |
 | D11 | Start-rate ratio shown by SoC bin | todo |
-| dec. 2 | Fuel headline 6.123, old value noted | todo |
+| dec. 2 | Fuel headline 6.123, old value noted | done (M1013) |
 | M998-01 | Interrupted-parking wording, heading above the total | todo |
 | M998-14 | Resistance presentation wording | todo |
 | Intervals | Say which intervals cover day sampling only (L/100 km, engine hours per 10,000 km, starts per 100 km incl. debounce, resistance and spread slopes) | todo |

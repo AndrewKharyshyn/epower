@@ -10956,18 +10956,18 @@ function FuelReconcile() {
   const P = Z && Z.fuel01 && Z.fuel01.pooledAll, H = Z && Z.headline2km && Z.headline2km.e1, U = T && T.rows && T.rows["0.5+"] && T.rows["0.5+"].UplusZ0, A = E && E.arms && E.arms.P;
   const ci = c => c ? `${Number(c[0]).toFixed(2)}–${Number(c[1]).toFixed(2)}` : "no interval stored", v = x => x == null ? "—" : Number(x).toFixed(2), n = x => x == null ? "—" : x.toLocaleString("en-US");
   const rows = [
+    A && ["Headline: trips ≥ 2 km on full-resolution distance", v(A.est), ci(A.ci95), `${n(A.nTrips)} trips, ${n(A.nDays)} days`, "counter, ratio of sums, selection and distance at full resolution"],
     G && G.corpus && ["Reconstruction corpus", v(G.corpus.fuelL), "no interval stored", `${n(G.nDrives)} drives, ${n(G.commonSupport?.headline?.days)} days, ${n(G.kmProduction)} km`, "logged fuel rate integrated over engine-on samples, master distance"],
     B && ["Fuel-counter drives, canonical-clean", v(B.rawFleetL100), "no interval stored", `${n(B.nDrives)} drives, ${n(B.nDays)} days, ${n(B.totalDistKm)} km`, "app-calculated counter over integrated speed distance"],
     B && B.socBalancedFleetBoot && ["Same drives, SoC-balanced (scenario)", v(B.socBalancedFleetL100), ci(B.socBalancedFleetBoot.ci95), `${n(B.nDrives)} drives, ${n(B.nDays)} days`, `counter with a scenario correction (assumed ${B.capKwhAssumed} kWh and engine efficiency)`],
     P && ["Trips ≥ 0.5 km with fuel logged", v(P.est), ci(P.ci95), `${n(P.nTrips)} trips, ${n(P.nDays)} days`, "counter, ratio of sums, master distance"],
     U && ["Trips ≥ 0.5 km, trips with no fuel logged counted as zero", v(U.est), ci(U.ci95), `${n(U.nTrips)} trips, ${n(U.nDays)} days`, "counter, ratio of sums, master distance"],
-    H && ["Trips ≥ 2 km", v(H.est), ci(H.ci95), `${n(H.nTrips)} trips, ${n(H.nDays)} days`, "counter, ratio of sums, master distance"],
-    A && ["Trips ≥ 2 km on full-resolution distance", v(A.est), ci(A.ci95), `${n(A.nTrips)} trips, ${n(A.nDays)} days`, "counter, ratio of sums, selection and distance at full resolution"]
+    H && ["Former headline: trips ≥ 2 km, distance rounded to 0.1 km", v(H.est), ci(H.ci95), `${n(H.nTrips)} trips, ${n(H.nDays)} days`, "counter, ratio of sums, master distance"]
   ].filter(Boolean);
   return (<div data-fuel-reconcile="1" style={{overflowX:"auto"}}>
     <table style={{width:"100%",borderCollapse:"collapse",fontSize:11}}><thead><tr style={{color:"#64748b",textAlign:"left"}}><th style={{padding:"2px 8px"}}>Figure</th><th>L/100 km</th><th>95 % interval</th><th>Population</th><th>Method</th></tr></thead>
       <tbody>{rows.map(r => (<tr key={r[0]} style={{borderTop:"1px solid #e2e8f0"}}>{r.map((c, i) => (<td key={i} style={{padding:"2px 8px"}}>{c}</td>))}</tr>))}</tbody></table>
-    <p style={{fontSize:11,color:"#475569",marginTop:4}}>The figures differ in population, fuel source (rate or counter), distance basis and, in one row, a scenario correction. None is singled out as the correct one. Intervals are day-clustered 95 % bootstrap intervals; the scenario interval does not include the uncertainty of the assumed capacity and engine efficiency.</p>
+    <p style={{fontSize:11,color:"#475569",marginTop:4}}>The figures differ in population, fuel source (rate or counter), distance basis and, in one row, a scenario correction. The first row is the one quoted as the headline (owner choice); quoting it first does not rank the methods. Intervals are day-clustered 95 % bootstrap intervals; the scenario interval does not include the uncertainty of the assumed capacity and engine efficiency.</p>
   </div>);
 }
 
