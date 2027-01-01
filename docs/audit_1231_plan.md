@@ -113,16 +113,16 @@ Done when: every High row of report section 5 is gone from the rendered page and
 | F29 | Drop the 150 C motor class limit | done (M1012) |
 | F30 | "Range 41.5 points in fast-polled drives" | done (M1012) |
 | F31 | Methods ledger "text as written on each date" banner | done (M1012) |
-| Low a | Annual-distance and GTC bases labelled | todo |
-| Low b | Capacity and resistance definitions unified | todo |
-| Low c | Five start counts labelled | todo |
+| Low a | Annual-distance and GTC bases labelled | done (M1025): no edit needed |
+| Low b | Capacity and resistance definitions unified | done (M1025): two glossary entries |
+| Low c | Five start counts labelled | done (M1025): start counts labelled |
 | Low d | Reference to a non-existent "Comparison tab" removed | done (M1012) |
 | Low e | "Peak load 216.5 %" says "absolute" | done (M1012) |
 | Low f | Developer language removed (also milestone codes in payload text) | todo |
 | Low g | `cloud_monthly_payload.py` no longer names the M930a run | done (M1013) |
-| Low h | `throughput_c1.csv` `gtc` / `fce` columns labelled by basis | todo |
-| Dist | GPS distance scale (-1.4 to -1.7 %) as a limitation line | todo |
-| Torque | Alignment sensitivity beside the charge split | todo |
+| Low h | `throughput_c1.csv` `gtc` / `fce` columns labelled by basis | done (M1025): docstring of tools/throughput_c1.py states the basis |
+| Dist | GPS distance scale (-1.4 to -1.7 %) as a limitation line | done (M1025): limitation line, no number |
+| Torque | Alignment sensitivity beside the charge split | partly (M1025): wording line; no sensitivity figure |
 | D2 / dec. 3 | Registered quadratic slope first, others beside it (Director) | done (M1017): the resistance card opens with the quadratic slopes; director go-with-changes applied |
 | D8 | `mde*` keys renamed or recomputed (true detectable effect 1.43x) | todo |
 | D11 | Start-rate ratio shown by SoC bin | done (M1018) |
@@ -155,9 +155,9 @@ One pre-registered spec set and audit round (blind audit, Director). Split into 
 | M495 | One-shot held-out look (decision 1), after the above is frozen | done (M1022): run once; not established on both sides |
 | A1 | Buffer by time scale (1 s to 30 min) and required buffer size; uses the torque decoder | done (M1023): computed and audited; verdict not established (fast stratum below floor); dashboard card not built |
 | A2 | Resistance map from the circuit model (secondary) | done (M1020 registration, M1026 map): descriptive, not for display |
-| A3 | Censored (Tobit) input-limit map and utilisation by temperature (M998-16); BMS limits as a smooth map in coldest probe and SoC; register values, never delivered power | todo |
+| A3 | Censored (Tobit) input-limit map and utilisation by temperature (M998-16); BMS limits as a smooth map in coldest probe and SoC; register values, never delivered power | done (M1027): descriptive, not for display; Tobit model dropped (recorded deviation) |
 | A4 | Uncertainty displays: monthly closure residuals (N08), weeks and timing flags on the power map (N09), paired resistance estimates (M998-14), spread step/cadence sensitivity (M998-15) | todo |
-| A5 | Within-trip temperature hours with an unknown row (M998-17) | todo |
+| A5 | Within-trip temperature hours with an unknown row (M998-17) | done (M1028): descriptive; not in the All-year model or dashboard |
 | Exposure | Calendar and cycling exposure: joint distributions, resampling whole weeks or journey chains; no split into two ageing rates | todo |
 | Imbalance | M949 scored as frozen; quiet, loaded and relaxation spread kept separate; no "imbalance growing" | todo |
 | Rotation help | Battery help during engine rotation (one of the three reader results of section 9) | todo |

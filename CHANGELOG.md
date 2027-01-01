@@ -4,18 +4,30 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
-## M1028 (2027-01-01): Dashboard HTML text is at least 11 px
+## M1029 (2027-01-01): Dashboard HTML text is at least 11 px
 
 **Rationale.** Readability only: HTML text sizes below 11 px are raised to 11 px and two wide tables are tightened so they do not scroll; no text or figure changes. Accessibility items are dropped by owner decision; text inside charts is a later step. Also removes the run lines that the changelog tool had added to the M1021 and M1025 entries from an unrelated ingestion run.
 
 **State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
 
-**Gates (runs/20261231T034618Z).** peak_convention_payload=ok; allyear_model=ok; m850_refresh=ok; soc_bands_linked=ok; study_refresh=ok; window_use_episodes=ok; carry_decimation_leaves=ok; prune_carried=ok; dependency_audit=ok; stamp_basis=ok; restamp_ingest=ok; stamp_dependencies=ok; leaf_guard=gate_failed -> gate_failed.
+**Files.** `analyses/M1029_spec.md`, `analyses/M1029_result.json`.
 
-**Delta flags.** powerFade: reading changed (powerFade.A2: withinSeedNoiseOfZero -> excludesZero); cellSpreadSupport: floor20 winner within 0.2 mV of the runner-up on another day (near-tie); winterFreeze: first sub-zero pack reading (E1): refit as a NEW VERSION, route to the Director.
 
-**Files.** `analyses/M1028_spec.md`, `analyses/M1028_result.json`.
+## M1028 — drive hours by battery temperature, second by second (2027-01-01)
 
+Item A5 of the 2026-12-31 audit. The All-year model puts each whole drive into one pack-temperature band by its average; here each second is placed by the reading held at that time (at most 60 s), with an unknown row. Protocol `analyses/M1028_spec.md` (Rev 1 before any value), tool `tools/m1028_temp_hours.py`, result `analyses/M1028_result.json`. Blind audit reproduced every compared value (`analyses/M1028_audit.json`); Director accepted with notes. Descriptive; no dashboard or model change (replacing or showing the All-year row is a separate decision).
+
+In the logged window (943 drives, 177 days), held-reading hours at 25-35 C are 95.82 h placed by time against 109.3 h for the same seconds placed by the drive average; at 35 C and above 105.86 against 97.1 h; 5.74 h unknown. The annual composition is range-only; no annual shift is claimed.
+
+Notes: intervals resample calendar days only; they do not cover the hold rule or probe error; unknown is not redistributed; annual values are a range only (5 of 12 calendar months unsupported); the paired differences have no bracket; intervals are conditional on day sampling and the bands are not adjusted for multiplicity; the two-band shares are over the 938 drives with readings, not over all 943; a 10 s hold raises the unknown window hours from 5.74 to 23.81; the matched row is not recomputed there, so the hold sensitivity of the shift is untested; window hours carry no interval; the blind audit did not review the code, the test or the order of protocol and result.
+
+## M1027 — how far the input limit sits below its maximum, by temperature and charge level (2027-01-01)
+
+New analysis 3 of the 2026-12-31 audit. BMS-reported input possible power (logged / app-calculated) by coldest probe and SoC, and how much of it the logged charge power uses. Protocol `analyses/M1027_spec.md` (Rev 1 before any value), tool `tools/m1027_input_limit.py`, result `analyses/M1027_result.json`. Blind audit reproduced every cell (`analyses/M1027_audit.json`); Director accepted with caveats. Descriptive, not for display or article; no dashboard change. Recorded deviation from the audit item: no censored (Tobit) model, since it would add nothing below the maximum and rest on an untestable assumption above it.
+
+kW era, coldest probe 0-5 C: median BMS-reported input possible power 42.5 kW [41.5, 44.12] at SoC 40-55 % and 22.5 kW [20.75, 23.75] at 72-100 %. In supported utilisation cells the median ratio of logged charge power to the reported limit is 0.095-0.155.
+
+Caveats: utilisation: with the limit at its maximum the ratio is an upper bound if the register byte saturates; below the maximum the samples are selected on the outcome; a ratio above 1 is a pairing or register property; a zero-width interval ([0, 0] or [1, 1]) is degenerate, not certainty; the interval of the at-maximum share crosses one half, so the class is unstable, in: hp 15 C, SoC 60-66, hp 20 C, SoC 66-72; the coldest probe puts 28 % of the used seconds into another 5 C bin than the probe mean would; effective days use seconds shares; on unit shares four exploratory cells would count as supported; they stay exploratory (audit); the blind audit saw the result before writing its code, so choices the protocol left open were settled by comparison, not independently; 5972 of 81428 samples lack a probe or SoC reading and are dropped; whether they differ from the rest is not assessed; no multiplicity control.
 
 ## M1026 — the circuit-model resistance map (2027-01-01)
 

@@ -1,1 +1,377 @@
-{"milestone":"M1028","measuredAt":"1366x768, all disclosures open, All view","htmlElementsBelow11px":{"main":2160,"after":"menu group labels and a few others raised; 6 to 10 per tab before the menu fix, 0 on the two tabs rechecked after it"},"svgTextBelow11px":"unchanged, about 430; later milestone","pageWiderThanWindow":false,"clippedHtmlBoxes":0,"newSidewaysScrollers":0,"dropped":"accessibility items, by owner decision in chat"}
+{
+ "milestone": "M1028",
+ "spec": "analyses/M1028_spec.md",
+ "status": "descriptive; held-reading hours of logged driving only, never measured or parked hours; no dashboard change",
+ "nDrives": 943,
+ "nDays": 177,
+ "window": [
+  "2026-05-12",
+  "2026-12-28"
+ ],
+ "bandsC": "lt10 < 10 <= 10to25 < 25 <= 25to35 < 35 <= ge35",
+ "windowHours": {
+  "time": {
+   "lt10": 19.49,
+   "10to25": 85.6,
+   "25to35": 95.82,
+   "ge35": 105.86,
+   "unknown": 5.74
+  },
+  "average": {
+   "lt10": 20.17,
+   "10to25": 81.34,
+   "25to35": 109.67,
+   "ge35": 97.35,
+   "unknown": 3.99
+  },
+  "matched": {
+   "lt10": 20.04,
+   "10to25": 80.34,
+   "25to35": 109.3,
+   "ge35": 97.1,
+   "unknown": 5.74
+  }
+ },
+ "unknownHoursByCause": {
+  "beforeFirst": 0.6,
+  "gapRemainder": 1.14,
+  "channelAbsent": 3.99,
+  "rawMissing": 0.0
+ },
+ "annualHours": {
+  "lt10": {
+   "time": {
+    "point": 51.04,
+    "ci95": [
+     41.46,
+     61.08
+    ],
+    "bracket": [
+     20.72,
+     82.38
+    ]
+   },
+   "average": {
+    "point": 52.64,
+    "ci95": [
+     41.72,
+     64.46
+    ],
+    "bracket": [
+     21.38,
+     82.56
+    ]
+   },
+   "matched": {
+    "point": 52.29,
+    "ci95": [
+     41.6,
+     63.66
+    ],
+    "bracket": [
+     21.24,
+     81.81
+    ]
+   },
+   "differenceTimeMinusMatched": {
+    "point": -1.26,
+    "ci95": [
+     -5.28,
+     2.59
+    ]
+   },
+   "differenceTimeMinusAverage": {
+    "point": -1.61,
+    "ci95": [
+     -5.67,
+     2.27
+    ]
+   }
+  },
+  "10to25": {
+   "time": {
+    "point": 170.49,
+    "ci95": [
+     149.34,
+     193.18
+    ],
+    "bracket": [
+     103.49,
+     212.9
+    ]
+   },
+   "average": {
+    "point": 163.68,
+    "ci95": [
+     140.24,
+     189.03
+    ],
+    "bracket": [
+     93.08,
+     209.14
+    ]
+   },
+   "matched": {
+    "point": 162.11,
+    "ci95": [
+     139.02,
+     187.14
+    ],
+    "bracket": [
+     91.85,
+     207.89
+    ]
+   },
+   "differenceTimeMinusMatched": {
+    "point": 8.38,
+    "ci95": [
+     -0.05,
+     16.91
+    ]
+   },
+   "differenceTimeMinusAverage": {
+    "point": 6.81,
+    "ci95": [
+     -1.93,
+     15.38
+    ]
+   }
+  },
+  "25to35": {
+   "time": {
+    "point": 141.45,
+    "ci95": [
+     111.02,
+     175.27
+    ],
+    "bracket": [
+     113.34,
+     198.64
+    ]
+   },
+   "average": {
+    "point": 165.53,
+    "ci95": [
+     125.36,
+     209.27
+    ],
+    "bracket": [
+     127.92,
+     227.82
+    ]
+   },
+   "matched": {
+    "point": 165.08,
+    "ci95": [
+     124.96,
+     208.88
+    ],
+    "bracket": [
+     127.56,
+     226.95
+    ]
+   },
+   "differenceTimeMinusMatched": {
+    "point": -23.63,
+    "ci95": [
+     -43.94,
+     -5.59
+    ]
+   },
+   "differenceTimeMinusAverage": {
+    "point": -24.08,
+    "ci95": [
+     -44.4,
+     -6.11
+    ]
+   }
+  },
+  "ge35": {
+   "time": {
+    "point": 148.57,
+    "ci95": [
+     99.99,
+     202.79
+    ],
+    "bracket": [
+     111.31,
+     275.08
+    ]
+   },
+   "average": {
+    "point": 132.22,
+    "ci95": [
+     83.06,
+     188.68
+    ],
+    "bracket": [
+     98.65,
+     261.9
+    ]
+   },
+   "matched": {
+    "point": 132.06,
+    "ci95": [
+     82.95,
+     188.5
+    ],
+    "bracket": [
+     98.53,
+     261.6
+    ]
+   },
+   "differenceTimeMinusMatched": {
+    "point": 16.51,
+    "ci95": [
+     3.12,
+     31.3
+    ]
+   },
+   "differenceTimeMinusAverage": {
+    "point": 16.36,
+    "ci95": [
+     2.96,
+     31.16
+    ]
+   }
+  },
+  "unknown": {
+   "time": {
+    "point": 6.06,
+    "ci95": [
+     1.57,
+     13.62
+    ],
+    "bracket": [
+     4.71,
+     19.51
+    ]
+   },
+   "average": {
+    "point": 3.54,
+    "ci95": [
+     0.0,
+     10.61
+    ],
+    "bracket": [
+     2.87,
+     16.83
+    ]
+   },
+   "matched": {
+    "point": 6.06,
+    "ci95": [
+     1.57,
+     13.62
+    ],
+    "bracket": [
+     4.71,
+     19.51
+    ]
+   },
+   "differenceTimeMinusMatched": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "differenceTimeMinusAverage": {
+    "point": 2.52,
+    "ci95": [
+     1.36,
+     4.14
+    ]
+   }
+  }
+ },
+ "gap": {
+  "unobservedCalendarShare": 0.4167,
+  "headlineRangeOnly": true
+ },
+ "holdSensitivity": {
+  "10 s": {
+   "windowHours": {
+    "lt10": 18.78,
+    "10to25": 77.67,
+    "25to35": 88.56,
+    "ge35": 103.7,
+    "unknown": 23.81
+   },
+   "annualHours": {
+    "lt10": 49.17,
+    "10to25": 157.29,
+    "25to35": 129.62,
+    "ge35": 144.63,
+    "unknown": 36.9
+   }
+  },
+  "300 s": {
+   "windowHours": {
+    "lt10": 19.58,
+    "10to25": 86.02,
+    "25to35": 95.97,
+    "ge35": 105.87,
+    "unknown": 5.08
+   },
+   "annualHours": {
+    "lt10": 51.27,
+    "10to25": 171.18,
+    "25to35": 141.53,
+    "ge35": 148.59,
+    "unknown": 5.05
+   }
+  }
+ },
+ "spanningTwoBands": {
+  "atLeast60s": {
+   "drivesShare": 0.2548,
+   "hoursShare": 0.5306
+  },
+  "atLeastOneReading": {
+   "drivesShare": 0.2793,
+   "hoursShare": 0.5485
+  }
+ },
+ "meanCheckMismatches": {
+  "n": 0,
+  "first": []
+ },
+ "notes": [
+  "intervals resample calendar days only; they do not cover the hold rule or probe error",
+  "unknown is not redistributed",
+  "annual values are a range only (5 of 12 calendar months unsupported); the paired differences have no bracket; intervals are conditional on day sampling and the bands are not adjusted for multiplicity",
+  "the two-band shares are over the 938 drives with readings, not over all 943",
+  "a 10 s hold raises the unknown window hours from 5.74 to 23.81; the matched row is not recomputed there, so the hold sensitivity of the shift is untested",
+  "window hours carry no interval",
+  "the blind audit did not review the code, the test or the order of protocol and result"
+ ],
+ "m852Check": {
+  "m852MasterMd5": "9d43013775f03224b12ac0d00da2d116",
+  "sameMaster": true,
+  "rows": {
+   "lt10": {
+    "m852": 52.64,
+    "here": 52.64
+   },
+   "10to25": {
+    "m852": 163.68,
+    "here": 163.68
+   },
+   "25to35": {
+    "m852": 165.53,
+    "here": 165.53
+   },
+   "ge35": {
+    "m852": 132.22,
+    "here": 132.22
+   }
+  }
+ },
+ "provenance": {
+  "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+  "scriptSha256": "11a89dc2f4ae83429f5e90f0f2ca36ba6bf837dfd5d1c144293d23d38330bdd8",
+  "bootB": 4000,
+  "seed": 42
+ }
+}

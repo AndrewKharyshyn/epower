@@ -1,32 +1,31 @@
-# M1028 spec: readability (audit 2026-12-31: Type, a11y, cut-off text)
+# M1028 (audit 2026-12-31, item A5 / M998-17): drive hours by pack temperature, second by second, with an unknown row
 
-Structure and style only: no figure, wording, data or S.* change. Laptop only (1366 px wide is the measured width).
+Rev 0, 2027-01-01, before any time-resolved value. Descriptive; no dashboard or payload change. Seen (disclosed): the All-year model's band hours (`analyses/M852_allyear_exposure.json`), which put each whole drive into one band by its average pack temperature, and `S.exposureVector` (hours by T1 bin).
 
-## Baseline (main at M1025, rendered, 1366x768, all disclosures open, All view)
-Elements with text below 11 px: about 2,160 HTML and 430 SVG (smallest 6.5 px; SVG mostly Thermal 258, Highway vs City 111, Distribution 48). Charts without an accessible name: 65. Header cells with `scope`: 0 of 603. SVG labels cut at the chart edge: 4 (Highway vs City). Clipped HTML boxes: 0. Page wider than the window: no.
+## Question
+How different are the drive hours per pack-temperature band (< 10, 10 to 25, 25 to 35, >= 35 C; the M852 bands) when each second is placed by the temperature at that time, and how much driving time has no temperature reading?
 
-## Changes
-1. HTML text: every size below 11 px becomes 11 px, at the source.
-2. SVG text: size raised so the rendered size is at least 11 px where the label still fits; where it would overlap or be cut, the chart gets more room (viewBox margin, rotation, fewer tick labels, never fewer data marks). A label that cannot reach 11 px is listed with its reason.
-3. The 4 cut SVG labels are given room.
-4. `scope="col"` / `scope="row"` on header cells.
-5. Each chart without a name gets `role="img"` and an `aria-label` made from its section or card title only (no numbers, no claims).
-6. Hover-only readouts get the same action on keyboard focus.
+## Time-resolved hours per drive
+Raw file through the master's own readers (`compute_drive_summary_v6`: `_prep_bytes`, `_series` for T1 to T4 within -40 to 90 C, `_asof` 3 s merge, pack value = mean of the probes present in the row), as for `T_pack_mean_avg`. Each reading holds until the next one, at most 60 s. Unknown = the drive's `duration_s` minus the seconds assigned (before the first reading, gaps beyond 60 s, drives without the channel). Sensitivity: hold 10 s and 300 s.
+
+## Estimates
+Same drive set, calendar window, month supports, seasons, equal-month composition and calendar-day bootstrap (seed 42, 4000 draws) as M852 (`tools/allyear_exposure.py`, imported, not edited):
+1. Logged-window hours per band, both ways (drive average; time-resolved), plus unknown. Not annualised.
+2. The composed annual drive hours per band, both ways, with unknown; intervals, and the paired interval of the difference (same draws).
+3. Share of drives (and of hours) whose readings span two or more bands.
+Check: the drive-average composition reproduces the M852 file if its master MD5 equals the current one; otherwise both values are printed.
+
+## Reading
+No test. The time-resolved row is a second row beside the M852 row, not a replacement; replacing or displaying it is a separate decision (M852 amendment). Still the probe-mean temperature during logged driving only: no parked hours, no cell temperature, no ageing statement.
 
 ## Checks
-Rendered visible text on every tab and mode is identical to main (apart from tick labels deliberately thinned, each listed); no chart is removed and no data mark changes; the measurement above is rerun and reported; screenshots of the most changed charts; no horizontal page overflow at 1366 px; semantic gate; jsdom tests; post-step idempotence.
+Known-answer test (hold rule, unknown remainder, band edges). Blind audit; Director decision.
 
-## Review
-Director review of this spec (structure only). No blind audit.
-
-## Rev 2: Director review (go-with-changes, applied)
-Split in two milestones so each can be verified. **M1028 (this one):** HTML text to at least 11 px; `scope` on true header cells; accessible names; keyboard path for hover readouts. **Later milestone:** SVG text size and the 4 cut labels (conditions R3 to R6 of the review).
-- Names are the visible section or card title, read at run time from the heading itself, plus "chart i of n" where a card holds several; existing names unchanged; small swatches are `aria-hidden`.
-- Charts get `role="group"`, not `role="img"`, so their text and readouts stay reachable.
-- Keyboard: focus calls the same state as hover and blur clears it; one tab stop per dense chart with arrow keys; focus changes no mode, filter or cohort.
-- `scope` only on `th` cells; report counts by value.
-- Checks added: visible text identical; no new clipped HTML box; no page overflow at 1366 px; the list of new names beside their titles passes the language gate.
-- The result is described as a readability and accessibility change, not as compliance with any standard. Remaining small text (SVG) is reported with its count.
-
-## Rev 3: owner decision (2027-01-01, in chat): accessibility is not needed
-Header scopes, accessible chart names and the keyboard path are dropped. M1028 raises HTML text below 11 px to 11 px only. SVG text and the cut labels stay for a later milestone.
+## Rev 1 (2027-01-01, before any time-resolved value): Director review applied
+1. A reading at time t holds min(next - t, 60 s, drive end - t); the rest of a longer gap is unknown. Bands plus unknown equal `duration_s` within 0.1 s; no negative unknown.
+2. Unknown is split by cause: before the first reading, gap remainder, channel absent, raw file missing. The drive-average row has its own unknown (`T_pack_mean_avg` missing). Unknown is never redistributed.
+3. **Primary comparison:** time-resolved against the same assigned seconds placed by the drive average (matched), paired difference with an interval. The raw difference (against the full drive-average row) is secondary: it mixes the band shift with the unknown.
+4. Same day indices per month for all ways; the M852 bracket and `headlineRangeOnly` are carried.
+5. A drive spans two bands when each holds at least 60 s; at least one reading is the sensitivity.
+6. Check: per-drive mean of the readings equals `T_pack_mean_avg` within 0.05 C; mismatches listed.
+7. The 10 s and 300 s holds give points only. No stress index. Wording: "held-reading hours", never measured hours. Intervals cover day sampling only.

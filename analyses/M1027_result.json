@@ -1,0 +1,2180 @@
+{
+ "milestone": "M1027",
+ "spec": "analyses/M1027_spec.md",
+ "status": "descriptive, not for display",
+ "quantity": "BMS-reported input possible power (logged / app-calculated), kW; temperature = coldest probe, lower edge of a 5 C bin; never delivered power or capability",
+ "flagKw": 63.7,
+ "counts": {
+  "drivesWithChannel": 714,
+  "samples": 81428,
+  "droppedNoProbeOrSoc": 5972,
+  "secondsSocBelow40": 0.0,
+  "secondsBinChangeVsMeanProbe": 166761.0,
+  "secondsUsed": 592759.0,
+  "excludedLimitNotPositive": 0,
+  "shareSecondsBinChangeVsMeanProbe": 0.281
+ },
+ "limitCells": {
+  "hp": {
+   "10 C, SoC 40-55": {
+    "nDrives": 11,
+    "nDays": 9,
+    "seconds": 1158.0,
+    "effectiveDays": 8.38,
+    "status": "exploratory",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 0.809,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "10 C, SoC 55-60": {
+    "nDrives": 7,
+    "nDays": 4,
+    "seconds": 541.0,
+    "effectiveDays": 2.64,
+    "status": "not shown"
+   },
+   "10 C, SoC 60-66": {
+    "nDrives": 4,
+    "nDays": 3,
+    "seconds": 347.0,
+    "effectiveDays": 2.7,
+    "status": "not shown"
+   },
+   "10 C, SoC 66-72": {
+    "nDrives": 1,
+    "nDays": 1,
+    "seconds": 100.0,
+    "effectiveDays": 1.0,
+    "status": "not shown"
+   },
+   "10 C, SoC 72-100": {
+    "nDrives": 2,
+    "nDays": 1,
+    "seconds": 213.0,
+    "effectiveDays": 1.0,
+    "status": "not shown"
+   },
+   "15 C, SoC 40-55": {
+    "nDrives": 33,
+    "nDays": 24,
+    "seconds": 3644.0,
+    "effectiveDays": 17.86,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 0.9899,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "15 C, SoC 55-60": {
+    "nDrives": 21,
+    "nDays": 16,
+    "seconds": 2550.0,
+    "effectiveDays": 12.22,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.9524,
+     "ci95": [
+      0.8421,
+      1.0
+     ],
+     "degenerate": false
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 0.8912,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "15 C, SoC 60-66": {
+    "nDrives": 30,
+    "nDays": 22,
+    "seconds": 3958.0,
+    "effectiveDays": 14.65,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.4333,
+     "ci95": [
+      0.2692,
+      0.6
+     ],
+     "degenerate": false
+    },
+    "medianKw": {
+     "estimate": 63.38,
+     "ci95": [
+      61.8,
+      "at the logged maximum"
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.3979,
+     "medianKw": 62.75
+    },
+    "classDisagrees": false
+   },
+   "15 C, SoC 66-72": {
+    "nDrives": 16,
+    "nDays": 10,
+    "seconds": 1891.0,
+    "effectiveDays": 7.48,
+    "status": "exploratory",
+    "shareAtMaximum": {
+     "estimate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": {
+     "estimate": 53.0,
+     "ci95": [
+      51.2,
+      55.5
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0,
+     "medianKw": 53.2
+    },
+    "classDisagrees": false
+   },
+   "15 C, SoC 72-100": {
+    "nDrives": 18,
+    "nDays": 8,
+    "seconds": 3205.0,
+    "effectiveDays": 5.45,
+    "status": "exploratory",
+    "shareAtMaximum": {
+     "estimate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": {
+     "estimate": 41.0,
+     "ci95": [
+      39.5,
+      43.2
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0,
+     "medianKw": 40.8
+    },
+    "classDisagrees": false
+   },
+   "20 C, SoC 40-55": {
+    "nDrives": 34,
+    "nDays": 23,
+    "seconds": 4537.0,
+    "effectiveDays": 15.82,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "20 C, SoC 55-60": {
+    "nDrives": 43,
+    "nDays": 31,
+    "seconds": 5746.0,
+    "effectiveDays": 20.31,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "20 C, SoC 60-66": {
+    "nDrives": 48,
+    "nDays": 33,
+    "seconds": 7254.0,
+    "effectiveDays": 26.79,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 0.968,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "20 C, SoC 66-72": {
+    "nDrives": 37,
+    "nDays": 25,
+    "seconds": 7304.0,
+    "effectiveDays": 15.42,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.5676,
+     "ci95": [
+      0.3611,
+      0.7436
+     ],
+     "degenerate": false
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 0.6314,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "20 C, SoC 72-100": {
+    "nDrives": 13,
+    "nDays": 11,
+    "seconds": 2110.0,
+    "effectiveDays": 5.74,
+    "status": "exploratory",
+    "shareAtMaximum": {
+     "estimate": 0.0769,
+     "ci95": [
+      0.0,
+      0.2727
+     ],
+     "degenerate": false
+    },
+    "medianKw": {
+     "estimate": 52.5,
+     "ci95": [
+      51.5,
+      58.0
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0589,
+     "medianKw": 50.2
+    },
+    "classDisagrees": false
+   },
+   "25 C, SoC 40-55": {
+    "nDrives": 56,
+    "nDays": 25,
+    "seconds": 10456.0,
+    "effectiveDays": 16.1,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "25 C, SoC 55-60": {
+    "nDrives": 61,
+    "nDays": 31,
+    "seconds": 11439.0,
+    "effectiveDays": 19.35,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "25 C, SoC 60-66": {
+    "nDrives": 56,
+    "nDays": 33,
+    "seconds": 14183.0,
+    "effectiveDays": 23.96,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "25 C, SoC 66-72": {
+    "nDrives": 33,
+    "nDays": 25,
+    "seconds": 10985.0,
+    "effectiveDays": 16.38,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 0.996,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "25 C, SoC 72-100": {
+    "nDrives": 14,
+    "nDays": 13,
+    "seconds": 1937.0,
+    "effectiveDays": 11.32,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.7857,
+     "ci95": [
+      0.5287,
+      1.0
+     ],
+     "degenerate": false
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 0.714,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "30 C, SoC 40-55": {
+    "nDrives": 30,
+    "nDays": 17,
+    "seconds": 5788.0,
+    "effectiveDays": 11.57,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "30 C, SoC 55-60": {
+    "nDrives": 46,
+    "nDays": 21,
+    "seconds": 10248.0,
+    "effectiveDays": 13.56,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "30 C, SoC 60-66": {
+    "nDrives": 55,
+    "nDays": 26,
+    "seconds": 26042.0,
+    "effectiveDays": 10.82,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "30 C, SoC 66-72": {
+    "nDrives": 47,
+    "nDays": 24,
+    "seconds": 20318.0,
+    "effectiveDays": 14.1,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "30 C, SoC 72-100": {
+    "nDrives": 16,
+    "nDays": 13,
+    "seconds": 2264.0,
+    "effectiveDays": 8.34,
+    "status": "exploratory",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 0.9441,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "35 C, SoC 40-55": {
+    "nDrives": 11,
+    "nDays": 5,
+    "seconds": 2172.0,
+    "effectiveDays": 4.4,
+    "status": "exploratory",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "35 C, SoC 55-60": {
+    "nDrives": 14,
+    "nDays": 6,
+    "seconds": 3120.0,
+    "effectiveDays": 4.83,
+    "status": "exploratory",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "35 C, SoC 60-66": {
+    "nDrives": 18,
+    "nDays": 8,
+    "seconds": 6186.0,
+    "effectiveDays": 5.51,
+    "status": "exploratory",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "35 C, SoC 66-72": {
+    "nDrives": 15,
+    "nDays": 7,
+    "seconds": 5419.0,
+    "effectiveDays": 4.17,
+    "status": "exploratory",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "35 C, SoC 72-100": {
+    "nDrives": 6,
+    "nDays": 4,
+    "seconds": 541.0,
+    "effectiveDays": 3.1,
+    "status": "not shown"
+   }
+  },
+  "kW": {
+   "-10 C, SoC 66-72": {
+    "nDrives": 1,
+    "nDays": 1,
+    "seconds": 122.0,
+    "effectiveDays": 1.0,
+    "status": "not shown"
+   },
+   "-10 C, SoC 72-100": {
+    "nDrives": 2,
+    "nDays": 1,
+    "seconds": 900.0,
+    "effectiveDays": 1.0,
+    "status": "not shown"
+   },
+   "-5 C, SoC 55-60": {
+    "status": "not shown",
+    "nDrives": 0
+   },
+   "-5 C, SoC 60-66": {
+    "nDrives": 2,
+    "nDays": 2,
+    "seconds": 222.0,
+    "effectiveDays": 2.0,
+    "status": "not shown"
+   },
+   "-5 C, SoC 66-72": {
+    "nDrives": 4,
+    "nDays": 4,
+    "seconds": 440.0,
+    "effectiveDays": 3.87,
+    "status": "not shown"
+   },
+   "-5 C, SoC 72-100": {
+    "nDrives": 4,
+    "nDays": 4,
+    "seconds": 2169.0,
+    "effectiveDays": 2.1,
+    "status": "not shown"
+   },
+   "0 C, SoC 40-55": {
+    "nDrives": 19,
+    "nDays": 15,
+    "seconds": 2861.0,
+    "effectiveDays": 12.7,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": {
+     "estimate": 42.5,
+     "ci95": [
+      41.5,
+      44.12
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0,
+     "medianKw": 42.75
+    },
+    "classDisagrees": false
+   },
+   "0 C, SoC 55-60": {
+    "nDrives": 21,
+    "nDays": 18,
+    "seconds": 2245.0,
+    "effectiveDays": 15.0,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": {
+     "estimate": 39.5,
+     "ci95": [
+      38.25,
+      41.0
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0,
+     "medianKw": 39.5
+    },
+    "classDisagrees": false
+   },
+   "0 C, SoC 60-66": {
+    "nDrives": 28,
+    "nDays": 22,
+    "seconds": 3179.0,
+    "effectiveDays": 17.08,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": {
+     "estimate": 36.25,
+     "ci95": [
+      34.75,
+      37.25
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0,
+     "medianKw": 35.25
+    },
+    "classDisagrees": false
+   },
+   "0 C, SoC 66-72": {
+    "nDrives": 30,
+    "nDays": 21,
+    "seconds": 3795.0,
+    "effectiveDays": 13.91,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": {
+     "estimate": 30.5,
+     "ci95": [
+      28.75,
+      31.5
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0,
+     "medianKw": 30.0
+    },
+    "classDisagrees": false
+   },
+   "0 C, SoC 72-100": {
+    "nDrives": 32,
+    "nDays": 21,
+    "seconds": 9062.0,
+    "effectiveDays": 13.05,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": {
+     "estimate": 22.5,
+     "ci95": [
+      20.75,
+      23.75
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0,
+     "medianKw": 20.75
+    },
+    "classDisagrees": false
+   },
+   "5 C, SoC 40-55": {
+    "nDrives": 37,
+    "nDays": 32,
+    "seconds": 5142.0,
+    "effectiveDays": 28.73,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.027,
+     "ci95": [
+      0.0,
+      0.0857
+     ],
+     "degenerate": false
+    },
+    "medianKw": {
+     "estimate": 53.25,
+     "ci95": [
+      51.0,
+      55.38
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0208,
+     "medianKw": 53.0
+    },
+    "classDisagrees": false
+   },
+   "5 C, SoC 55-60": {
+    "nDrives": 37,
+    "nDays": 30,
+    "seconds": 3881.0,
+    "effectiveDays": 24.84,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": {
+     "estimate": 48.5,
+     "ci95": [
+      47.25,
+      49.5
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0,
+     "medianKw": 48.0
+    },
+    "classDisagrees": false
+   },
+   "5 C, SoC 60-66": {
+    "nDrives": 53,
+    "nDays": 34,
+    "seconds": 5775.0,
+    "effectiveDays": 24.21,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": {
+     "estimate": 43.0,
+     "ci95": [
+      42.38,
+      44.25
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0,
+     "medianKw": 43.0
+    },
+    "classDisagrees": false
+   },
+   "5 C, SoC 66-72": {
+    "nDrives": 55,
+    "nDays": 32,
+    "seconds": 6362.0,
+    "effectiveDays": 22.84,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": {
+     "estimate": 38.0,
+     "ci95": [
+      37.5,
+      39.0
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0,
+     "medianKw": 38.25
+    },
+    "classDisagrees": false
+   },
+   "5 C, SoC 72-100": {
+    "nDrives": 86,
+    "nDays": 39,
+    "seconds": 25537.0,
+    "effectiveDays": 25.33,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": {
+     "estimate": 27.0,
+     "ci95": [
+      26.5,
+      27.25
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0,
+     "medianKw": 26.0
+    },
+    "classDisagrees": false
+   },
+   "10 C, SoC 40-55": {
+    "nDrives": 50,
+    "nDays": 35,
+    "seconds": 5506.0,
+    "effectiveDays": 30.91,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.72,
+     "ci95": [
+      0.6,
+      0.8333
+     ],
+     "degenerate": false
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 0.6544,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "10 C, SoC 55-60": {
+    "nDrives": 51,
+    "nDays": 31,
+    "seconds": 5486.0,
+    "effectiveDays": 24.41,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.0196,
+     "ci95": [
+      0.0,
+      0.0667
+     ],
+     "degenerate": false
+    },
+    "medianKw": {
+     "estimate": 58.75,
+     "ci95": [
+      58.25,
+      59.25
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0768,
+     "medianKw": 59.0
+    },
+    "classDisagrees": false
+   },
+   "10 C, SoC 60-66": {
+    "nDrives": 73,
+    "nDays": 44,
+    "seconds": 9317.0,
+    "effectiveDays": 31.76,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": {
+     "estimate": 53.0,
+     "ci95": [
+      52.25,
+      53.5
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0,
+     "medianKw": 53.0
+    },
+    "classDisagrees": false
+   },
+   "10 C, SoC 66-72": {
+    "nDrives": 85,
+    "nDays": 45,
+    "seconds": 13058.0,
+    "effectiveDays": 31.53,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": {
+     "estimate": 45.5,
+     "ci95": [
+      45.0,
+      46.5
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0,
+     "medianKw": 45.5
+    },
+    "classDisagrees": false
+   },
+   "10 C, SoC 72-100": {
+    "nDrives": 105,
+    "nDays": 48,
+    "seconds": 37349.0,
+    "effectiveDays": 33.01,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": {
+     "estimate": 32.5,
+     "ci95": [
+      31.75,
+      33.25
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0,
+     "medianKw": 32.0
+    },
+    "classDisagrees": false
+   },
+   "15 C, SoC 40-55": {
+    "nDrives": 45,
+    "nDays": 32,
+    "seconds": 5738.0,
+    "effectiveDays": 25.69,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 0.9974,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "15 C, SoC 55-60": {
+    "nDrives": 56,
+    "nDays": 37,
+    "seconds": 6694.0,
+    "effectiveDays": 27.7,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.9643,
+     "ci95": [
+      0.9091,
+      1.0
+     ],
+     "degenerate": false
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 0.9189,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "15 C, SoC 60-66": {
+    "nDrives": 86,
+    "nDays": 49,
+    "seconds": 14563.0,
+    "effectiveDays": 38.52,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.2791,
+     "ci95": [
+      0.1905,
+      0.3714
+     ],
+     "degenerate": false
+    },
+    "medianKw": {
+     "estimate": 61.88,
+     "ci95": [
+      61.25,
+      62.75
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.3304,
+     "medianKw": 61.75
+    },
+    "classDisagrees": false
+   },
+   "15 C, SoC 66-72": {
+    "nDrives": 83,
+    "nDays": 48,
+    "seconds": 17830.0,
+    "effectiveDays": 34.79,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": {
+     "estimate": 54.5,
+     "ci95": [
+      54.0,
+      55.25
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0105,
+     "medianKw": 54.5
+    },
+    "classDisagrees": false
+   },
+   "15 C, SoC 72-100": {
+    "nDrives": 69,
+    "nDays": 35,
+    "seconds": 18571.0,
+    "effectiveDays": 24.9,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": {
+     "estimate": 42.0,
+     "ci95": [
+      40.75,
+      43.12
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0,
+     "medianKw": 40.75
+    },
+    "classDisagrees": false
+   },
+   "20 C, SoC 40-55": {
+    "nDrives": 37,
+    "nDays": 25,
+    "seconds": 5462.0,
+    "effectiveDays": 18.94,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "20 C, SoC 55-60": {
+    "nDrives": 45,
+    "nDays": 26,
+    "seconds": 8204.0,
+    "effectiveDays": 20.36,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "20 C, SoC 60-66": {
+    "nDrives": 58,
+    "nDays": 36,
+    "seconds": 17933.0,
+    "effectiveDays": 24.83,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 0.9959,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "20 C, SoC 66-72": {
+    "nDrives": 42,
+    "nDays": 30,
+    "seconds": 14322.0,
+    "effectiveDays": 20.27,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 0.7857,
+     "ci95": [
+      0.65,
+      0.9118
+     ],
+     "degenerate": false
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 0.676,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "20 C, SoC 72-100": {
+    "nDrives": 17,
+    "nDays": 15,
+    "seconds": 2960.0,
+    "effectiveDays": 8.1,
+    "status": "exploratory",
+    "shareAtMaximum": {
+     "estimate": 0.1176,
+     "ci95": [
+      0.0,
+      0.3333
+     ],
+     "degenerate": false
+    },
+    "medianKw": {
+     "estimate": 57.0,
+     "ci95": [
+      54.25,
+      58.25
+     ],
+     "degenerate": false
+    },
+    "timeWeighted": {
+     "shareAtMaximum": 0.0922,
+     "medianKw": 55.25
+    },
+    "classDisagrees": false
+   },
+   "25 C, SoC 40-55": {
+    "nDrives": 19,
+    "nDays": 13,
+    "seconds": 3491.0,
+    "effectiveDays": 9.26,
+    "status": "exploratory",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "25 C, SoC 55-60": {
+    "nDrives": 35,
+    "nDays": 21,
+    "seconds": 6877.0,
+    "effectiveDays": 13.03,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "25 C, SoC 60-66": {
+    "nDrives": 54,
+    "nDays": 24,
+    "seconds": 21692.0,
+    "effectiveDays": 9.82,
+    "status": "exploratory",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "25 C, SoC 66-72": {
+    "nDrives": 43,
+    "nDays": 21,
+    "seconds": 13322.0,
+    "effectiveDays": 12.68,
+    "status": "supported",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "25 C, SoC 72-100": {
+    "nDrives": 13,
+    "nDays": 10,
+    "seconds": 1668.0,
+    "effectiveDays": 5.56,
+    "status": "exploratory",
+    "shareAtMaximum": {
+     "estimate": 0.8462,
+     "ci95": [
+      0.6364,
+      1.0
+     ],
+     "degenerate": false
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 0.7698,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "30 C, SoC 40-55": {
+    "nDrives": 15,
+    "nDays": 7,
+    "seconds": 2943.0,
+    "effectiveDays": 4.73,
+    "status": "exploratory",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "30 C, SoC 55-60": {
+    "nDrives": 29,
+    "nDays": 13,
+    "seconds": 6521.0,
+    "effectiveDays": 7.71,
+    "status": "exploratory",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "30 C, SoC 60-66": {
+    "nDrives": 44,
+    "nDays": 14,
+    "seconds": 37132.0,
+    "effectiveDays": 5.86,
+    "status": "exploratory",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "30 C, SoC 66-72": {
+    "nDrives": 33,
+    "nDays": 12,
+    "seconds": 28844.0,
+    "effectiveDays": 7.49,
+    "status": "exploratory",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 1.0,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "30 C, SoC 72-100": {
+    "nDrives": 19,
+    "nDays": 9,
+    "seconds": 4312.0,
+    "effectiveDays": 6.09,
+    "status": "exploratory",
+    "shareAtMaximum": {
+     "estimate": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "degenerate": true
+    },
+    "medianKw": "at the logged maximum",
+    "timeWeighted": {
+     "shareAtMaximum": 0.9211,
+     "medianKw": "at the logged maximum"
+    },
+    "classDisagrees": false
+   },
+   "35 C, SoC 55-60": {
+    "status": "not shown",
+    "nDrives": 0
+   },
+   "35 C, SoC 60-66": {
+    "nDrives": 2,
+    "nDays": 2,
+    "seconds": 1116.0,
+    "effectiveDays": 1.13,
+    "status": "not shown"
+   },
+   "35 C, SoC 66-72": {
+    "nDrives": 2,
+    "nDays": 2,
+    "seconds": 1350.0,
+    "effectiveDays": 1.98,
+    "status": "not shown"
+   },
+   "35 C, SoC 72-100": {
+    "nDrives": 1,
+    "nDays": 1,
+    "seconds": 118.0,
+    "effectiveDays": 1.0,
+    "status": "not shown"
+   }
+  }
+ },
+ "utilisation": {
+  "hp": {
+   "10 C": {
+    "limit below maximum": {
+     "nDrives": 15,
+     "nDays": 9,
+     "seconds": 938.0,
+     "effectiveDays": 6.2,
+     "status": "exploratory",
+     "medianRatio": {
+      "estimate": 0.13,
+      "ci95": [
+       0.11,
+       0.225
+      ]
+     },
+     "p95Ratio": {
+      "estimate": 0.445,
+      "ci95": [
+       0.38,
+       0.505
+      ]
+     },
+     "shareAbove0.8": "none observed",
+     "shareAbove1.0": "none observed"
+    },
+    "limit at maximum": {
+     "nDrives": 12,
+     "nDays": 10,
+     "seconds": 345.0,
+     "effectiveDays": 7.02,
+     "status": "not shown"
+    }
+   },
+   "15 C": {
+    "limit below maximum": {
+     "nDrives": 55,
+     "nDays": 29,
+     "seconds": 3351.0,
+     "effectiveDays": 13.31,
+     "status": "supported",
+     "medianRatio": {
+      "estimate": 0.155,
+      "ci95": [
+       0.115,
+       0.195
+      ]
+     },
+     "p95Ratio": {
+      "estimate": 0.515,
+      "ci95": [
+       0.445,
+       0.58
+      ]
+     },
+     "shareAbove0.8": {
+      "estimate": 0.0069,
+      "ci95": [
+       0.0,
+       0.0142
+      ]
+     },
+     "shareAbove1.0": "none observed"
+    },
+    "limit at maximum": {
+     "nDrives": 50,
+     "nDays": 30,
+     "seconds": 2728.0,
+     "effectiveDays": 19.87,
+     "status": "supported",
+     "medianRatio": {
+      "estimate": 0.14,
+      "ci95": [
+       0.115,
+       0.165
+      ]
+     },
+     "p95Ratio": {
+      "estimate": 0.41,
+      "ci95": [
+       0.345,
+       0.48
+      ]
+     },
+     "shareAbove0.8": "none observed",
+     "shareAbove1.0": "none observed"
+    }
+   },
+   "20 C": {
+    "limit below maximum": {
+     "nDrives": 37,
+     "nDays": 24,
+     "seconds": 2109.0,
+     "effectiveDays": 12.69,
+     "status": "supported",
+     "medianRatio": {
+      "estimate": 0.13,
+      "ci95": [
+       0.105,
+       0.17
+      ]
+     },
+     "p95Ratio": {
+      "estimate": 0.505,
+      "ci95": [
+       0.37,
+       0.665
+      ]
+     },
+     "shareAbove0.8": {
+      "estimate": 0.0032,
+      "ci95": [
+       0.0,
+       0.012
+      ]
+     },
+     "shareAbove1.0": "none observed"
+    },
+    "limit at maximum": {
+     "nDrives": 85,
+     "nDays": 40,
+     "seconds": 8202.0,
+     "effectiveDays": 28.71,
+     "status": "supported",
+     "medianRatio": {
+      "estimate": 0.125,
+      "ci95": [
+       0.11,
+       0.135
+      ]
+     },
+     "p95Ratio": {
+      "estimate": 0.42,
+      "ci95": [
+       0.37,
+       0.48
+      ]
+     },
+     "shareAbove0.8": "none observed",
+     "shareAbove1.0": "none observed"
+    }
+   },
+   "25 C": {
+    "limit below maximum": {
+     "nDrives": 16,
+     "nDays": 14,
+     "seconds": 357.0,
+     "effectiveDays": 6.32,
+     "status": "not shown"
+    },
+    "limit at maximum": {
+     "nDrives": 93,
+     "nDays": 36,
+     "seconds": 18541.0,
+     "effectiveDays": 24.52,
+     "status": "supported",
+     "medianRatio": {
+      "estimate": 0.135,
+      "ci95": [
+       0.125,
+       0.15
+      ]
+     },
+     "p95Ratio": {
+      "estimate": 0.435,
+      "ci95": [
+       0.395,
+       0.48
+      ]
+     },
+     "shareAbove0.8": {
+      "estimate": 0.0004,
+      "ci95": [
+       0.0,
+       0.0013
+      ]
+     },
+     "shareAbove1.0": "none observed"
+    }
+   },
+   "30 C": {
+    "limit below maximum": {
+     "nDrives": 9,
+     "nDays": 8,
+     "seconds": 119.0,
+     "effectiveDays": 5.94,
+     "status": "not shown"
+    },
+    "limit at maximum": {
+     "nDrives": 71,
+     "nDays": 28,
+     "seconds": 25310.0,
+     "effectiveDays": 14.18,
+     "status": "supported",
+     "medianRatio": {
+      "estimate": 0.135,
+      "ci95": [
+       0.12,
+       0.14
+      ]
+     },
+     "p95Ratio": {
+      "estimate": 0.445,
+      "ci95": [
+       0.4099,
+       0.475
+      ]
+     },
+     "shareAbove0.8": {
+      "estimate": 0.0013,
+      "ci95": [
+       0.0,
+       0.0026
+      ]
+     },
+     "shareAbove1.0": {
+      "estimate": 0.0005,
+      "ci95": [
+       0.0,
+       0.0017
+      ]
+     }
+    }
+   },
+   "35 C": {
+    "limit at maximum": {
+     "nDrives": 20,
+     "nDays": 8,
+     "seconds": 7160.0,
+     "effectiveDays": 4.89,
+     "status": "exploratory",
+     "medianRatio": {
+      "estimate": 0.135,
+      "ci95": [
+       0.13,
+       0.15
+      ]
+     },
+     "p95Ratio": {
+      "estimate": 0.425,
+      "ci95": [
+       0.375,
+       0.465
+      ]
+     },
+     "shareAbove0.8": {
+      "estimate": 0.0018,
+      "ci95": [
+       0.0,
+       0.0042
+      ]
+     },
+     "shareAbove1.0": {
+      "estimate": 0.0009,
+      "ci95": [
+       0.0,
+       0.0021
+      ]
+     }
+    }
+   }
+  },
+  "kW": {
+   "-10 C": {
+    "limit below maximum": {
+     "nDrives": 2,
+     "nDays": 1,
+     "seconds": 459.0,
+     "effectiveDays": 1.0,
+     "status": "not shown"
+    }
+   },
+   "-5 C": {
+    "limit below maximum": {
+     "nDrives": 4,
+     "nDays": 4,
+     "seconds": 1083.0,
+     "effectiveDays": 2.12,
+     "status": "not shown"
+    }
+   },
+   "0 C": {
+    "limit below maximum": {
+     "nDrives": 57,
+     "nDays": 31,
+     "seconds": 9264.0,
+     "effectiveDays": 21.25,
+     "status": "supported",
+     "medianRatio": {
+      "estimate": 0.15,
+      "ci95": [
+       0.13,
+       0.175
+      ]
+     },
+     "p95Ratio": {
+      "estimate": 0.71,
+      "ci95": [
+       0.635,
+       0.805
+      ]
+     },
+     "shareAbove0.8": {
+      "estimate": 0.0354,
+      "ci95": [
+       0.0228,
+       0.0502
+      ]
+     },
+     "shareAbove1.0": {
+      "estimate": 0.0017,
+      "ci95": [
+       0.0,
+       0.0044
+      ]
+     }
+    }
+   },
+   "5 C": {
+    "limit below maximum": {
+     "nDrives": 128,
+     "nDays": 53,
+     "seconds": 21668.0,
+     "effectiveDays": 33.82,
+     "status": "supported",
+     "medianRatio": {
+      "estimate": 0.13,
+      "ci95": [
+       0.12,
+       0.145
+      ]
+     },
+     "p95Ratio": {
+      "estimate": 0.665,
+      "ci95": [
+       0.62,
+       0.695
+      ]
+     },
+     "shareAbove0.8": {
+      "estimate": 0.0239,
+      "ci95": [
+       0.0175,
+       0.0311
+      ]
+     },
+     "shareAbove1.0": {
+      "estimate": 0.0007,
+      "ci95": [
+       0.0,
+       0.0019
+      ]
+     }
+    },
+    "limit at maximum": {
+     "nDrives": 2,
+     "nDays": 2,
+     "seconds": 32.0,
+     "effectiveDays": 2.0,
+     "status": "not shown"
+    }
+   },
+   "10 C": {
+    "limit below maximum": {
+     "nDrives": 169,
+     "nDays": 64,
+     "seconds": 29059.0,
+     "effectiveDays": 44.87,
+     "status": "supported",
+     "medianRatio": {
+      "estimate": 0.12,
+      "ci95": [
+       0.11,
+       0.135
+      ]
+     },
+     "p95Ratio": {
+      "estimate": 0.575,
+      "ci95": [
+       0.53,
+       0.61
+      ]
+     },
+     "shareAbove0.8": {
+      "estimate": 0.0115,
+      "ci95": [
+       0.0073,
+       0.0164
+      ]
+     },
+     "shareAbove1.0": "none observed"
+    },
+    "limit at maximum": {
+     "nDrives": 53,
+     "nDays": 36,
+     "seconds": 1471.0,
+     "effectiveDays": 26.63,
+     "status": "supported",
+     "medianRatio": {
+      "estimate": 0.095,
+      "ci95": [
+       0.065,
+       0.105
+      ]
+     },
+     "p95Ratio": {
+      "estimate": 0.35,
+      "ci95": [
+       0.315,
+       0.38
+      ]
+     },
+     "shareAbove0.8": "none observed",
+     "shareAbove1.0": "none observed"
+    }
+   },
+   "15 C": {
+    "limit below maximum": {
+     "nDrives": 124,
+     "nDays": 53,
+     "seconds": 19639.0,
+     "effectiveDays": 36.79,
+     "status": "supported",
+     "medianRatio": {
+      "estimate": 0.13,
+      "ci95": [
+       0.11,
+       0.15
+      ]
+     },
+     "p95Ratio": {
+      "estimate": 0.505,
+      "ci95": [
+       0.465,
+       0.54
+      ]
+     },
+     "shareAbove0.8": {
+      "estimate": 0.0049,
+      "ci95": [
+       0.0017,
+       0.0091
+      ]
+     },
+     "shareAbove1.0": "none observed"
+    },
+    "limit at maximum": {
+     "nDrives": 99,
+     "nDays": 53,
+     "seconds": 6602.0,
+     "effectiveDays": 32.48,
+     "status": "supported",
+     "medianRatio": {
+      "estimate": 0.105,
+      "ci95": [
+       0.095,
+       0.12
+      ]
+     },
+     "p95Ratio": {
+      "estimate": 0.36,
+      "ci95": [
+       0.335,
+       0.405
+      ]
+     },
+     "shareAbove0.8": "none observed",
+     "shareAbove1.0": "none observed"
+    }
+   },
+   "20 C": {
+    "limit below maximum": {
+     "nDrives": 41,
+     "nDays": 31,
+     "seconds": 3454.0,
+     "effectiveDays": 14.64,
+     "status": "supported",
+     "medianRatio": {
+      "estimate": 0.145,
+      "ci95": [
+       0.12,
+       0.175
+      ]
+     },
+     "p95Ratio": {
+      "estimate": 0.46,
+      "ci95": [
+       0.37,
+       0.495
+      ]
+     },
+     "shareAbove0.8": "none observed",
+     "shareAbove1.0": "none observed"
+    },
+    "limit at maximum": {
+     "nDrives": 76,
+     "nDays": 36,
+     "seconds": 15606.0,
+     "effectiveDays": 26.6,
+     "status": "supported",
+     "medianRatio": {
+      "estimate": 0.125,
+      "ci95": [
+       0.115,
+       0.135
+      ]
+     },
+     "p95Ratio": {
+      "estimate": 0.44,
+      "ci95": [
+       0.405,
+       0.475
+      ]
+     },
+     "shareAbove0.8": {
+      "estimate": 0.0005,
+      "ci95": [
+       0.0,
+       0.0016
+      ]
+     },
+     "shareAbove1.0": {
+      "estimate": 0.0005,
+      "ci95": [
+       0.0,
+       0.0016
+      ]
+     }
+    }
+   },
+   "25 C": {
+    "limit below maximum": {
+     "nDrives": 7,
+     "nDays": 5,
+     "seconds": 203.0,
+     "effectiveDays": 2.63,
+     "status": "not shown"
+    },
+    "limit at maximum": {
+     "nDrives": 62,
+     "nDays": 25,
+     "seconds": 18464.0,
+     "effectiveDays": 12.72,
+     "status": "supported",
+     "medianRatio": {
+      "estimate": 0.12,
+      "ci95": [
+       0.095,
+       0.15
+      ]
+     },
+     "p95Ratio": {
+      "estimate": 0.49,
+      "ci95": [
+       0.44,
+       0.53
+      ]
+     },
+     "shareAbove0.8": {
+      "estimate": 0.0027,
+      "ci95": [
+       0.0009,
+       0.0044
+      ]
+     },
+     "shareAbove1.0": {
+      "estimate": 0.0014,
+      "ci95": [
+       0.0,
+       0.0025
+      ]
+     }
+    }
+   },
+   "30 C": {
+    "limit below maximum": {
+     "nDrives": 8,
+     "nDays": 6,
+     "seconds": 227.0,
+     "effectiveDays": 3.35,
+     "status": "not shown"
+    },
+    "limit at maximum": {
+     "nDrives": 49,
+     "nDays": 15,
+     "seconds": 31807.0,
+     "effectiveDays": 6.59,
+     "status": "exploratory",
+     "medianRatio": {
+      "estimate": 0.125,
+      "ci95": [
+       0.115,
+       0.14
+      ]
+     },
+     "p95Ratio": {
+      "estimate": 0.51,
+      "ci95": [
+       0.485,
+       0.53
+      ]
+     },
+     "shareAbove0.8": {
+      "estimate": 0.0025,
+      "ci95": [
+       0.0012,
+       0.0037
+      ]
+     },
+     "shareAbove1.0": {
+      "estimate": 0.0007,
+      "ci95": [
+       0.0,
+       0.0015
+      ]
+     }
+    }
+   },
+   "35 C": {
+    "limit at maximum": {
+     "nDrives": 2,
+     "nDays": 2,
+     "seconds": 1055.0,
+     "effectiveDays": 1.81,
+     "status": "not shown"
+    }
+   }
+  }
+ },
+ "provenance": {
+  "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+  "bootB": 4000,
+  "seed": 42,
+  "scriptSha256": "490ec72997e1a71d1e0ce7d0b4c54e9b85cdc179233a527234a672dcaf3d5e79"
+ },
+ "notes": [
+  "utilisation: with the limit at its maximum the ratio is an upper bound if the register byte saturates; below the maximum the samples are selected on the outcome; a ratio above 1 is a pairing or register property",
+  "a zero-width interval ([0, 0] or [1, 1]) is degenerate, not certainty",
+  "the interval of the at-maximum share crosses one half, so the class is unstable, in: hp 15 C, SoC 60-66, hp 20 C, SoC 66-72",
+  "the coldest probe puts 28 % of the used seconds into another 5 C bin than the probe mean would",
+  "effective days use seconds shares; on unit shares four exploratory cells would count as supported; they stay exploratory (audit)",
+  "the blind audit saw the result before writing its code, so choices the protocol left open were settled by comparison, not independently",
+  "5972 of 81428 samples lack a probe or SoC reading and are dropped; whether they differ from the rest is not assessed; no multiplicity control"
+ ]
+}
