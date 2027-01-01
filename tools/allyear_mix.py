@@ -21,6 +21,7 @@ Usage: python tools/allyear_mix.py --support   (month support table only, no mix
 import calendar
 import datetime
 import hashlib, json, math, os, sys
+from zoneinfo import ZoneInfo
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cloud_registration as CR  # noqa: E402
@@ -207,10 +208,11 @@ def pooled_months(j):
     out = {}
     for m, rs in rows.items():
         obd, outside = sum(x[1] for x in rs), sum(x[2] for x in rs)
-        if len(rs) > 1:
-            days = sum(_days_in_window(y, m, j["exportSpanKyiv"]) for y, _, _ in rs)
-            if days <= 0:
-                raise SystemExit("STOP: a repeated month has no day inside the export span")
+        days = sum(_days_in_window(y, m, j["exportSpanKyiv"]) for y, _, _ in rs)          # section 28.4: every month, partial ones included
+        if days <= 0:
+            if obd or outside:
+                raise SystemExit("STOP: a month with distance has no day inside the export span")
+        else:
             scale = calendar.monthrange(rs[0][0], m)[1] / days
             obd, outside = obd * scale, outside * scale
         out[m] = (obd, outside, [x[0] for x in rs])
@@ -219,6 +221,46 @@ def pooled_months(j):
 
 def cloud_outside_by_month(path=CLOUD_MONTHLY, check=None):
     return {m: v[1] for m, v in pooled_months(read_cloud_monthly(path, path == CLOUD_MONTHLY if check is None else check)).items()}
+
+
+def cloud_outside_in_window(path=CLOUD_MONTHLY, check=True):
+    """Unscaled cloud-outside km per calendar month (all years summed): for per-day quantities divided by the in-window days."""
+    out = {}
+    for r in read_cloud_monthly(path, check)["months"]:
+        k = str(r["month"])
+        if len(k) == 7 and k[4] == "-":
+            out[int(k[5:7])] = out.get(int(k[5:7]), 0.0) + float(r["cloudOutsideKm"])
+    return out
+
+
+# section 28 (2027-01-02): one common window for every reader of drives.
+def export_span(path=CLOUD_MONTHLY, check=True):
+    return read_cloud_monthly(path, check)["exportSpanKyiv"]
+
+
+def drive_start(file_name):
+    """Kyiv wall-clock start from the file name (YYYYMMDD_HHMMSS or YYYY-MM-DD_HH-MM-SS)."""
+    digits = "".join(ch for ch in os.path.basename(str(file_name)) if ch.isdigit())[:14]
+    return datetime.datetime.strptime(digits, "%Y%m%d%H%M%S").replace(tzinfo=ZoneInfo("Europe/Kyiv"))
+
+
+def split_window(d, span):
+    """(drives starting inside the export span, drives starting after it). A drive crossing the end is inside."""
+    lo, hi = (datetime.datetime.fromisoformat(x) for x in span)
+    t = d["file"].map(drive_start)
+    return d[(t >= lo) & (t <= hi)].copy(), d[t > hi].copy()
+
+
+def in_window(d, span=None):
+    return split_window(d, span or export_span())[0]
+
+
+def tail_block(tail_sc):
+    t = eligible(tail_sc)
+    return {"drives": int(len(t)), "days": int(t["date"].nunique()), "km": round(float(t["distance_km"].sum()), 1),
+            "kmByClass": {c: round(float(t.loc[t["cls"] == c, "distance_km"].sum()), 1) for c in CLASSES},
+            "lastDate": None if not len(t) else str(t["date"].max()),
+            "holdsASupportedMonth": bool(any(v["supported"] for v in support_table(t).values())) if len(t) else False}
 
 
 def real_km_by_month(path=CLOUD_MONTHLY, check=True):
@@ -269,6 +311,24 @@ def s1_decomposition(month_mix, support, seasons, real_km, unlogged_km):
             "S1b_kmPooledAllSupportedMonths": dict(zip(CLASSES, np.round(s1b, 3).tolist())),
             "unloggedKmBoundOnS1b": bound, "unloggedShareOfRealKmByMonth": unlogged_share,
             "reading": "method disagreement: calendar-month composition versus distribution of logged km; not a measure of accuracy"}
+
+
+def per_year_mix(sc, seasons):
+    """Sensitivity (section 28.5): a month seen in two years takes the day-weighted mean of the per-year class shares."""
+    d = eligible(sc)
+    d["year"] = pd.to_datetime(d["date"]).dt.year
+    if not any(d[d["month"] == m]["year"].nunique() > 1 for m in range(1, 13)):
+        return None
+    sup, span, mm = support_table(d), export_span(), {}
+    for m in range(1, 13):
+        if sup[m]["supported"]:
+            g = d[d["month"] == m]
+            years = sorted(g["year"].unique())
+            w = np.array([_days_in_window(int(y), m, span) for y in years], float)
+            mixes = np.array([_mix(_month_matrix(g[g["year"] == y]).sum(0)) for y in years])
+            mm[m] = (w[:, None] * mixes).sum(0) / w.sum()
+    a = compose(mm, sup, seasons)["allYear"]
+    return None if a is None else dict(zip(CLASSES, np.round(a, 3).tolist()))
 
 
 def build(sc, a1_means=None, real_km=None, unlogged_km=None, thresholds=None):
@@ -324,8 +384,27 @@ def main(argv):
         print(json.dumps({str(m): v for m, v in support_table(d).items()}, indent=1))
         return 0
     if "--build" in argv:
-        res = build(sc, real_km=real_km_by_month(), unlogged_km=cloud_outside_by_month())
-        res["kmWeights"] = km_weight_source(eligible(sc)["date"].max())
+        before = None
+        if os.path.exists(OUT):
+            with open(OUT, "rb") as f:
+                raw = f.read()
+            old = json.loads(raw.decode("utf-8"))
+            before = old.get("beforeAmendment") or {"sourceSha256": hashlib.sha256(raw).hexdigest(), "seasons": old["seasons"], "allYear": old["allYear"],
+                                                    "sensitivityS1_realKmWeights": old["sensitivityS1_realKmWeights"], "kmWeights": old["kmWeights"]}
+        span = export_span()
+        if "file" not in sc.columns:
+            raise SystemExit("STOP: the sidecar carries no file column")
+        inside, tail = split_window(sc, span)
+        real, unlogged = real_km_by_month(), cloud_outside_by_month()
+        res = build(inside, real_km=real, unlogged_km=unlogged)
+        res["kmWeights"] = km_weight_source(eligible(inside)["date"].max())
+        res["window"] = {"startKyiv": span[0], "endKyiv": span[1], "rule": "common cut-off: drives starting inside the cloud export span"}
+        res["tail"] = tail_block(tail)
+        crossing = inside[inside["file"].map(drive_start) == inside["file"].map(drive_start).max()]
+        variants = {"lastDriveBeforeCutoffExcluded": inside.drop(crossing.index), "noCutoff": sc}
+        res["cutoffSensitivities"] = {k: {"allYearExactPct": build(v)["allYear"]["exactPct"]} for k, v in variants.items()}
+        res["cutoffSensitivities"]["dayWeightedPerYearMix"] = per_year_mix(inside, month_seasons(kyiv_monthly_means()))
+        res["beforeAmendment"] = before
         with open(OUT, "w", encoding="utf-8", newline="\n") as f:
             json.dump(res, f, indent=1, ensure_ascii=False)
         print("wrote", OUT)
