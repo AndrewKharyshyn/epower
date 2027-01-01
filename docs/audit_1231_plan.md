@@ -27,9 +27,10 @@ Then M1010, M1011, M1012, M1013, M1014. One payload branch at a time. Milestone 
 ## Precondition
 | Item | Content | Status |
 |---|---|---|
-| M1009 | N03: 207.2 km without Ah leave the turnover-per-km denominators (550.5/urban etc.) | doing (other session) |
+| M1009 | N03: 207.2 km without Ah leave the turnover-per-km denominators (550.5/urban etc.) | done (PR 675) |
 
 ## M1010: ingestion and recovery safety (tooling only; no published number changes)
+Merged as PR 677 (merge d33e12e3). The work package below headed M1011 carries CHANGELOG number M1012, because a parallel session took M1011 (PR 676, small cleanups); later packages shift the same way.
 | Item | Content | Status |
 |---|---|---|
 | E1 | `tools/m1008_w5.py` re-stamps when the master hash differs; changed-MD5 test | done |
@@ -74,65 +75,73 @@ Done when: every High row of report section 5 is gone from the rendered page and
 
 | Item | Content | Status |
 |---|---|---|
-| F1 | Peak charge table `idxmin()`; test against Records | todo |
-| D1 | Resistance wording bound to the interval | todo |
-| F2 | "Both ends moved" (floor +5.5, ceiling +6) | todo |
-| F3 | Saved fit bound to the frozen count (606 drives to 10-17); criteria status shown | todo |
-| F4 | Cloud cutoff stated on the bar | todo |
-| F5 | Logged km and odometer both labelled | todo |
-| F6 | Per-block "as of date, N drives" | todo |
-| F7 | "Autumn and early winter; January and February missing" | todo |
-| N02 | Cycle table energy row on C1: 572.7 and 45.13 per 1,000 km; 50.19, 51.50 | todo |
-| F8 | Debt recovery as cumulative incidence with n | todo |
-| F9 | Engine-start validation table: bind demand/torque; label pending | todo |
-| F10 | One set of engine-start model scores, current key | todo |
-| F11 | 213 A: one C-rate basis; trace or remove "-59 kW burst at 84C" | todo |
-| F12 | Exceedance sentence from the value | todo |
-| N07 | End-of-second age clock (decision 4) | todo |
-| N10 | Observed maximum; hypothesis wording; language-gate rules | todo |
-| M998-22 | 1,927.6 / 1,927.5: sum before rounding | todo |
-| Gen. share | Generator share stays a range, "about half"; a majority is unresolved (check the wording on the page) | todo |
+| F1 | Peak charge table `idxmin()`; test against Records | done (M1012) |
+| D1 | Resistance wording bound to the interval | done (M1014) |
+| F2 | "Both ends moved" (floor +5.5, ceiling +6) | done (M1012) |
+| F3 | Saved fit bound to the frozen count (606 drives to 10-17); criteria status shown | partly (M1012): frozen date and drive / day floors shown; registered evaluation not run (M495 look is in the next package) |
+| F4 | Cloud cutoff stated on the bar | done (M1012) |
+| F5 | Logged km and odometer both labelled | partly (M1012): logged km and odometer labelled in the Health row; other mentions not swept |
+| F6 | Per-block "as of date, N drives" | partly (M1012): sentence limited to the stamped blocks; per-block date tags not built |
+| F7 | "Autumn and early winter; January and February missing" | done (M1012) |
+| N02 | Cycle table energy row on C1: 572.7 and 45.13 per 1,000 km; 50.19, 51.50 | done (M1012) |
+| F8 | Debt recovery as cumulative incidence with n | partly (M1012): text corrected; cumulative-incidence estimate and n per horizon not built |
+| F9 | Engine-start validation table: bind demand/torque; label pending | done (M1012): labelled not validated, dash explained |
+| F10 | One set of engine-start model scores, current key | done (M1012): ledger rebuilt; the ingestion order that let it go stale is not fixed |
+| F11 | 213 A: one C-rate basis; trace or remove "-59 kW burst at 84C" | done (M1012): hand-typed 36.4C and the -59 kW sentence removed |
+| F12 | Exceedance sentence from the value | done (M1012) |
+| N07 | End-of-second age clock (decision 4) | done (M1012) |
+| N10 | Observed maximum; hypothesis wording; language-gate rules | done (M1012): observed-maximum and hypothesis wording, gate rules |
+| M998-22 | 1,927.6 / 1,927.5: sum before rounding | done (M1013) |
+| Gen. share | Generator share stays a range, "about half"; a majority is unresolved (check the wording on the page) | done (Fuel tab states neither majority is established) |
 | Precision | Disclose where absent: 0.2 A current offset moves net energy about 20 kWh of 75; current-channel choice 17.6 kWh | todo |
-| F13 | Conclusions wording on "conservative" in both places | todo |
-| F14 | Bands: keep the true one of "hand-set" / "computed" | todo |
-| F15 | Low-speed bins: urban about 78 %, reverse the sentence | todo |
-| F16 | "Drained steadily above 90 km/h" corrected | todo |
-| F17 | Warm-up chart caption rewritten | todo |
-| F18 | 550.5 / 572.7 name the rule | todo |
-| F19 | Fuel tab self-contradiction, stale 259, dead section references | todo |
-| F20 | Untested claim on holds above 140 km/h marked or deleted | todo |
-| F21 | "Buffer worked hardest at high load": specify metric or delete | todo |
+| F13 | Conclusions wording on "conservative" in both places | done (M1012) |
+| F14 | Bands: keep the true one of "hand-set" / "computed" | done (M1012) |
+| F15 | Low-speed bins: urban about 78 %, reverse the sentence | done (M1012): wording without the 78 % figure |
+| F16 | "Drained steadily above 90 km/h" corrected | done (M1012) |
+| F17 | Warm-up chart caption rewritten | done (M1012): caption; the 707 / 538 cold-start counts are not yet explained |
+| F18 | 550.5 / 572.7 name the rule | done (M1012) |
+| F19 | Fuel tab self-contradiction, stale 259, dead section references | partly (M1012): contradiction, dead references and stale count worded; one provenance line per card not done |
+| F20 | Untested claim on holds above 140 km/h marked or deleted | done (M1012) |
+| F21 | "Buffer worked hardest at high load": specify metric or delete | done (M1012) |
 | F22 | Five cooling time constants in one table | todo |
-| F23 | "Hottest or tied in 74 %" | todo |
+| F23 | "Hottest or tied in 74 %" | done (M1012): wording without the 74 % figure |
 | F24 | Each coldest-pack statistic named | todo |
-| F25 | One resistance sentence everywhere | todo |
+| F25 | One resistance sentence everywhere | partly (M1014): aside bound to the interval; one identical sentence on all tabs not built |
 | F26 | Spread-slope specification table | todo |
-| F27 | "Gross kWh/100 km": throughput against discharge | todo |
-| F28 | Envelope wording describes values | todo |
-| F29 | Drop the 150 C motor class limit | todo |
-| F30 | "Range 41.5 points in fast-polled drives" | todo |
-| F31 | Methods ledger "text as written on each date" banner | todo |
+| F27 | "Gross kWh/100 km": throughput against discharge | done (labels on the page already read gross throughput / gross discharge) |
+| F28 | Envelope wording describes values | done (M1014) |
+| F29 | Drop the 150 C motor class limit | done (M1012) |
+| F30 | "Range 41.5 points in fast-polled drives" | done (M1012) |
+| F31 | Methods ledger "text as written on each date" banner | done (M1012) |
 | Low a | Annual-distance and GTC bases labelled | todo |
 | Low b | Capacity and resistance definitions unified | todo |
 | Low c | Five start counts labelled | todo |
-| Low d | Reference to a non-existent "Comparison tab" removed | todo |
-| Low e | "Peak load 216.5 %" says "absolute" | todo |
+| Low d | Reference to a non-existent "Comparison tab" removed | done (M1012) |
+| Low e | "Peak load 216.5 %" says "absolute" | done (M1012) |
 | Low f | Developer language removed (also milestone codes in payload text) | todo |
-| Low g | `cloud_monthly_payload.py` no longer names the M930a run | todo |
+| Low g | `cloud_monthly_payload.py` no longer names the M930a run | done (M1013) |
 | Low h | `throughput_c1.csv` `gtc` / `fce` columns labelled by basis | todo |
 | Dist | GPS distance scale (-1.4 to -1.7 %) as a limitation line | todo |
 | Torque | Alignment sensitivity beside the charge split | todo |
 | D2 / dec. 3 | Registered quadratic slope first, others beside it (Director) | todo |
 | D8 | `mde*` keys renamed or recomputed (true detectable effect 1.43x) | todo |
 | D11 | Start-rate ratio shown by SoC bin | todo |
-| dec. 2 | Fuel headline 6.123, old value noted | todo |
+| dec. 2 | Fuel headline 6.123, old value noted | done (M1013) |
 | M998-01 | Interrupted-parking wording, heading above the total | todo |
 | M998-14 | Resistance presentation wording | todo |
 | Intervals | Say which intervals cover day sampling only (L/100 km, engine hours per 10,000 km, starts per 100 km incl. debounce, resistance and spread slopes) | todo |
-| Channels | Verify nothing reads "[VCM] Motor RPM" as speed (it is 64 x torque) or the raw ambient channel | todo |
-| Unused keys | `engineRpmUnification`, `regenCaptureV2/V2H`, `crossVehicle`, `_retractedLifeEol`, `fullCellCaseStudy` out of the page payload after checking other readers | todo |
+| Channels | Verify nothing reads "[VCM] Motor RPM" as speed (it is 64 x torque) or the raw ambient channel | done (checked: the motor RPM column is read only by tools/torque_decoder.py, never as speed; the raw ambient column is rejected) |
+| Unused keys | `engineRpmUnification`, `regenCaptureV2/V2H`, `crossVehicle`, `_retractedLifeEol`, `fullCellCaseStudy` out of the page payload after checking other readers | done (M1014: not embedded in the page; kept in the payload) |
 | Gates | Per-type max equals Records max; no live corpus count inside a frozen-study sentence; direction words from the sign; no all-empty column; one definition, interval and ID set per displayed number; each fails on the old wording | todo |
-| Docs | `m998_audit_plan.md` W2-W5 status; two stale lines in `open_items.md`; open_items block list and M980 / M957 lines | todo |
+| Docs | `m998_audit_plan.md` W2-W5 status; two stale lines in `open_items.md`; open_items block list and M980 / M957 lines | partly (M1014): m998 plan closed; open_items already carries the M1011 closures |
+
+## Follow-ups from the M1012 reviews (2027-01-01)
+
+| Item | Content | Status |
+|---|---|---|
+| R1 | Onset trigger definition: the blind reproduction counts 10,283 onsets against 10,257 (supported share agrees, 72.7 %); find the 26-onset difference and write the definition into the payload | todo |
+| R2 | Derive the highway SoC band direction words from the sign of the differences (they are fixed text; 23 highway drives, no interval) | todo |
+| R3 | Evidence ledger is built before the ladder refresh in an ingestion, so it can go stale: order the stages and test it | todo |
 
 ## M1012: registrations first (freeze before winter data are seen; hard date 2027-02-11), then new analyses
 One pre-registered spec set and audit round (blind audit, Director). Split into two PRs only if the registrations would miss February.

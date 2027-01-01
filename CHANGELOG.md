@@ -4,11 +4,41 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
-## M1013 (2027-01-01): Day-resampled intervals for the turnover-per-km figures
+## M1017 (2027-01-01): Day-resampled intervals for the turnover-per-km figures
 
-**Change.** New block turnoverIntensityCI (calendar-day bootstrap, seed 42, 4000 draws; spec analyses/M1013_spec.md Rev 2, result analyses/M1013_result.json, tools/m1013_splice.py). No published point changes. The selected 40/10/50 mix against the logged mix is a point estimate of 6.0 % higher turnover per km with an interval of -2.7 to 14.3 % (943 drives / 177 days), so its sign is not established; the three places that state it now say so. The typed 37.8 % figure for the superseded blend is removed from the scenario note. Blind audit reproduced the intervals; a variant without the 12 drives with a blank exclusion flag gives 5.7 % [-3.4, 14.1]. Director: accepted after four display changes.
+**Change.** New block turnoverIntensityCI (calendar-day bootstrap, seed 42, 4000 draws; spec analyses/M1017_spec.md Rev 2, result analyses/M1017_result.json, tools/m1017_splice.py). No published point changes. The selected 40/10/50 mix against the logged mix is a point estimate of 6.0 % higher turnover per km with an interval of -2.7 to 14.3 % (943 drives / 177 days), so its sign is not established; the three places that state it now say so. The typed 37.8 % figure for the superseded blend is removed from the scenario note. Blind audit reproduced the intervals; a variant without the 12 drives with a blank exclusion flag gives 5.7 % [-3.4, 14.1]. Director: accepted after four display changes.
 
 **Limits.** Day-to-day variation of one driver's logged drives only; excludes the capacity reference, current offset and season mix; 11 drives without a turnover value are assumed to run at their class value. Not an article figure.
+
+## M1014 (2027-01-01): Smaller page, two wording fixes, old plan closed (general audit of 2026-12-31)
+
+**Why.** The audit found payload blocks shipped in the page that no chart reads, a resistance aside saying "no trend resolved" beside an interval above zero (D1), a speed-bin caption claiming a steady trend (F28), and a finished plan still marked as open.
+
+**Change.** `build_html.js` does not embed six blocks no chart reads (`engineRpmUnification`, `regenCaptureV2`, `regenCaptureV2H`, `crossVehicle`, `_retractedLifeEol`, `fullCellCaseStudy`); they stay in `summary_arrays.json` and pass the build gates. The resistance aside and the speed-bin caption describe what is shown. `docs/m998_audit_plan.md` says the chain is finished. No figure changed.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116` (unchanged).
+
+## M1013 (2027-01-01): Fuel headline on full-resolution distance, cloud totals rounding (general audit of 2026-12-31)
+
+**Why.** Owner decision of 2027-01-01 (decision 2): the fuel headline for trips of 2 km or more is the full-resolution figure, with the former rounded-distance figure noted. The audit also found a cloud total summed after rounding (M998-22) and a registration folder name shown in a status line.
+
+**Change.** The fuel reconciliation table leads with the full-resolution figure (`S.fuelTripEligibility.arms.P`) and labels the former headline; no number is recomputed and neither is called more accurate. `tools/cloud_monthly_coverage.py` sums month totals before rounding (takes effect at the next cloud refresh; the stored totals are not displayed with decimals). The status line no longer names the M930a run.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116` (unchanged).
+
+## M1012 (2027-01-01): Published figures and text, first part (general audit of 2026-12-31)
+
+**Why.** The audit of 2026-12-31 found a peak charge table that showed minima as peaks, a cycle-count table with one row on the older integration rule, a stale evidence ledger and sentences that their own figures did not support.
+
+**Figures changed.** Peak charge current by drive type now reports the largest magnitude (urban 207 A, highway 213 A; it had shown 50 A and 144 A). Cycle table: energy-throughput count 572.7 (45.13 per 1,000 km), with the older-rule and standard counts per km from unrounded sums (50.19, 51.50). Start support uses the age of the sample at the end of each second (owner decision 4): supported onsets 7,460. Evidence ledger rebuilt from the current model scores (start PR-AUC 0.0538). The exceedance note follows its share.
+
+**Wording.** Highway SoC band described as higher at both ends; design intent and control strategy stated as not identified or as a hypothesis; observed temperatures are no longer called ceilings; cold-season statements match the logged period; the warm-up, debt-recovery, low-speed SoC and month-comparison captions match what the charts show; "absolute load" added; untraceable worked figure removed. The replaced wordings are rules in `language_gate.py` (M1012-*).
+
+**Checks.** Unchanged-code build A equals the published value at every spliced leaf (`tools/m1012_splice.py`). Blind audit (claim and data only): energy count, standard count and peak currents reproduced; start counts reproduced within 0.3 % (10,283 and 7,475 against 10,257 and 7,460), not exactly (the supported share agrees, 72.7 %, so the gap is most likely in the onset count; the trigger definition is an open item); the older-rule per-km figure (sidecar `ah_throughput.csv`: sum of Ah / 10 over the drives with a cycle count, divided by their km) was reproduced in a second pass from that formula. Rendered-text guards re-pinned; semantic gate passes.
+
+**Not done here** (kept in `docs/audit_1231_plan.md`): resistance and spread-slope tables, cooling-time-constant table, debt-recovery incidence estimate, precision and interval disclosures, retired payload keys, new gates, documentation refresh.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116` (unchanged). The changed figures are dashboard figures; none is approved for the article.
 
 ## M1011 (2026-12-31): Small cleanups from the open list
 

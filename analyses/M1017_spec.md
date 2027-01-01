@@ -1,4 +1,4 @@
-# M1013 spec: day-clustered intervals for the turnover-per-km figures (pre-registered, no interval computed yet)
+# M1017 spec: day-clustered intervals for the turnover-per-km figures (pre-registered, no interval computed yet)
 
 ## Why
 M1009 fixed the pairing of the turnover-per-km ratios but left them as point estimates. The project rule asks for a CI and n on every reported estimate.

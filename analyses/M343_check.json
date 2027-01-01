@@ -83,77 +83,77 @@
   "name": "onsets with a supported off interval",
   "windowS": 3,
   "maxSampleAgeS": 2,
-  "definition": "each of the 3 grid seconds before the onset has a raw rpm sample at most 2 s old, all at or below 400 rev/min; the detector, the km and the released rate are unchanged",
+  "definition": "each of the 3 grid seconds before the onset has a raw rpm sample at most 2 s old at the end of that second, all at or below 400 rev/min; the detector, the km and the released rate are unchanged",
   "primary": {
    "all": {
-    "est": 59.54295,
+    "est": 57.94292,
     "ci95": [
-     54.80968,
-     65.37019
+     53.40105,
+     63.59198
     ],
     "nTrips": 943,
     "nDays": 177,
     "support": "ci",
-    "nStarts": 7666,
+    "nStarts": 7460,
     "km": 12874.7
    },
    "warm": {
-    "est": 60.37326,
+    "est": 58.24727,
     "ci95": [
-     54.88401,
-     67.66362
+     53.02484,
+     65.17371
     ],
     "nTrips": 420,
     "nDays": 100,
     "support": "ci",
-    "nStarts": 4998,
+    "nStarts": 4822,
     "km": 8278.5
    },
    "shoulder": {
-    "est": 61.82892,
+    "est": 60.72411,
     "ci95": [
-     53.21448,
-     74.28962
+     51.87865,
+     73.42085
     ],
     "nTrips": 223,
     "nDays": 64,
     "support": "ci",
-    "nStarts": 1511,
+    "nStarts": 1484,
     "km": 2443.8
    },
    "cold": {
-    "est": 53.75395,
+    "est": 53.61457,
     "ci95": [
-     46.32765,
-     67.6927
+     46.26725,
+     67.48571
     ],
     "nTrips": 300,
     "nDays": 54,
     "support": "ci",
-    "nStarts": 1157,
+    "nStarts": 1154,
     "km": 2152.4
    }
   },
   "nOnsets": 10257,
-  "nSupported": 7666,
-  "shareSupported": 0.7474,
+  "nSupported": 7460,
+  "shareSupported": 0.7273,
   "failShares": {
-   "observedOn": 0.244,
-   "noFreshSample": 0.0066,
+   "observedOn": 0.2435,
+   "noFreshSample": 0.0272,
    "beforeLog": 0.0019
   },
   "byCadence": {
    "fast": {
     "supported": {
-     "est": 54.21547,
+     "est": 54.12803,
      "ci95": [
-      48.22512,
-      62.37581
+      48.15618,
+      62.26625
      ],
      "nTrips": 501,
      "nDays": 92,
      "support": "ci",
-     "nStarts": 2480,
+     "nStarts": 2476,
      "km": 4574.3
     },
     "released": {
@@ -170,21 +170,21 @@
     },
     "failShares": {
      "observedOn": 0.312,
-     "noFreshSample": 0.0003,
+     "noFreshSample": 0.0014,
      "beforeLog": 0.003
     }
    },
    "slow": {
     "supported": {
-     "est": 62.88889,
+     "est": 60.39506,
      "ci95": [
-      56.92436,
-      71.66572
+      54.68288,
+      68.80011
      ],
      "nTrips": 433,
      "nDays": 95,
      "support": "ci",
-     "nStarts": 5094,
+     "nStarts": 4892,
      "km": 8100.0
     },
     "released": {
@@ -200,26 +200,26 @@
      "km": 8100.0
     },
     "failShares": {
-     "observedOn": 0.2027,
-     "noFreshSample": 0.0103,
+     "observedOn": 0.2019,
+     "noFreshSample": 0.0423,
      "beforeLog": 0.0014
     }
    }
   },
   "window5s": {
    "all": {
-    "est": 52.05542,
+    "est": 50.33888,
     "ci95": [
-     47.69067,
-     57.35146
+     46.16989,
+     55.4436
     ],
     "nTrips": 943,
     "nDays": 177,
     "support": "ci",
-    "nStarts": 6702,
+    "nStarts": 6481,
     "km": 12874.7
    },
-   "shareSupported": 0.6534
+   "shareSupported": 0.6319
   }
  },
  "byClass": {

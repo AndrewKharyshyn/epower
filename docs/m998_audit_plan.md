@@ -4,6 +4,8 @@ Written 2026-12-31 (audited release M998, `23bf4d10`). Owner delegated the imple
 
 **After a context compaction: read this file, then `git log origin/main`, `git branch -a` and the status column below. Disk is ground truth.**
 
+**Status 2027-01-01: the chain is finished.** W1 to W5 are merged (W4 as M1006, W5 as M1007, turnover follow-up M1008). The work-package sections below are the record of what was planned, not open work.
+
 ## Rules for the chain
 1. A parallel session ("Hidden studies and analyses", worktree `.claude/worktrees/m997-bms-review`, branch `claude/m999-throughput-switch`) builds M999. Never touch its worktree or branch. It rewrites the payload, `compute_summary_arrays.py`, `ci.yml`, `release_check.py`, `ingest_core.py`, `ingest_stages.json` and `gtr_*` tools.
 2. Nothing from this plan is merged before M999 is in `main`. Then rebase on `main`, and only then touch the payload, CHANGELOG and release identity. One payload branch at a time.
