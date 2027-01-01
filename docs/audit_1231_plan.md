@@ -78,7 +78,7 @@ Done when: every High row of report section 5 is gone from the rendered page and
 | F1 | Peak charge table `idxmin()`; test against Records | done (M1012) |
 | D1 | Resistance wording bound to the interval | done (M1014) |
 | F2 | "Both ends moved" (floor +5.5, ceiling +6) | done (M1012) |
-| F3 | Saved fit bound to the frozen count (606 drives to 10-17); criteria status shown | partly (M1012): frozen date and drive / day floors shown; registered evaluation not run (M495 look is in the next package) |
+| F3 | Saved fit bound to the frozen count (606 drives to 10-17); criteria status shown | partly (M1022): the registered evaluation was run once; the dashboard paragraph still to be updated |
 | F4 | Cloud cutoff stated on the bar | done (M1012) |
 | F5 | Logged km and odometer both labelled | partly (M1012): logged km and odometer labelled in the Health row; other mentions not swept |
 | F6 | Per-block "as of date, N drives" | partly (M1012): sentence limited to the stamped blocks; per-block date tags not built |
@@ -152,7 +152,7 @@ One pre-registered spec set and audit round (blind audit, Director). Split into 
 | D4 / alpha | Alpha plan reserved for 2027-05-11; earlier looks labelled interim | done (M1020): one confirmatory test (M622 month 12), others secondary; page already labels between-look verdicts as not a formal test |
 | D7 | Claims registry: claim, primary estimator, alternatives, looks | done (M1020): docs/claims_registry.md, checked in CI |
 | D5, D6 | State at scoring that post-freeze drives already feed displayed resistance and hazard fits | done (M1016: stated on the Methods tab) |
-| M495 | One-shot held-out look (decision 1), after the above is frozen | todo |
+| M495 | One-shot held-out look (decision 1), after the above is frozen | done (M1022): run once; not established on both sides |
 | A1 | Buffer by time scale (1 s to 30 min) and required buffer size; uses the torque decoder | todo |
 | A2 | Resistance map from the circuit model (secondary) | todo |
 | A3 | Censored (Tobit) input-limit map and utilisation by temperature (M998-16); BMS limits as a smooth map in coldest probe and SoC; register values, never delivered power | todo |

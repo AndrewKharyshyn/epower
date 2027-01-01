@@ -4,6 +4,18 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1022 — the one-shot held-out look of the frozen engine start and stop hazard fit (2027-01-01)
+
+Run once, as the owner decided, with the protocol and tool committed before any held-out metric (`analyses/M1022_spec.md` Rev 1, `tools/m1022_heldout.py`; result `analyses/M1022_result.json`). Director: accepted; blind audit: exact reproduction (`analyses/M1022_audit.json`). Model-derived hazards, detector-derived events; the frozen 606-drive fit applied unchanged.
+
+In the one-shot out-of-time look (secondary, not alpha-controlled, not fully blinded), absence of material degradation of the frozen 606-drive hazard fit was not established on either side: D2 indeterminate, D3 MATERIAL [extrapolation].
+
+- Start: 341 drives, 57 days, skill vs the constant rate 0.046 [0.013, 0.070], observed/expected 1.29 [1.19, 1.39] (starts under-predicted). Skill vs the SOC-only baseline 0.025 [-0.005, 0.047] includes 0; median per-drive skill -0.047, 41% of 131 drives above 0.
+- Stop: 297 drives, 57 days, skill vs the constant rate 0.152 [0.118, 0.179], observed/expected 0.90 [0.77, 1.01]. 45 of the 342 held-out drives have no complete stop-risk rows.
+- The extrapolation comes from pack temperature outside the training 1st-99th percentiles (excess 35 points start, 44 points stop); this is not a temperature effect. Autumn and early winter only.
+
+Disclosures: intervals exclude training uncertainty; none is given for calibration slope, Brier or log-loss in the result (post hoc, audit only: slope start 0.645 [0.487, 0.753], stop 0.985 [0.864, 1.062]); the jackknife used the bias-corrected centre, which the spec did not state (centring on the full estimate moves interval ends by at most 0.0048, states unchanged); the M984 refit and rolling CV had already seen later-period outcomes and M495 had flagged origin 2; the audit checked 7 held-out raw files, not the master MD5 or every raw identity. No refit, no threshold change. The dashboard still says the evaluation has not been run: corrected in a following change.
+
 ## M1020 (2027-01-01): Registrations before the winter scoring (general audit of 2026-12-31, Reg 1, D4, D7)
 
 **Why.** The formal looks of 2027-05-11 need their estimators, significance plan and claims fixed before the winter drives are seen.
