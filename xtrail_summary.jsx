@@ -14667,6 +14667,11 @@ export default function App() {
   const sbs = S.socBandStats || {};
   const ceilDeltaMed = (sbs.urban && sbs.highway) ? Math.round(sbs.highway.ceilMed - sbs.urban.ceilMed) : null;
   const floorDeltaMed = (sbs.urban && sbs.highway) ? Math.round(sbs.highway.floorMed - sbs.urban.floorMed) : null;
+// M1015 (audit 2026-12-31): the direction words follow the signs of the two differences.
+const socBandWords = (ceilDeltaMed == null || floorDeltaMed == null) ? "Highway and urban SoC bands"
+  : (ceilDeltaMed > 0 && floorDeltaMed > 0) ? "Highway SoC band is higher at both ends"
+  : (ceilDeltaMed < 0 && floorDeltaMed < 0) ? "Highway SoC band is lower at both ends"
+  : "Highway SoC band does not shift the same way at both ends";
   // M512 (audit 2026-10-25 A04): the table below is the duration-scaled (imputed) estimate engine_on_pct x duration_s; the RPM-supported
   // on-time and the unsupported time are in S.engineRuntime. M90 (2026-08-06): live cross-check for the Engine RPM Distribution
   // table's footnote, replacing hand-typed "55.9 h / 90.75 h-per-10,000km"
@@ -16089,7 +16094,7 @@ export default function App() {
           </GeneralGroup>
 
           <GeneralGroup title="SoC control" evidence={["SoC management"]}>
-            <GeneralConclusion status="derived" text={`The SoC ceiling (the upper end of the band in use) is higher during highway driving. In later urban drives ${M294.socFirstElevH != null ? `a raised ceiling is resolved within ${M294.socFirstElevH} h` : "no raised ceiling is resolved at any tested window"}. No time course is established, and season is not separated from highway use. This is consistent with a controller that adapts to demand; an unresolved result does not prove a reset mechanism.`} metric={`+${ceilDeltaMed} pp ceiling`} items={["Highway SoC band is higher at both ends", "The highway ceiling elevation is concurrent with highway driving and is not resolved afterwards"]} />
+            <GeneralConclusion status="derived" text={`The SoC ceiling (the upper end of the band in use) is ${ceilDeltaMed > 0 ? "higher" : ceilDeltaMed < 0 ? "lower" : "the same"} during highway driving. In later urban drives ${M294.socFirstElevH != null ? `a raised ceiling is resolved within ${M294.socFirstElevH} h` : "no raised ceiling is resolved at any tested window"}. No time course is established, and season is not separated from highway use. This is consistent with a controller that adapts to demand; an unresolved result does not prove a reset mechanism.`} metric={`${ceilDeltaMed > 0 ? "+" : ""}${ceilDeltaMed} pp ceiling`} items={[socBandWords, "The highway ceiling elevation is concurrent with highway driving and is not resolved afterwards"]} />
             <GeneralConclusion status="derived" text="Near the top of the SoC range, the logs are consistent with the engine being turned without fuel to use up surplus braking energy (the unfuelled state is inferred, not measured). At the highest speeds the battery works in a narrower SoC window." items={["Near the SoC ceiling the data show a threshold dissipation signature consistent with active defence", "Operating band narrows at the highest speeds"]} />
           </GeneralGroup>
 
@@ -16204,7 +16209,7 @@ export default function App() {
 
           <EvidenceGroup title="SoC management">
             <ConclusionItem status="derived"
-              title="Highway SoC band is higher at both ends"
+              title={socBandWords}
               metric={`urban ${sbs.urban?.floorMed}\u2013${sbs.urban?.ceilMed}% vs highway ${sbs.highway?.floorMed}\u2013${sbs.highway?.ceilMed}% (ceiling +${ceilDeltaMed} pp, floor +${floorDeltaMed} pp)`}
               text="This is consistent with the controller keeping more charge in reserve at speed, so that the pack can cover short power shortfalls. The design intent of the controller is not identified."
             />

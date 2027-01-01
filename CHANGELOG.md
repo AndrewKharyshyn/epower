@@ -4,6 +4,14 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1015 (2027-01-01): Checks for stale model scores and fixed direction words (general audit of 2026-12-31)
+
+**Why.** The audit found two sets of engine-start scores on the page (F10) and direction words typed as fixed text (F2, F12).
+
+**Change.** `tests/synthetic/test_m1015_ledger_current.py` fails when the evidence ledger's start-model value, interval or event count differs from `S.socHysteresisV2` (added to CI). The highway-band wording now follows the sign of the two differences it quotes. No figure and no rendered word changed on the present data. The 26-start gap noted in M1012 is explained: the detector matches an independent count on every drive (10,283), and the published set (canonical-clean drives with a distance and a class) leaves out 24 starts of excluded drives and 2 of drives without distance or class.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116` (unchanged).
+
 ## M1014 (2027-01-01): Smaller page, two wording fixes, old plan closed (general audit of 2026-12-31)
 
 **Why.** The audit found payload blocks shipped in the page that no chart reads, a resistance aside saying "no trend resolved" beside an interval above zero (D1), a speed-bin caption claiming a steady trend (F28), and a finished plan still marked as open.
