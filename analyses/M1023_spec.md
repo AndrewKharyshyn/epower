@@ -42,3 +42,9 @@ Battery = fast demand component only: share 1 short, 0 long; battery 0: 0; plant
 
 ## Rev 2 amendment (2027-01-01, before any result): the scale constant is unknown
 No source for the front reduction ratio was found (web search of Nissan and catalogue pages; none in the repo). K = reduction ratio / rolling radius is therefore **not** given a value: P_t is computed with K = 1 m^-1 (arbitrary units). Consequences: no share levels are published, only the sign of the primary contrast, the scale-free ratio share(600-1800 s) / share(15-30 s) with its interval, r2 per band and the band shares relative to the 15-30 s share; buffer quantity (a) is dropped (it needs K); quantity (b) is unchanged. The engine-off control is reported relative too (no 0.8-1.2 test of a level). If the owner supplies the ratio from service data, levels can be added in a later revision. Units of the torque register do not enter for the same reason.
+
+## Rev 3 (2027-01-01, before any result): consequences of Rev 2 for the tool
+- Alignment-limited: a band whose share changes by more than **10 % of its unshifted value** under a +-1 s shift (the absolute 0.10 has no meaning with K unknown). All shifts use the same seconds (2 s trimmed from each segment end).
+- The actual-torque bound (+-400 N.m after x256) is applied inside the tool; the shared `sample_bounds.py` table is not changed (deviation from Rev 1).
+- The result is written to `analyses/M1023_result.json`; the payload block is spliced later with the dashboard change.
+- Ambiguous reverse episodes = labels AMBIGUOUS_LOW and AMBIGUOUS_GAP of `tools/reverse_mask.py`; their seconds are set missing.
