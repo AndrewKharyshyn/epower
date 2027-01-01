@@ -71,7 +71,8 @@ def derive(A):
             own_md5 = Bk.get("masterMd5") or (Bk.get("studyBasis") or {}).get("masterMd5") or Bk.get("registeredMasterMd5") or (s.get("upstreamHashes") or {}).get("driveMasterMd5")      # M827: the cloud-import blocks declare their basis master as registeredMasterMd5; without it a re-stamp fell back to the live master (stamp_basis was not idempotent after stamp_dependencies)
             s["inputBasis"] = ({"nDrives": s["basisNDrives"], "masterMd5": own_md5, "source": "carried stamp: basisNDrives; block masterMd5 / studyBasis / upstreamHashes.driveMasterMd5"} if own_md5
                                else {"nDrives": s["basisNDrives"], "masterMd5": s.get("corpusHash"), "source": "carried stamp: basisNDrives, corpusHash"})
-            s["computedAt"] = s.get("generatedAt")
+            prior, gen = A["_artifactStamps"][k].get("computedAt"), s.get("generatedAt")      # M1010 (audit E12): a re-stamp is not a computation
+            s["computedAt"] = prior if prior and gen and prior < gen else gen          # the re-stamp time stays in includedInReleaseAt
             s.pop("computedAtNote", None)
             if not own_md5:
                 no_own_md5 = True

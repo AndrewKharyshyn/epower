@@ -114,22 +114,19 @@ def extract(use_cache=True):
         dist = dict(zip(dm["file"], dm["distance_km"])); cond = dict(zip(dm["file"], dm["drive_type"]))
         rows = {}
         for fn in dm["file"]:
-            try:
-                fr = fl(fn)
-                if fr is None:
-                    continue
-                hz = hz_frame(fr)
-                if hz is None or not len(hz):
-                    continue
-                soc = hz["soc"].to_numpy(float); ok = ~np.isnan(soc)
-                rec = {"hzStart": float(soc[ok][0]) if ok.any() else None, "hzEnd": float(soc[ok][-1]) if ok.any() else None, "nHz": int(len(hz)), "events": []}
-                cls = cond.get(fn) if cond.get(fn) in CLASS_ORDER else None
-                dk = dist.get(fn)
-                if dk and dk > 0 and cls:
-                    rec["events"] = detect_events(hz["eng_rpm"].to_numpy(float), soc, C.ENGINE_ONSET_RPM)
-                rows[fn] = rec
-            except Exception as e:
-                rows[fn] = {"error": repr(e)[:120], "events": []}
+            fr = fl(fn)
+            if fr is None:
+                continue
+            hz = hz_frame(fr)
+            if hz is None or not len(hz):
+                continue
+            soc = hz["soc"].to_numpy(float); ok = ~np.isnan(soc)
+            rec = {"hzStart": float(soc[ok][0]) if ok.any() else None, "hzEnd": float(soc[ok][-1]) if ok.any() else None, "nHz": int(len(hz)), "events": []}
+            cls = cond.get(fn) if cond.get(fn) in CLASS_ORDER else None
+            dk = dist.get(fn)
+            if dk and dk > 0 and cls:
+                rec["events"] = detect_events(hz["eng_rpm"].to_numpy(float), soc, C.ENGINE_ONSET_RPM)
+            rows[fn] = rec
         pickle.dump(rows, open(cp, "wb"))
     pickle.dump({"key": key, "rows": rows}, open(EVPKL, "wb"))
     print("extracted", sum(1 for v in rows.values() if "nHz" in v), "files;", sum(len(v["events"]) for v in rows.values()), "events;", sum(1 for v in rows.values() if "error" in v), "errors")

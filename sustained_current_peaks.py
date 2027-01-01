@@ -39,6 +39,7 @@ method) and prints the sustained-charge corpus record for the summary_arrays spl
 """
 import sys, os
 import pandas as pd
+from tools.fast_parse import mixed_time
 import numpy as np
 
 CSVDIR   = os.environ.get('CSVDIR', '/mnt/project')
@@ -59,7 +60,7 @@ def _load_current(fn):
     """Raw current series on native timestamps, per-sample artifact-gated."""
     df = pd.read_csv(os.path.join(CSVDIR, fn), low_memory=False)
     tcol = 'time' if 'time' in df.columns else df.columns[0]
-    t = pd.to_datetime(df[tcol], format='mixed', errors='coerce')
+    t = mixed_time(df[tcol])
     if CUR_COL not in df.columns:
         return None
     m = df[CUR_COL].notna()

@@ -42,45 +42,38 @@ def estimates(fuel, ref_km, col):
 
 
 def boot(fuel, ref, col, nb=NB, seed=SEED, fixed=False):
-    """Joint (fixed=False) or fixed-weight (fixed=True) day-clustered bootstrap. fuel/ref carry a 'date' column; returns CIs and the drop rate."""
+    """Joint (fixed=False) or fixed-weight (fixed=True) day-clustered bootstrap. fuel/ref carry a 'date' column; returns CIs and the drop rate.
+    Matrix form (M1010): one row of day multiplicities per replicate, drawn from the same random stream as the former per-replicate loop."""
     rng = np.random.default_rng(seed)
     ref_days = np.array(sorted(ref["date"].unique()))
     f_days = np.array(sorted(fuel["date"].unique()))
-    ref_by = {d: g.groupby(col)["km"].sum() for d, g in ref.groupby("date")}
-    f_by = {d: _agg(g, col) for d, g in fuel.groupby("date")}
     strata = sorted(set(ref[col]) | set(fuel[col]))
-    ref0 = ref.groupby(col)["km"].sum()
-    out = {"E1": [], "E2": []}
-    dropped = 0
-    for _ in range(nb):
-        fd = f_days[rng.integers(0, len(f_days), len(f_days))] if fixed else None
-        if not fixed:
-            rd = ref_days[rng.integers(0, len(ref_days), len(ref_days))]
-            # fuel days resampled from the corpus days drawn: a fuel day appears as often as its corpus day was drawn
-            cnt = pd.Series(rd).value_counts()
-            rk = pd.Series(0.0, index=strata)
-            for d, k in cnt.items():
-                rk = rk.add(ref_by[d] * int(k), fill_value=0.0)
-            parts = [f_by[d] * int(k) for d, k in cnt.items() if d in f_by]
-        else:
-            rk = ref0.reindex(strata).fillna(0.0)
-            parts = [f_by[d] for d in fd]
-        if not parts:
-            dropped += 1
-            continue
-        a = parts[0]
-        for q in parts[1:]:
-            a = a.add(q, fill_value=0.0)
-        a = a.reindex(strata)
-        w = rk / rk.sum() if rk.sum() > 0 else None
-        if w is None or a[["g", "tr", "km"]].isna().any().any() or (a.km <= 0).any() or (w[w > 0].index.difference(a.index)).size:
-            dropped += 1
-            continue
-        ww = w.reindex(a.index).fillna(0.0)
-        out["E1"].append(float((ww * (a.g / a.km)).sum() / (ww * (a.tr / a.km)).sum()))
-        out["E2"].append(float((ww * (a.g / a.tr)).sum()))
-    ci = {k: ([round(float(np.percentile(v, 2.5)), 4), round(float(np.percentile(v, 97.5)), 4)] if len(v) >= 0.95 * nb else None) for k, v in out.items()}
-    return {"ci95": ci, "nDroppedReplicates": int(dropped), "dropRate": round(dropped / nb, 4), "draws": nb, "seed": seed}
+    all_days = np.array(sorted(set(ref_days) | set(f_days)))
+    pos = {d: i for i, d in enumerate(all_days)}
+    draw_days = f_days if fixed else ref_days
+    at = np.array([pos[d] for d in draw_days])
+    W = np.zeros((nb, len(all_days)))
+    for i in range(nb):
+        W[i] = np.bincount(at[rng.integers(0, len(draw_days), len(draw_days))], minlength=len(all_days))
+
+    def table(df, value):
+        t = df.pivot_table(index="date", columns=col, values=value, aggfunc="sum")
+        return t.reindex(index=all_days, columns=strata)
+
+    g, t, k = (W @ table(fuel, v).fillna(0.0).to_numpy() for v in ("g2t", "trac", "km"))
+    present = W @ table(fuel, "km").notna().to_numpy(float)
+    if fixed:
+        rk = np.tile(ref.groupby(col)["km"].sum().reindex(strata).fillna(0.0).to_numpy(), (nb, 1))
+    else:
+        rk = W @ table(ref, "km").fillna(0.0).to_numpy()
+    total = rk.sum(axis=1)
+    ok = (present > 0).all(axis=1) & (k > 0).all(axis=1) & (total > 0)
+    g, t, k = g[ok], t[ok], k[ok]
+    w = rk[ok] / total[ok][:, None]
+    out = {"E1": (w * g / k).sum(axis=1) / (w * t / k).sum(axis=1), "E2": (w * (g / t)).sum(axis=1)}
+    dropped = int(nb - ok.sum())
+    ci = {key: ([round(float(np.percentile(v, 2.5)), 4), round(float(np.percentile(v, 97.5)), 4)] if len(v) >= 0.95 * nb else None) for key, v in out.items()}
+    return {"ci95": ci, "nDroppedReplicates": dropped, "dropRate": round(dropped / nb, 4), "draws": nb, "seed": seed}
 
 
 def support(fuel, col):

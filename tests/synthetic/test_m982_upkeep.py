@@ -47,7 +47,7 @@ grp = [n for n in names if n in SR.PARALLEL]
 i = names.index(grp[0])
 assert names[i:i + len(grp)] == grp and names[i - 1] == "state" and names[i + len(grp)] == "gates", "the parallel steps are neighbours between state and gates"
 serial = dict(SR.STEPS)
-what = [x for cmd, _ in SR.PARALLEL["validation"] for x in cmd[cmd.index("--what") + 1].split(",")]
+what = [x for cmd, _ in SR.PARALLEL["validation"] for x in (["lodo"] if cmd == ["tools/scenario_lodo_parallel.py"] else cmd[cmd.index("--what") + 1].split(","))]          # M1010: the leave-one-day-out part has its own tool
 assert what == serial["validation"][serial["validation"].index("--what") + 1].split(","), "the split covers exactly the serial validation"
 assert SR.PARALLEL["engine_production"][0][0] == serial["engine_production"] and SR.PARALLEL["sensitivity"][0][0] == serial["sensitivity"]
 cmd, out = SR.PARALLEL["engine_projectrule"][0]

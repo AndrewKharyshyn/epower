@@ -73,3 +73,6 @@ published_arrays.json
 
 # M857: per-file engine-on event cache of tools/soc_bands_linked.py (keyed by raw manifest sha256 and code hash)
 soc_events_cache/
+
+# M1010: per-drive result cache (tools/drive_cache.py)
+drive_result_cache/

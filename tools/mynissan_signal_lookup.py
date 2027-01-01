@@ -265,8 +265,7 @@ def extract_drive(d, raw_path, streams, store_digest):
     hms = df["time"].str.extract(r"(\d+):(\d+):(\d+(?:\.\d+)?)").astype(float)
     sod = (hms[0] * 3600 + hms[1] * 60 + hms[2]).to_numpy()
     sod = sod + 86400.0 * np.cumsum(np.r_[0, (np.diff(sod) < -43200).astype(int)])
-    from datetime import datetime
-    t = datetime.strptime(d["date"], "%Y-%m-%d").replace(tzinfo=mc.KYIV).timestamp() + sod
+    t = co.local_epochs(d["date"], sod)
     cool = [c for c in df.columns if "охолодної рідини" in c and "HV" not in c]
     ser = {}
     for name, col in (("speed", SPEED), ("pedal", PEDAL), ("coolant", cool[0] if cool else None), ("lat", LAT), ("lon", LON)):

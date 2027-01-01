@@ -13,6 +13,17 @@ analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27a
 ## M1011 (2026-12-31): Small cleanups from the open list
 
 **Change.** Two provenance strings only: the dated M41 record dischargeDecomp now says it is superseded by M981; the batteryVsAmbient note says the mean of the pack probes present (up to four), not a 4-sensor mean. No figure changes and no dashboard text changes. Closed in docs/open_items.md after checking: the -36 C / -40 C readings (no change), the regeneration time gaps (already fixed by M1004), the M956 leftovers, and the turnover basis line.
+## M1010 (2027-01-01): Ingestion and recovery safety, and faster stages (general audit of 2026-12-31)
+
+**Rationale.** Tooling only; no published number or displayed text changes. Before the next ingestion, fix the defects the audit found that would stop or corrupt it: a stale stamp on a new master (E1), per-drive errors swallowed (E2, E4, E7, E8), a cloud trial or rejected refresh writing into the live summary, and the recovery gaps N01, N04, date-only no-op and result-folder collision. E3, E6, E9 to E15 and the parked block computed once are included.
+
+**Speed.** Re-stamp plan rehearsed right after `ingest_core` (stage `stamp_rehearsal`); vectorised bootstrap; scenario leave-one-day-out in parallel; one shared time parser; per-drive result cache (`tools/drive_cache.py`). Equality checked against the former results for the bootstrap, the leave-one-day-out, `data_health.json` and the hot-tail occupancy block; the shared parser has its own equality test (outputs not compared tool by tool).
+
+**Behaviour change.** A read error on a drive now stops the build instead of dropping the drive.
+
+**Not done here.** Full stage read/write declarations (a ratchet stops new undeclared stages), the arrays profile and parallel analyses, checkpoints on declared inputs, output-only hashing and CI sparse checkout wait for the next ingestion; `docs/ingest_recovery_m1010.md`. The post-step checks are not rehearsed. Plan and statuses: `docs/audit_1231_plan.md`.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116` (not written). No pipeline or ingestion run.
 
 ## M1009 (2026-12-31): Turnover per km uses only drives that carry a turnover value
 

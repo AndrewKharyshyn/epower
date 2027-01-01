@@ -50,13 +50,10 @@ def drive_occupancy(t_s, probes, grid=GRID_S, maxage=HOLD_S, min_probes=MIN_PROB
     return out
 
 
-def extract(csv_bytes, **kw):
-    """Per-drive result from raw CSV bytes (header-selected probe columns); None if unusable. Adds the minimum nonzero reading step of the probes (resolution)."""
+def parse_probes(csv_bytes):
+    """Probe series of one drive (the expensive part, independent of the occupancy settings): {'excluded': ...} or {'t', 'probes', 'step'}."""
     import compute_summary_arrays as C
-    try:
-        head = pd.read_csv(io.BytesIO(csv_bytes), nrows=0).columns
-    except Exception:
-        return None
+    head = pd.read_csv(io.BytesIO(csv_bytes), nrows=0).columns
     cols = [c for c in PROBE_COLS if c in head]
     if len(cols) < MIN_PROBES:
         return {'excluded': 'fewer than %d pack probe channels in the header (%d)' % (MIN_PROBES, len(cols))}
@@ -75,11 +72,22 @@ def extract(csv_bytes, **kw):
         if len(u) > 1:
             d = float(np.diff(u).min())
             step = d if step is None else min(step, d)
-    r = drive_occupancy(t[np.isfinite(t)], probes, **kw)
+    return {'t': t[np.isfinite(t)], 'probes': probes, 'step': step}
+
+
+def occupancy_of(p, **kw):
+    if 'excluded' in p:
+        return {'excluded': p['excluded']}
+    r = drive_occupancy(p['t'], p['probes'], **kw)
     if r is None:
         return {'excluded': 'fewer than %d usable probe channels after parsing' % MIN_PROBES}
-    r['step'] = step
+    r['step'] = p['step']
     return r
+
+
+def extract(csv_bytes, **kw):
+    """Per-drive result from raw CSV bytes (header-selected probe columns); None if unusable. Adds the minimum nonzero reading step of the probes (resolution)."""
+    return occupancy_of(parse_probes(csv_bytes), **kw)
 
 
 def ratio_and_ci(rows, key, nb=4000, seed=42):
@@ -118,12 +126,23 @@ def summarise(rows, excluded, nb=4000, seed=42):
     return out
 
 
+def parsed_loader(loader):
+    """Each drive is parsed once and reused by every run of this process (audit 2026-12-31, Opt 5)."""
+    memo = {}
+
+    def get(fn):
+        if fn not in memo:
+            memo[fn] = parse_probes(loader(fn))
+        return memo[fn]
+    return get
+
+
 def run(dm, raw_loader, eligibility='canonical', **kw):
     """eligibility 'canonical' = ens_outlier_v2 false (production); 'all' = every master row (audit-emulation mode, known-answer only)."""
     d = dm if eligibility == 'all' else dm[EL.keep_mask(dm)]
     rows, excluded = [], []
     for fn, day in zip(d['file'], d['date']):
-        r = extract(raw_loader(fn), **kw)
+        r = occupancy_of(raw_loader(fn), **kw)
         if r is None or 'excluded' in r:
             excluded.append((r or {}).get('excluded', 'unreadable file'))
             continue
@@ -141,6 +160,7 @@ MEANING = ('Share of logged drive time (supported seconds) with a mean pack-prob
 
 
 def build_block(dm, raw_loader, nb=4000):
+    """raw_loader(file) returns the parsed probe series (parsed_loader)."""
     rows, excl = run(dm, raw_loader)
     blk = summarise(rows, excl, nb)
     blk['rule'] = RULE
@@ -169,6 +189,8 @@ def main(argv):
     def loader(fn):
         with open(os.path.join(ROOT, 'raw_only', fn), 'rb') as f:
             return f.read()
+
+    loader = parsed_loader(loader)
 
     # known-answer, mode (i): audit emulation over the ANCHORED corpus (spec R1(i): all master rows at the anchor MD5, i.e. the first nRows rows whose names equal the recorded list)
     # must reproduce the self-audit scan within 0.2 pp / 1 h; targets are read from the audit file, never typed

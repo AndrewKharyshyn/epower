@@ -35,7 +35,7 @@ REQUIRED = ["leak_tokens.json", "throughput_rule.py", "throughput_c1.csv", "leak
             "patch_m284_data.py", "test_assumptions_registry.py", "refresh_seasonal_kpis.py", "records_resistance.py",
             "records_rainflow.py", "cohort_distributions.py", "test_track4.py", "apply_m284_post.sh",
             "dump_tabs.js", "semantic_gate.py", "test_cohort_rates.py", "records_disclosure.py", "sample_bounds.py", "f03_provenance_flag.py", "f03_provenance.json", "language_gate.py", "eligibility.py", "precision_gate.py", "precision_allowlist.json", "fuel_contract_flag.py", "fuel_contract.json", "fuel_recon_master.csv", "data_health.json", "drive_mass.csv", "drive_mass_meta.json"]
-TOOLS_REQUIRED = ["consistency_checks.py", "throughput_frame.py", "literal_drive_counts_baseline.json", "changelog_io.py", "refresh_meta_sources.py", "intake_air_block.py", "odometer_check.py", "ah_throughput.py", "timing_support.py", "powerfade_equivalence.py", "engine_runtime.py", "highway_share.py", "highway_states.py", "example_traces.py", "stopgo_per_drive.py", "heatsoak_delta.py", "cell_spread_weekly.py", "steady_load_spread.py", "m573_cell_spread_step.py", "dependence_sensitivity.py", "resistance_joint_matrix.py", "stamp_common.py", "day_bootstrap.py", "exposure_frame.py", "stamp_basis.py", "m438_weights_check.py", "regime_reader.py", "leaf_leaks.py", "local_gap.py", "capacity_ref.py", "drive_mass.py", "mass_sensitivity.py", "belt_mass.py", "prune_carried.py", "io_trace.py", "cloud_registration.py", "cloud_import.py", "cloud_refresh.py", "carried_register.py", "carried_blocks.json", "mynissan_import.py", "study_refresh.py"]   # M419: semantic_gate imports stamp_basis.check; called by apply_m284_post.sh (M355; M361 imports intake_air_block)
+TOOLS_REQUIRED = ["consistency_checks.py", "fast_parse.py", "throughput_frame.py", "literal_drive_counts_baseline.json", "changelog_io.py", "refresh_meta_sources.py", "intake_air_block.py", "odometer_check.py", "ah_throughput.py", "timing_support.py", "powerfade_equivalence.py", "engine_runtime.py", "highway_share.py", "highway_states.py", "example_traces.py", "stopgo_per_drive.py", "heatsoak_delta.py", "cell_spread_weekly.py", "steady_load_spread.py", "m573_cell_spread_step.py", "dependence_sensitivity.py", "resistance_joint_matrix.py", "stamp_common.py", "day_bootstrap.py", "exposure_frame.py", "stamp_basis.py", "m438_weights_check.py", "regime_reader.py", "leaf_leaks.py", "local_gap.py", "capacity_ref.py", "drive_mass.py", "mass_sensitivity.py", "belt_mass.py", "prune_carried.py", "io_trace.py", "cloud_registration.py", "cloud_import.py", "cloud_refresh.py", "carried_register.py", "carried_blocks.json", "mynissan_import.py", "study_refresh.py"]   # M419: semantic_gate imports stamp_basis.check; called by apply_m284_post.sh (M355; M361 imports intake_air_block)
 OPTIONAL = ["warm_baseline_freeze.json", "event_ledger.json", "compute_seasonal.py", "seasonal_config.json",
             "seasonal_arrays.json", "test_seasonal.py"]
 LEGACY_NEEDS = ["test_seasonal.py", "compute_seasonal.py", "seasonal_config.json", "seasonal_arrays.json",
@@ -381,14 +381,14 @@ def payload_warnings(arrays_path):
         _cfg2 = json.loads(Path(arrays_path).with_name("summary_config.json").read_text(encoding="utf-8"))
         _live2 = json.loads(Path(arrays_path).with_name("raw_manifest.json").read_text(encoding="utf-8")).get("corpusHash")
         warns.extend("declared stamp " + i for i in _sc.verify_declared(sa, _cfg2, _sc.load_deps(str(SRC / "tools" / "stamp_dependencies.json")), _live2)[1])
-    except Exception:
-        pass
+    except Exception as ex:
+        fails.append("gate did not run: declared stamp verification: %r" % (ex,))
     try:
         sys.path.insert(0, str(SRC / "tools"))
         import m321_ladder_monitor as _m321
         warns.extend(_m321.gate(sa, root=str(SRC))[1])     # M321: W1 / W3-info / W4 / F03 flags are WARN (W2 / W3 are gated by acknowledgement)
-    except Exception:
-        pass
+    except Exception as ex:
+        fails.append("gate did not run: M321 ladder monitor: %r" % (ex,))
     return warns
 
 def main():
@@ -489,7 +489,7 @@ if __name__ == "__main__":
             _j = json.loads(_rp.read_text(encoding="utf-8"))
             print("NOTE full-corpus replay (tools/replay_master.py --full): last report %s master %s, %d of %d shared columns identical, registered exceptions only: %s" % ("for the CURRENT" if _j.get("publishedMasterMd5") == _cur else "STALE (master changed since; re-run before a release that touches the builder) for", (_j.get("publishedMasterMd5") or "")[:8], _j.get("nColumnsIdentical", 0), _j.get("nColumnsCompared", 0), _j.get("ok")))
     except Exception as _ex:
-        print("NOTE full-corpus replay report unreadable: %r" % (_ex,))
+        fails.append("gate did not run: full-corpus replay unreadable: %r" % (_ex,))
     try:                                                                                # M879: the generator-traction decimation bracket leaf is a carried sensitivity keyed to its basis (WARN only)
         import hashlib as _h2
         _root = Path(__file__).resolve().parent
@@ -499,7 +499,7 @@ if __name__ == "__main__":
             _ok = _b.get("masterMd5") == _h2.md5((_root / "drive_master.csv").read_bytes()).hexdigest() and _b.get("fuelReconMasterSha256") == _h2.sha256((_root / "fuel_recon_master.csv").read_bytes()).hexdigest()
             print("NOTE generatorTractionRecon.decimationBracket (M879): basis %s (a carried sensitivity leaf, not recomputed at ingestion)" % ("current" if _ok else "STALE (master or fuel_recon_master changed since; re-run tools/gtr_recon_decimation.py before using the leaf)"))
     except Exception as _ex:
-        print("NOTE M879 bracket leaf check unreadable: %r" % (_ex,))
+        fails.append("gate did not run: M879 bracket leaf unreadable: %r" % (_ex,))
     try:                                                                                # M899: the cohort-split bracket leaf (sibling of the M879 leaf) is a carried sensitivity keyed to its basis (WARN only)
         import hashlib as _h3
         _root3 = Path(__file__).resolve().parent
@@ -510,7 +510,7 @@ if __name__ == "__main__":
                     and _b3.get("seasonalDriveMasterSha256") == _h3.sha256((_root3 / "seasonal_drive_master.csv").read_bytes()).hexdigest())
             print("NOTE generatorTractionRecon.decimationBracketCohorts (M899): basis %s (a carried sensitivity leaf, not recomputed at ingestion)" % ("current" if _ok3 else "STALE (master, fuel_recon_master or seasonal_drive_master changed since; re-run tools/gtr_recon_cohort_decimation.py before using the leaf)"))
     except Exception as _ex:
-        print("NOTE M899 bracket leaf check unreadable: %r" % (_ex,))
+        fails.append("gate did not run: M899 bracket leaf unreadable: %r" % (_ex,))
     try:                                                                                # M900: the sensitivity / simultaneity / speedSplit bracket leaf (sibling of the M879 leaf) is a carried sensitivity keyed to its basis (WARN only)
         import hashlib as _h4
         _root4 = Path(__file__).resolve().parent
@@ -522,7 +522,7 @@ if __name__ == "__main__":
             _ok4 = _ok4 and all(_b4.get("storedBlocksSha256", {}).get(_k) == _h4.sha256(json.dumps(_g4.get(_k), sort_keys=True).encode("utf-8")).hexdigest() for _k in ("sensitivity", "simultaneity", "speedSplit"))
             print("NOTE generatorTractionRecon.decimationBracketFamily (M900): basis %s (a carried sensitivity leaf, not recomputed at ingestion)" % ("current" if _ok4 else "STALE (master, fuel_recon_master or a stored block changed since; re-run tools/gtr_family_decimation.py before using the leaf)"))
     except Exception as _ex:
-        print("NOTE M900 bracket leaf check unreadable: %r" % (_ex,))
+        fails.append("gate did not run: M900 bracket leaf unreadable: %r" % (_ex,))
     try:                                                                                # M901: the gtrClosure bracket leaf (sibling of the M879 leaf) is a carried sensitivity keyed to its basis (WARN only)
         import hashlib as _h5
         _root5 = Path(__file__).resolve().parent
@@ -534,7 +534,7 @@ if __name__ == "__main__":
                     and _b5.get("gtrClosureBlockSha256") == _h5.sha256(json.dumps(_g5.get("gtrClosure"), sort_keys=True).encode("utf-8")).hexdigest())
             print("NOTE generatorTractionRecon.decimationBracketClosure (M901): basis %s (a carried sensitivity leaf, not recomputed at ingestion)" % ("current" if _ok5 else "STALE (master or the gtrClosure block changed since; re-run tools/gtr_closure_decimation.py before using the leaf)"))
     except Exception as _ex:
-        print("NOTE M901 bracket leaf check unreadable: %r" % (_ex,))
+        fails.append("gate did not run: M901 bracket leaf unreadable: %r" % (_ex,))
     try:                                                                                # M880: the SoC-ceiling decimation bracket leaf is a carried sensitivity keyed to its basis (WARN only)
         import hashlib as _h3
         _root3 = Path(__file__).resolve().parent
@@ -543,7 +543,7 @@ if __name__ == "__main__":
             _ok3 = (_lf3.get("basis") or {}).get("masterMd5") == _h3.md5((_root3 / "drive_master.csv").read_bytes()).hexdigest()
             print("NOTE socCeilingView.decimationBracket (M880): basis %s (a carried sensitivity leaf, not recomputed at ingestion)" % ("current" if _ok3 else "STALE (master changed since; re-run tools/soc_ceiling_decimation.py before using the leaf)"))
     except Exception as _ex:
-        print("NOTE M880 bracket leaf check unreadable: %r" % (_ex,))
+        fails.append("gate did not run: M880 bracket leaf unreadable: %r" % (_ex,))
     try:                                                                                # M881: the heat-soak pair-delta decimation bracket leaf is a carried sensitivity keyed to its basis (WARN only)
         import hashlib as _h4
         _root4 = Path(__file__).resolve().parent
@@ -553,7 +553,7 @@ if __name__ == "__main__":
             _ok4 = _b4.get("masterMd5") == _h4.md5((_root4 / "drive_master.csv").read_bytes()).hexdigest() and _b4.get("sidecarSha256") == _h4.sha256((_root4 / "heatsoak_pair_delta.csv").read_bytes()).hexdigest()
             print("NOTE heatSoakDelta.decimationBracket (M881): basis %s (a carried sensitivity leaf on the frozen 785-pair M751 basis)" % ("current" if _ok4 else "STALE (master or the pair sidecar changed since; re-run tools/heatsoak_delta_decimation.py before using the leaf)"))
     except Exception as _ex:
-        print("NOTE M881 bracket leaf check unreadable: %r" % (_ex,))
+        fails.append("gate did not run: M881 bracket leaf unreadable: %r" % (_ex,))
     try:                                                                                # M882: the heat-soak carryover decimation bracket leaf is a carried sensitivity keyed to its basis (WARN only)
         import hashlib as _h5
         _root5 = Path(__file__).resolve().parent
@@ -562,7 +562,7 @@ if __name__ == "__main__":
             _ok5 = (_lf5.get("basis") or {}).get("masterMd5") == _h5.md5((_root5 / "drive_master.csv").read_bytes()).hexdigest()
             print("NOTE heatSoakCarryover.decimationBracket (M882): basis %s (a carried sensitivity leaf, recomputed only by an explicit run)" % ("current" if _ok5 else "STALE (master changed since; re-run tools/heatsoak_carryover_decimation.py before using the leaf)"))
     except Exception as _ex:
-        print("NOTE M882 bracket leaf check unreadable: %r" % (_ex,))
+        fails.append("gate did not run: M882 bracket leaf unreadable: %r" % (_ex,))
     try:                                                                                # M883: the inter-drive carryover decimation bracket leaf is a carried sensitivity keyed to its basis (WARN only)
         import hashlib as _h6
         _root6 = Path(__file__).resolve().parent
@@ -571,7 +571,7 @@ if __name__ == "__main__":
             _ok6 = (_lf6.get("basis") or {}).get("masterMd5") == _h6.md5((_root6 / "drive_master.csv").read_bytes()).hexdigest()
             print("NOTE interDriveCarryover.decimationBracket (M883): basis %s (a carried sensitivity leaf, recomputed only by an explicit run)" % ("current" if _ok6 else "STALE (master changed since; re-run tools/interdrive_carryover_decimation.py before using the leaf)"))
     except Exception as _ex:
-        print("NOTE M883 bracket leaf check unreadable: %r" % (_ex,))
+        fails.append("gate did not run: M883 bracket leaf unreadable: %r" % (_ex,))
     try:                                                                                # M884: the warm-up decimation bracket leaf is a carried sensitivity keyed to its basis (WARN only)
         import hashlib as _h7
         _root7 = Path(__file__).resolve().parent
@@ -581,7 +581,7 @@ if __name__ == "__main__":
             _ok7 = _b7.get("masterMd5") == _h7.md5((_root7 / "drive_master.csv").read_bytes()).hexdigest() and _b7.get("analyzerSha256") == _h7.sha256((_root7 / "compute_drive_summary_v6.py").read_bytes()).hexdigest()
             print("NOTE shortTripWarmup.decimationBracket (M884): basis %s (a carried sensitivity leaf, recomputed only by an explicit run)" % ("current" if _ok7 else "STALE (master or the analyzer changed since; re-run tools/warmup_points_decimation.py before using the leaf)"))
     except Exception as _ex:
-        print("NOTE M884 bracket leaf check unreadable: %r" % (_ex,))
+        fails.append("gate did not run: M884 bracket leaf unreadable: %r" % (_ex,))
     try:                                                                                # M885: the warm-up curve decimation bracket leaf is a carried sensitivity keyed to its basis (WARN only)
         import hashlib as _h8
         _root8 = Path(__file__).resolve().parent
@@ -591,7 +591,7 @@ if __name__ == "__main__":
             _ok8 = _b8.get("masterMd5") == _h8.md5((_root8 / "drive_master.csv").read_bytes()).hexdigest() and _b8.get("analyzerSha256") == _h8.sha256((_root8 / "compute_summary_arrays.py").read_bytes()).hexdigest()
             print("NOTE warmupCurve.decimationBracket (M885): basis %s (a carried sensitivity leaf, recomputed only by an explicit run)" % ("current" if _ok8 else "STALE (master or the accumulator changed since; re-run tools/warmup_curve_decimation.py before using the leaf)"))
     except Exception as _ex:
-        print("NOTE M885 bracket leaf check unreadable: %r" % (_ex,))
+        fails.append("gate did not run: M885 bracket leaf unreadable: %r" % (_ex,))
     try:                                                                                # M886: the fuel warm-up decimation bracket leaf is a carried sensitivity keyed to its basis (WARN only)
         import hashlib as _h9
         _root9 = Path(__file__).resolve().parent
@@ -601,7 +601,7 @@ if __name__ == "__main__":
             _ok9 = _b9.get("masterMd5") == _h9.md5((_root9 / "drive_master.csv").read_bytes()).hexdigest() and _b9.get("analyzerSha256") == _h9.sha256((_root9 / "tools" / "fuel_analytics2.py").read_bytes()).hexdigest() and _b9.get("reconEngineSha256") == _h9.sha256((_root9 / "recon_engine.py").read_bytes()).hexdigest()
             print("NOTE fuelWarmup.decimationBracket (M886): basis %s (a carried sensitivity leaf, recomputed only by an explicit run)" % ("current" if _ok9 else "STALE (master or the producer changed since; re-run tools/fuel_warmup_decimation.py before using the leaf)"))
     except Exception as _ex:
-        print("NOTE M886 bracket leaf check unreadable: %r" % (_ex,))
+        fails.append("gate did not run: M886 bracket leaf unreadable: %r" % (_ex,))
     try:                                                                                # M887: the heat-soak gap sensitivity decimation bracket leaf is a carried sensitivity keyed to its basis (WARN only)
         import hashlib as _h10
         _root10 = Path(__file__).resolve().parent
@@ -611,7 +611,7 @@ if __name__ == "__main__":
             _ok10 = _b10.get("masterMd5") == _h10.md5((_root10 / "drive_master.csv").read_bytes()).hexdigest() and _b10.get("registeredSha256") == _h10.sha256((_root10 / "analyses" / "M837_rerun" / "M751_heatsoak_gap_sensitivity.json").read_bytes()).hexdigest()
             print("NOTE heatSoakGapSensitivity.decimationBracket (M887): basis %s (a carried sensitivity leaf, recomputed only by an explicit run)" % ("current" if _ok10 else "STALE (master or the registered result changed since; re-run tools/heatsoak_gap_decimation.py before using the leaf)"))
     except Exception as _ex:
-        print("NOTE M887 bracket leaf check unreadable: %r" % (_ex,))
+        fails.append("gate did not run: M887 bracket leaf unreadable: %r" % (_ex,))
     try:                                                                                # M888: the fuel speed-state decimation bracket leaf is a carried sensitivity keyed to its basis (WARN only)
         import hashlib as _h11
         _root11 = Path(__file__).resolve().parent
@@ -623,7 +623,7 @@ if __name__ == "__main__":
         else:
             print("NOTE fuelStates.decimationBracket (M888): leaf ABSENT (a standalone fuel_analytics2 run drops it; the ingestion carry re-attaches it)")
     except Exception as _ex:
-        print("NOTE M888 bracket leaf check unreadable: %r" % (_ex,))
+        fails.append("gate did not run: M888 bracket leaf unreadable: %r" % (_ex,))
     try:                                                                                # M889: the matched-sensor regression record is a carried sensitivity keyed to its basis (WARN only)
         import hashlib as _h12
         _root12 = Path(__file__).resolve().parent
@@ -633,7 +633,7 @@ if __name__ == "__main__":
             _ok12 = _b12.get("masterMd5") == _h12.md5((_root12 / "drive_master.csv").read_bytes()).hexdigest() and _b12.get("analyzerSha256") == _h12.sha256((_root12 / "compute_summary_arrays.py").read_bytes()).hexdigest()
             print("NOTE interDriveCarryover.matchedRegression (M889): basis %s (a carried sensitivity record, recomputed only by an explicit run)" % ("current" if _ok12 else "STALE (master or the accumulator changed since; re-run tools/interdrive_matched_regression.py before using the record)"))
     except Exception as _ex:
-        print("NOTE M889 matched-regression record check unreadable: %r" % (_ex,))
+        fails.append("gate did not run: M889 matched-regression record unreadable: %r" % (_ex,))
     try:                                                                                # M890: the first-start decomposition record is a carried sensitivity keyed to its basis (WARN only)
         import hashlib as _h13
         _root13 = Path(__file__).resolve().parent
@@ -643,7 +643,7 @@ if __name__ == "__main__":
             _ok13 = _b13.get("masterMd5") == _h13.md5((_root13 / "drive_master.csv").read_bytes()).hexdigest() and _b13.get("analyzerSha256") == _h13.sha256((_root13 / "compute_summary_arrays.py").read_bytes()).hexdigest()
             print("NOTE interDriveCarryover.firstStartDecomposition (M890): basis %s (a carried sensitivity record, recomputed only by an explicit run)" % ("current" if _ok13 else "STALE (master or the accumulator changed since; re-run tools/firststart_decomposition.py before using the record)"))
     except Exception as _ex:
-        print("NOTE M890 first-start decomposition record check unreadable: %r" % (_ex,))
+        fails.append("gate did not run: M890 first-start decomposition record unreadable: %r" % (_ex,))
     try:                                                                                # M891: the influence record is a carried sensitivity keyed to its basis (WARN only)
         import hashlib as _h14
         _root14 = Path(__file__).resolve().parent
@@ -653,7 +653,7 @@ if __name__ == "__main__":
             _ok14 = _b14.get("masterMd5") == _h14.md5((_root14 / "drive_master.csv").read_bytes()).hexdigest() and _b14.get("analyzerSha256") == _h14.sha256((_root14 / "compute_summary_arrays.py").read_bytes()).hexdigest()
             print("NOTE interDriveCarryover.influenceRecord (M891): basis %s (a carried sensitivity record, recomputed only by an explicit run)" % ("current" if _ok14 else "STALE (master or the accumulator changed since; re-run tools/influence_record.py before using the record)"))
     except Exception as _ex:
-        print("NOTE M891 influence record check unreadable: %r" % (_ex,))
+        fails.append("gate did not run: M891 influence record unreadable: %r" % (_ex,))
     try:                                                                                # M892: the first-start candidates record is a carried method record keyed to its basis (WARN only)
         import hashlib as _h15
         _root15 = Path(__file__).resolve().parent
@@ -663,7 +663,7 @@ if __name__ == "__main__":
             _ok15 = _b15.get("masterMd5") == _h15.md5((_root15 / "drive_master.csv").read_bytes()).hexdigest() and _b15.get("analyzerSha256") == _h15.sha256((_root15 / "compute_summary_arrays.py").read_bytes()).hexdigest()
             print("NOTE interDriveCarryover.firstStartCandidates (M892): basis %s (a carried method record, recomputed only by an explicit run)" % ("current" if _ok15 else "STALE (master or the accumulator changed since; re-run tools/firststart_candidates.py before using the record)"))
     except Exception as _ex:
-        print("NOTE M892 first-start candidates record check unreadable: %r" % (_ex,))
+        fails.append("gate did not run: M892 first-start candidates record unreadable: %r" % (_ex,))
     try:                                                                                # M893: the level-rule first-start record is a carried method record keyed to its basis (WARN only)
         import hashlib as _h16
         _root16 = Path(__file__).resolve().parent
@@ -673,7 +673,7 @@ if __name__ == "__main__":
             _ok16 = _b16.get("masterMd5") == _h16.md5((_root16 / "drive_master.csv").read_bytes()).hexdigest() and _b16.get("analyzerSha256") == _h16.sha256((_root16 / "compute_summary_arrays.py").read_bytes()).hexdigest()
             print("NOTE interDriveCarryover.firstStartLevel (M893): basis %s (a carried method record, recomputed only by an explicit run)" % ("current" if _ok16 else "STALE (master or the accumulator changed since; re-run tools/firststart_level.py before using the record)"))
     except Exception as _ex:
-        print("NOTE M893 first-start level record check unreadable: %r" % (_ex,))
+        fails.append("gate did not run: M893 first-start level record unreadable: %r" % (_ex,))
     print("NOT COVERED at every release: the full-corpus raw -> master replay (on demand: tools/replay_master.py --full); the ML16 columns are a frozen historic fit restored from the published master, and the clean-room refit differs (open item); ML16 determinism is a separate harness.")
     print("RELEASE CHECK " + ("FAILED: " + "; ".join(fails) if fails else "PASSED"))
     sys.exit(1 if fails else 0)

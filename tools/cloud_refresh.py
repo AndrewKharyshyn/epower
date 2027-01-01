@@ -71,23 +71,9 @@ def stale_reason(reg, m, basis, digest, day, root=ROOT):
             return "registered result %s is missing or changed" % reg[key]
     if digest is None:
         return None          # no store: nothing to compare against (said by the caller)
-    if reg.get("storeDigest"):
-        return None if reg["storeDigest"] == digest else "the cloud store content changed (digest %s, registered %s)" % (digest[:12], reg["storeDigest"][:12])
-    end = registered_export_day(reg, root)
-    if day and end and day > end:
-        return "the cloud store reaches %s, the registered results end %s" % (day, end)
-    return None
-
-
-def registered_export_day(reg, root=ROOT):
-    """The day the registered monthly file's export ends (first ten characters of the second time in exportSpanKyiv)."""
-    d = reg.get("monthlyDir") or "analyses/M985_cloud_monthly"
-    p = os.path.join(root, d, "M776_cloud_monthly.json")
-    if not os.path.isfile(p):
-        return None
-    with open(p, encoding="utf-8") as f:
-        found = re.findall(r"\d{4}-\d{2}-\d{2}", str(json.load(f).get("exportSpanKyiv")))
-    return found[-1] if found else None
+    if not reg.get("storeDigest"):          # M1010 (audit 04): the same export end does not show the same content
+        return "the registration records no store digest"
+    return None if reg["storeDigest"] == digest else "the cloud store content changed (digest %s, registered %s)" % (digest[:12], reg["storeDigest"][:12])
 
 
 def change_ack_ok(path, m, digest, changed, root=ROOT):
@@ -102,9 +88,17 @@ def change_ack_ok(path, m, digest, changed, root=ROOT):
 def month_changes(old_block, new):
     """Calendar-closed months whose displayed cloud kilometres moved by more than the tolerance."""
     prev = {r["month"]: r for r in (old_block or {}).get("months", [])}
-    return ["%s %s -> %s km" % (r["month"], prev[r["month"]]["cloudOutsideKm"], r["cloudOutsideKm"]) for r in new.get("months", [])
-            if r["month"] in prev and not r.get("partial") and not prev[r["month"]].get("partial")
-            and abs(r["cloudOutsideKm"] - prev[r["month"]]["cloudOutsideKm"]) > CLOSED_MONTH_TOL_KM]
+    cur = {r["month"]: r for r in new.get("months", [])}
+    out = []
+    for k, a in sorted(prev.items()):
+        b = cur.get(k)
+        if b is None:
+            out.append("%s %s km -> month missing" % (k, a["cloudOutsideKm"]))
+        elif not a.get("partial") and b.get("partial"):
+            out.append("%s %s km (closed) -> %s km (partial)" % (k, a["cloudOutsideKm"], b["cloudOutsideKm"]))
+        elif not a.get("partial") and abs(b["cloudOutsideKm"] - a["cloudOutsideKm"]) > CLOSED_MONTH_TOL_KM:
+            out.append("%s %s -> %s km" % (k, a["cloudOutsideKm"], b["cloudOutsideKm"]))
+    return out
 
 
 def verdict_changes(old_res, new_res):
@@ -118,7 +112,7 @@ def verdict_changes(old_res, new_res):
                         out["%s %s %s" % (key, r.get("gapLoH"), s)] = r[s].get("verdict")
         return out
     a, b = cells(old_res), cells(new_res)
-    return ["%s: %s -> %s" % (k, a[k], b[k]) for k in sorted(a) if k in b and a[k] != b[k]]
+    return ["%s: %s -> %s" % (k, a.get(k, "absent"), b.get(k, "absent")) for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)]
 
 
 def main(argv=None):
@@ -130,6 +124,9 @@ def main(argv=None):
     basis = CR.get("masterMd5", CM.REGISTERED_MASTER)
     store = os.environ.get("XT_CLOUD_STORE") or os.path.join(ROOT, "cloud_store")
     digest, day = store_state(store)
+    if CR.load().get("provisional"):          # M1010 (audit N01): a killed run must not pass as "no-op"
+        print("cloud_refresh: STOP: %s is marked provisional (a killed run); restore it from git" % CR.REL)
+        return 3
     why = stale_reason(CR.load(), m, basis, digest, day)
     missing_named_store = bool(os.environ.get("XT_CLOUD_STORE")) and digest is None      # a store that was named but is not there is not "nothing changed"
     if why is None and "--force" not in argv and not trial and not missing_named_store:
@@ -145,12 +142,9 @@ def main(argv=None):
         return 3
     with open(master, encoding="utf-8", newline="") as f:
         n = sum(1 for _ in csv.DictReader(f))
-    out = os.path.abspath(trial or os.path.join(ROOT, "analyses", "cloud_refresh", m[:8]))
+    out = os.path.abspath(trial or os.path.join(ROOT, "analyses", "cloud_refresh", "%s_%s" % (m[:8], str(digest)[:8])))
     os.makedirs(out, exist_ok=True)
     before = CR.load()
-    if before.get("provisional"):
-        print("cloud_refresh: STOP: %s is marked provisional (a killed run); restore it from git" % CR.REL)
-        return 3
     env = dict(os.environ, XT_CLOUD_STORE=store, PYTHONUTF8="1")
     env.setdefault("XT_RAW_DIR", os.path.join(ROOT, "raw"))
     T = lambda s: [sys.executable, os.path.join(ROOT, "tools", s)]
@@ -167,7 +161,6 @@ def main(argv=None):
         reg.update(monthlyDir=rel(out), monthlyPins={f: sha256(P(f)) for f in ("M776_cloud_monthly.json", "M739_unlogged_exposure.json")},
                    heatsoakSource=rel(P("M751_heatsoak_gap_sensitivity.json")), heatsoakSourceSha=sha256(P("M751_heatsoak_gap_sensitivity.json")))
         register(reg)
-        run(T("parked_time_budget.py"), env)      # M1004: the parked-hours split reads the gap table registered just above
         with open(os.path.join(ROOT, "summary_arrays.json"), encoding="utf-8") as f:
             A = json.load(f)
         with open(P("M776_cloud_monthly.json"), encoding="utf-8") as f:
@@ -193,8 +186,11 @@ def main(argv=None):
         elif os.environ.get("XT_ALLOW_NO_DEM") != "1":
             raise Stop("XT_DEM_DIR is not set: the grade-class shares cannot be refreshed (XT_ALLOW_NO_DEM=1 to carry them)")
         if trial:
+            run(T("parked_time_budget.py") + ["--out", P("parked_time_budget.json")], env)      # M1010: a trial never writes summary_arrays.json
             print("cloud_refresh: trial run in %s; registration restored" % rel(out))
         else:
+            if not os.environ.get("XT_RUN_STARTED_AT"):      # under run_ingest the parked_time_budget stage follows and computes it once
+                run(T("parked_time_budget.py"), env)
             run([sys.executable, "-c", "import sys; sys.path.insert(0, 'tools'); import heatsoak_delta as H; H.write_sidecar(H.build_rows())"], env)     # the pair table only; stage heatsoak_delta_payload builds and checks the block
     except Stop as e:
         print("cloud_refresh: STOP: %s" % e)
