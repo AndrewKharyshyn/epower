@@ -1,0 +1,1212 @@
+{
+ "spec": "analyses/M1023_spec.md",
+ "units": "traction demand in arbitrary units (scale constant unknown): no share level is published",
+ "counts": {
+  "drives": 935,
+  "excludedCanonical": 2,
+  "noRaw": 0,
+  "missingChannel": 11,
+  "ambiguousSeconds": 7072,
+  "reverseSeconds": 218,
+  "gridSeconds": 1111968,
+  "usableSeconds": 1086465
+ },
+ "reading": {
+  "verdict": "not established",
+  "states": {
+   "primary": "above",
+   "actualTorque": "above",
+   "shift-2": "above",
+   "shift-1": "above",
+   "shift+1": "above",
+   "shift+2": "above",
+   "cadence_fast": "unsupported",
+   "cadence_slow": "above",
+   "eff0.85": "above",
+   "eff0.95": "above"
+  },
+  "alignmentLimitedBands": [
+   "5-15 s"
+  ]
+ },
+ "primary": {
+  "nSegments": 85,
+  "nDrives": 64,
+  "nDays": 34,
+  "effectiveDays": 20.79,
+  "secondsShortBand": 214200,
+  "supported": true,
+  "bands": {
+   "5-15 s": {
+    "relativeShare": 1.083231,
+    "r2": 0.6157,
+    "seconds": 214200
+   },
+   "15-30 s": {
+    "relativeShare": 1.0,
+    "r2": 0.5797,
+    "seconds": 214200
+   },
+   "30-60 s": {
+    "relativeShare": 0.861464,
+    "r2": 0.4795,
+    "seconds": 214200
+   },
+   "60-300 s": {
+    "relativeShare": 0.562675,
+    "r2": 0.2604,
+    "seconds": 214200
+   },
+   "300-600 s": {
+    "relativeShare": 0.213711,
+    "r2": 0.1173,
+    "seconds": 214200
+   },
+   "600-1800 s": {
+    "relativeShare": 0.022732,
+    "r2": 0.0049,
+    "seconds": 214200
+   }
+  },
+  "contrastSign": 1,
+  "ratioLongToShort": 0.022732,
+  "ci95": {
+   "ratioLongToShort": [
+    -0.015853,
+    0.059525
+   ],
+   "relativeShare": {
+    "5-15 s": [
+     1.051336,
+     1.119312
+    ],
+    "15-30 s": [
+     1.0,
+     1.0
+    ],
+    "30-60 s": [
+     0.80614,
+     0.914395
+    ],
+    "60-300 s": [
+     0.514665,
+     0.602868
+    ],
+    "300-600 s": [
+     0.156049,
+     0.273325
+    ],
+    "600-1800 s": [
+     -0.015853,
+     0.059525
+    ]
+   }
+  },
+  "contrastInterval": "above 0"
+ },
+ "variants": {
+  "eff0.85": {
+   "nSegments": 85,
+   "nDrives": 64,
+   "nDays": 34,
+   "effectiveDays": 20.79,
+   "secondsShortBand": 214200,
+   "supported": true,
+   "bands": {
+    "5-15 s": {
+     "relativeShare": 1.087374,
+     "r2": 0.6082,
+     "seconds": 214200
+    },
+    "15-30 s": {
+     "relativeShare": 1.0,
+     "r2": 0.5726,
+     "seconds": 214200
+    },
+    "30-60 s": {
+     "relativeShare": 0.859419,
+     "r2": 0.4735,
+     "seconds": 214200
+    },
+    "60-300 s": {
+     "relativeShare": 0.55455,
+     "r2": 0.2544,
+     "seconds": 214200
+    },
+    "300-600 s": {
+     "relativeShare": 0.208713,
+     "r2": 0.115,
+     "seconds": 214200
+    },
+    "600-1800 s": {
+     "relativeShare": 0.020597,
+     "r2": 0.0042,
+     "seconds": 214200
+    }
+   },
+   "contrastSign": 1,
+   "ratioLongToShort": 0.020597,
+   "ci95": {
+    "ratioLongToShort": [
+     -0.017709,
+     0.056839
+    ],
+    "relativeShare": {
+     "5-15 s": [
+      1.054602,
+      1.124442
+     ],
+     "15-30 s": [
+      1.0,
+      1.0
+     ],
+     "30-60 s": [
+      0.8026,
+      0.913765
+     ],
+     "60-300 s": [
+      0.505991,
+      0.595042
+     ],
+     "300-600 s": [
+      0.151441,
+      0.268384
+     ],
+     "600-1800 s": [
+      -0.017709,
+      0.056839
+     ]
+    }
+   },
+   "contrastInterval": "above 0"
+  },
+  "eff0.95": {
+   "nSegments": 85,
+   "nDrives": 64,
+   "nDays": 34,
+   "effectiveDays": 20.79,
+   "secondsShortBand": 214200,
+   "supported": true,
+   "bands": {
+    "5-15 s": {
+     "relativeShare": 1.078954,
+     "r2": 0.622,
+     "seconds": 214200
+    },
+    "15-30 s": {
+     "relativeShare": 1.0,
+     "r2": 0.5858,
+     "seconds": 214200
+    },
+    "30-60 s": {
+     "relativeShare": 0.863806,
+     "r2": 0.4848,
+     "seconds": 214200
+    },
+    "60-300 s": {
+     "relativeShare": 0.571025,
+     "r2": 0.2661,
+     "seconds": 214200
+    },
+    "300-600 s": {
+     "relativeShare": 0.219031,
+     "r2": 0.1195,
+     "seconds": 214200
+    },
+    "600-1800 s": {
+     "relativeShare": 0.025046,
+     "r2": 0.0056,
+     "seconds": 214200
+    }
+   },
+   "contrastSign": 1,
+   "ratioLongToShort": 0.025046,
+   "ci95": {
+    "ratioLongToShort": [
+     -0.013729,
+     0.062389
+    ],
+    "relativeShare": {
+     "5-15 s": [
+      1.047991,
+      1.113955
+     ],
+     "15-30 s": [
+      1.0,
+      1.0
+     ],
+     "30-60 s": [
+      0.809668,
+      0.915718
+     ],
+     "60-300 s": [
+      0.523312,
+      0.611239
+     ],
+     "300-600 s": [
+      0.16093,
+      0.279312
+     ],
+     "600-1800 s": [
+      -0.013729,
+      0.062389
+     ]
+    }
+   },
+   "contrastInterval": "above 0"
+  },
+  "actualTorque": {
+   "nSegments": 87,
+   "nDrives": 66,
+   "nDays": 35,
+   "effectiveDays": 21.37,
+   "secondsShortBand": 217800,
+   "supported": true,
+   "bands": {
+    "5-15 s": {
+     "relativeShare": 1.079724,
+     "r2": 0.6088,
+     "seconds": 217800
+    },
+    "15-30 s": {
+     "relativeShare": 1.0,
+     "r2": 0.5769,
+     "seconds": 217800
+    },
+    "30-60 s": {
+     "relativeShare": 0.866918,
+     "r2": 0.4804,
+     "seconds": 217800
+    },
+    "60-300 s": {
+     "relativeShare": 0.579652,
+     "r2": 0.2691,
+     "seconds": 217800
+    },
+    "300-600 s": {
+     "relativeShare": 0.219763,
+     "r2": 0.1164,
+     "seconds": 217800
+    },
+    "600-1800 s": {
+     "relativeShare": 0.025863,
+     "r2": 0.0059,
+     "seconds": 217800
+    }
+   },
+   "contrastSign": 1,
+   "ratioLongToShort": 0.025863,
+   "ci95": {
+    "ratioLongToShort": [
+     -0.015316,
+     0.062979
+    ],
+    "relativeShare": {
+     "5-15 s": [
+      1.047424,
+      1.118636
+     ],
+     "15-30 s": [
+      1.0,
+      1.0
+     ],
+     "30-60 s": [
+      0.814355,
+      0.917558
+     ],
+     "60-300 s": [
+      0.531201,
+      0.622608
+     ],
+     "300-600 s": [
+      0.155247,
+      0.28154
+     ],
+     "600-1800 s": [
+      -0.015316,
+      0.062979
+     ]
+    }
+   },
+   "contrastInterval": "above 0"
+  },
+  "shift-2": {
+   "nSegments": 85,
+   "nDrives": 64,
+   "nDays": 34,
+   "effectiveDays": 20.79,
+   "secondsShortBand": 214200,
+   "supported": true,
+   "bands": {
+    "5-15 s": {
+     "relativeShare": 0.930492,
+     "r2": 0.4683,
+     "seconds": 214200
+    },
+    "15-30 s": {
+     "relativeShare": 1.0,
+     "r2": 0.6017,
+     "seconds": 214200
+    },
+    "30-60 s": {
+     "relativeShare": 0.884935,
+     "r2": 0.5206,
+     "seconds": 214200
+    },
+    "60-300 s": {
+     "relativeShare": 0.576486,
+     "r2": 0.2818,
+     "seconds": 214200
+    },
+    "300-600 s": {
+     "relativeShare": 0.221032,
+     "r2": 0.1284,
+     "seconds": 214200
+    },
+    "600-1800 s": {
+     "relativeShare": 0.022109,
+     "r2": 0.0047,
+     "seconds": 214200
+    }
+   },
+   "contrastSign": 1,
+   "ratioLongToShort": 0.022109,
+   "ci95": {
+    "ratioLongToShort": [
+     -0.017146,
+     0.059235
+    ],
+    "relativeShare": {
+     "5-15 s": [
+      0.900698,
+      0.960987
+     ],
+     "15-30 s": [
+      1.0,
+      1.0
+     ],
+     "30-60 s": [
+      0.832932,
+      0.936374
+     ],
+     "60-300 s": [
+      0.528772,
+      0.618012
+     ],
+     "300-600 s": [
+      0.163515,
+      0.281856
+     ],
+     "600-1800 s": [
+      -0.017146,
+      0.059235
+     ]
+    }
+   },
+   "contrastInterval": "above 0"
+  },
+  "shift-1": {
+   "nSegments": 85,
+   "nDrives": 64,
+   "nDays": 34,
+   "effectiveDays": 20.79,
+   "secondsShortBand": 214200,
+   "supported": true,
+   "bands": {
+    "5-15 s": {
+     "relativeShare": 1.065471,
+     "r2": 0.6232,
+     "seconds": 214200
+    },
+    "15-30 s": {
+     "relativeShare": 1.0,
+     "r2": 0.6109,
+     "seconds": 214200
+    },
+    "30-60 s": {
+     "relativeShare": 0.864316,
+     "r2": 0.5049,
+     "seconds": 214200
+    },
+    "60-300 s": {
+     "relativeShare": 0.562154,
+     "r2": 0.2724,
+     "seconds": 214200
+    },
+    "300-600 s": {
+     "relativeShare": 0.214017,
+     "r2": 0.1228,
+     "seconds": 214200
+    },
+    "600-1800 s": {
+     "relativeShare": 0.022341,
+     "r2": 0.0049,
+     "seconds": 214200
+    }
+   },
+   "contrastSign": 1,
+   "ratioLongToShort": 0.022341,
+   "ci95": {
+    "ratioLongToShort": [
+     -0.015703,
+     0.058881
+    ],
+    "relativeShare": {
+     "5-15 s": [
+      1.036782,
+      1.097411
+     ],
+     "15-30 s": [
+      1.0,
+      1.0
+     ],
+     "30-60 s": [
+      0.811633,
+      0.915488
+     ],
+     "60-300 s": [
+      0.514957,
+      0.602672
+     ],
+     "300-600 s": [
+      0.157019,
+      0.273002
+     ],
+     "600-1800 s": [
+      -0.015703,
+      0.058881
+     ]
+    }
+   },
+   "contrastInterval": "above 0"
+  },
+  "shift+1": {
+   "nSegments": 85,
+   "nDrives": 64,
+   "nDays": 34,
+   "effectiveDays": 20.79,
+   "secondsShortBand": 214200,
+   "supported": true,
+   "bands": {
+    "5-15 s": {
+     "relativeShare": 0.96925,
+     "r2": 0.4376,
+     "seconds": 214200
+    },
+    "15-30 s": {
+     "relativeShare": 1.0,
+     "r2": 0.5104,
+     "seconds": 214200
+    },
+    "30-60 s": {
+     "relativeShare": 0.879225,
+     "r2": 0.4432,
+     "seconds": 214200
+    },
+    "60-300 s": {
+     "relativeShare": 0.581459,
+     "r2": 0.2461,
+     "seconds": 214200
+    },
+    "300-600 s": {
+     "relativeShare": 0.22051,
+     "r2": 0.1108,
+     "seconds": 214200
+    },
+    "600-1800 s": {
+     "relativeShare": 0.023186,
+     "r2": 0.0045,
+     "seconds": 214200
+    }
+   },
+   "contrastSign": 1,
+   "ratioLongToShort": 0.023186,
+   "ci95": {
+    "ratioLongToShort": [
+     -0.01747,
+     0.062119
+    ],
+    "relativeShare": {
+     "5-15 s": [
+      0.939924,
+      1.004544
+     ],
+     "15-30 s": [
+      1.0,
+      1.0
+     ],
+     "30-60 s": [
+      0.820896,
+      0.933269
+     ],
+     "60-300 s": [
+      0.530894,
+      0.623647
+     ],
+     "300-600 s": [
+      0.158725,
+      0.283863
+     ],
+     "600-1800 s": [
+      -0.01747,
+      0.062119
+     ]
+    }
+   },
+   "contrastInterval": "above 0"
+  },
+  "shift+2": {
+   "nSegments": 85,
+   "nDrives": 64,
+   "nDays": 34,
+   "effectiveDays": 20.79,
+   "secondsShortBand": 214200,
+   "supported": true,
+   "bands": {
+    "5-15 s": {
+     "relativeShare": 0.737902,
+     "r2": 0.2072,
+     "seconds": 214200
+    },
+    "15-30 s": {
+     "relativeShare": 1.0,
+     "r2": 0.4165,
+     "seconds": 214200
+    },
+    "30-60 s": {
+     "relativeShare": 0.917649,
+     "r2": 0.3975,
+     "seconds": 214200
+    },
+    "60-300 s": {
+     "relativeShare": 0.618134,
+     "r2": 0.2283,
+     "seconds": 214200
+    },
+    "300-600 s": {
+     "relativeShare": 0.237643,
+     "r2": 0.1055,
+     "seconds": 214200
+    },
+    "600-1800 s": {
+     "relativeShare": 0.02438,
+     "r2": 0.0041,
+     "seconds": 214200
+    }
+   },
+   "contrastSign": 1,
+   "ratioLongToShort": 0.02438,
+   "ci95": {
+    "ratioLongToShort": [
+     -0.020005,
+     0.066305
+    ],
+    "relativeShare": {
+     "5-15 s": [
+      0.713537,
+      0.767888
+     ],
+     "15-30 s": [
+      1.0,
+      1.0
+     ],
+     "30-60 s": [
+      0.856371,
+      0.973606
+     ],
+     "60-300 s": [
+      0.562584,
+      0.664625
+     ],
+     "300-600 s": [
+      0.168988,
+      0.307746
+     ],
+     "600-1800 s": [
+      -0.020005,
+      0.066305
+     ]
+    }
+   },
+   "contrastInterval": "above 0"
+  },
+  "cadence_fast": {
+   "nSegments": 25,
+   "nDrives": 18,
+   "nDays": 9,
+   "effectiveDays": 6.42,
+   "secondsShortBand": 64800,
+   "supported": false,
+   "bands": {
+    "5-15 s": {
+     "relativeShare": 1.128149,
+     "r2": 0.6497,
+     "seconds": 64800
+    },
+    "15-30 s": {
+     "relativeShare": 1.0,
+     "r2": 0.5973,
+     "seconds": 64800
+    },
+    "30-60 s": {
+     "relativeShare": 0.899277,
+     "r2": 0.4638,
+     "seconds": 64800
+    },
+    "60-300 s": {
+     "relativeShare": 0.587627,
+     "r2": 0.2855,
+     "seconds": 64800
+    },
+    "300-600 s": {
+     "relativeShare": 0.18392,
+     "r2": 0.0852,
+     "seconds": 64800
+    },
+    "600-1800 s": {
+     "relativeShare": 0.037535,
+     "r2": 0.0145,
+     "seconds": 64800
+    }
+   },
+   "contrastSign": 1,
+   "ratioLongToShort": 0.037535,
+   "ci95": {
+    "ratioLongToShort": [
+     0.001395,
+     0.062408
+    ],
+    "relativeShare": {
+     "5-15 s": [
+      1.104907,
+      1.164789
+     ],
+     "15-30 s": [
+      1.0,
+      1.0
+     ],
+     "30-60 s": [
+      0.838339,
+      0.965502
+     ],
+     "60-300 s": [
+      0.490452,
+      0.643637
+     ],
+     "300-600 s": [
+      0.071354,
+      0.333797
+     ],
+     "600-1800 s": [
+      0.001395,
+      0.062408
+     ]
+    }
+   },
+   "contrastInterval": "above 0"
+  },
+  "cadence_slow": {
+   "nSegments": 60,
+   "nDrives": 46,
+   "nDays": 25,
+   "effectiveDays": 14.38,
+   "secondsShortBand": 149400,
+   "supported": true,
+   "bands": {
+    "5-15 s": {
+     "relativeShare": 1.067516,
+     "r2": 0.6043,
+     "seconds": 149400
+    },
+    "15-30 s": {
+     "relativeShare": 1.0,
+     "r2": 0.5738,
+     "seconds": 149400
+    },
+    "30-60 s": {
+     "relativeShare": 0.852071,
+     "r2": 0.4858,
+     "seconds": 149400
+    },
+    "60-300 s": {
+     "relativeShare": 0.553875,
+     "r2": 0.2519,
+     "seconds": 149400
+    },
+    "300-600 s": {
+     "relativeShare": 0.226153,
+     "r2": 0.1332,
+     "seconds": 149400
+    },
+    "600-1800 s": {
+     "relativeShare": 0.015945,
+     "r2": 0.0023,
+     "seconds": 149400
+    }
+   },
+   "contrastSign": 1,
+   "ratioLongToShort": 0.015945,
+   "ci95": {
+    "ratioLongToShort": [
+     -0.039847,
+     0.070245
+    ],
+    "relativeShare": {
+     "5-15 s": [
+      1.029779,
+      1.114301
+     ],
+     "15-30 s": [
+      1.0,
+      1.0
+     ],
+     "30-60 s": [
+      0.784622,
+      0.914997
+     ],
+     "60-300 s": [
+      0.493921,
+      0.60131
+     ],
+     "300-600 s": [
+      0.166423,
+      0.286072
+     ],
+     "600-1800 s": [
+      -0.039847,
+      0.070245
+     ]
+    }
+   },
+   "contrastInterval": "above 0"
+  }
+ },
+ "secondary": {
+  "allLongEnough": {
+   "nSegments": 4215,
+   "nDrives": 930,
+   "nDays": 174,
+   "effectiveDays": 87.89,
+   "secondsShortBand": 1032540,
+   "supported": true,
+   "bands": {
+    "5-15 s": {
+     "relativeShare": 1.090819,
+     "r2": 0.6221,
+     "seconds": 1032540
+    },
+    "15-30 s": {
+     "relativeShare": 1.0,
+     "r2": 0.5292,
+     "seconds": 998970
+    },
+    "30-60 s": {
+     "relativeShare": 0.838185,
+     "r2": 0.3785,
+     "seconds": 937080
+    },
+    "60-300 s": {
+     "relativeShare": 0.479313,
+     "r2": 0.1649,
+     "seconds": 619200
+    },
+    "300-600 s": {
+     "relativeShare": 0.156601,
+     "r2": 0.0583,
+     "seconds": 445800
+    },
+    "600-1800 s": {
+     "relativeShare": 0.020199,
+     "r2": 0.0049,
+     "seconds": 214200
+    }
+   },
+   "contrastSign": 1,
+   "ratioLongToShort": 0.020199,
+   "ci95": {
+    "ratioLongToShort": [
+     -0.017149,
+     0.053615
+    ],
+    "relativeShare": {
+     "5-15 s": [
+      1.070804,
+      1.111405
+     ],
+     "15-30 s": [
+      1.0,
+      1.0
+     ],
+     "30-60 s": [
+      0.810276,
+      0.865642
+     ],
+     "60-300 s": [
+      0.439252,
+      0.51331
+     ],
+     "300-600 s": [
+      0.111857,
+      0.195753
+     ],
+     "600-1800 s": [
+      -0.017149,
+      0.053615
+     ]
+    }
+   },
+   "contrastInterval": "above 0"
+  },
+  "engineOffControl": {
+   "nSegments": 7591,
+   "nDrives": 924,
+   "nDays": 174,
+   "effectiveDays": 116.1,
+   "secondsShortBand": 483705,
+   "supported": true,
+   "bands": {
+    "5-15 s": {
+     "relativeShare": 0.980258,
+     "r2": 0.9132,
+     "seconds": 483705
+    },
+    "15-30 s": {
+     "relativeShare": 1.0,
+     "r2": 0.9559,
+     "seconds": 418170
+    },
+    "30-60 s": {
+     "relativeShare": 1.00246,
+     "r2": 0.9637,
+     "seconds": 308400
+    },
+    "60-300 s": {
+     "relativeShare": 1.017621,
+     "r2": 0.9634,
+     "seconds": 21900
+    },
+    "300-600 s": {
+     "relativeShare": 0.966723,
+     "r2": 0.9985,
+     "seconds": 2400
+    },
+    "600-1800 s": {
+     "relativeShare": null,
+     "r2": null,
+     "seconds": 0
+    }
+   }
+  },
+  "thermal_warm": {
+   "nSegments": 60,
+   "nDrives": 46,
+   "nDays": 24,
+   "effectiveDays": 14.07,
+   "secondsShortBand": 147600,
+   "supported": true,
+   "bands": {
+    "5-15 s": {
+     "relativeShare": 1.063648,
+     "r2": 0.6056,
+     "seconds": 147600
+    },
+    "15-30 s": {
+     "relativeShare": 1.0,
+     "r2": 0.5799,
+     "seconds": 147600
+    },
+    "30-60 s": {
+     "relativeShare": 0.863654,
+     "r2": 0.4985,
+     "seconds": 147600
+    },
+    "60-300 s": {
+     "relativeShare": 0.557322,
+     "r2": 0.2543,
+     "seconds": 147600
+    },
+    "300-600 s": {
+     "relativeShare": 0.227237,
+     "r2": 0.1361,
+     "seconds": 147600
+    },
+    "600-1800 s": {
+     "relativeShare": 0.021304,
+     "r2": 0.0044,
+     "seconds": 147600
+    }
+   },
+   "contrastSign": 1,
+   "ratioLongToShort": 0.021304,
+   "ci95": {
+    "ratioLongToShort": [
+     -0.034433,
+     0.077638
+    ],
+    "relativeShare": {
+     "5-15 s": [
+      1.0251,
+      1.10587
+     ],
+     "15-30 s": [
+      1.0,
+      1.0
+     ],
+     "30-60 s": [
+      0.798352,
+      0.927105
+     ],
+     "60-300 s": [
+      0.501106,
+      0.605816
+     ],
+     "300-600 s": [
+      0.16869,
+      0.284497
+     ],
+     "600-1800 s": [
+      -0.034433,
+      0.077638
+     ]
+    }
+   },
+   "contrastInterval": "above 0"
+  },
+  "thermal_shoulder": {
+   "nSegments": 12,
+   "nDrives": 10,
+   "nDays": 7,
+   "effectiveDays": 5.08,
+   "secondsShortBand": 34200,
+   "supported": false,
+   "bands": {
+    "5-15 s": {
+     "relativeShare": 1.142544,
+     "r2": 0.644,
+     "seconds": 34200
+    },
+    "15-30 s": {
+     "relativeShare": 1.0,
+     "r2": 0.551,
+     "seconds": 34200
+    },
+    "30-60 s": {
+     "relativeShare": 0.850019,
+     "r2": 0.3918,
+     "seconds": 34200
+    },
+    "60-300 s": {
+     "relativeShare": 0.568255,
+     "r2": 0.2538,
+     "seconds": 34200
+    },
+    "300-600 s": {
+     "relativeShare": 0.246543,
+     "r2": 0.0933,
+     "seconds": 34200
+    },
+    "600-1800 s": {
+     "relativeShare": -0.014025,
+     "r2": 0.0014,
+     "seconds": 34200
+    }
+   },
+   "contrastSign": 1,
+   "ratioLongToShort": -0.014025,
+   "ci95": {
+    "ratioLongToShort": [
+     -0.037026,
+     0.022833
+    ],
+    "relativeShare": {
+     "5-15 s": [
+      1.056801,
+      1.207541
+     ],
+     "15-30 s": [
+      1.0,
+      1.0
+     ],
+     "30-60 s": [
+      0.634625,
+      0.989012
+     ],
+     "60-300 s": [
+      0.415017,
+      0.643969
+     ],
+     "300-600 s": [
+      0.10923,
+      0.441217
+     ],
+     "600-1800 s": [
+      -0.037026,
+      0.022833
+     ]
+    }
+   },
+   "contrastInterval": "above 0"
+  },
+  "thermal_cold": {
+   "nSegments": 13,
+   "nDrives": 8,
+   "nDays": 5,
+   "effectiveDays": 3.06,
+   "secondsShortBand": 32400,
+   "supported": false,
+   "bands": {
+    "5-15 s": {
+     "relativeShare": 1.133833,
+     "r2": 0.6457,
+     "seconds": 32400
+    },
+    "15-30 s": {
+     "relativeShare": 1.0,
+     "r2": 0.6064,
+     "seconds": 32400
+    },
+    "30-60 s": {
+     "relativeShare": 0.863174,
+     "r2": 0.4541,
+     "seconds": 32400
+    },
+    "60-300 s": {
+     "relativeShare": 0.586304,
+     "r2": 0.303,
+     "seconds": 32400
+    },
+    "300-600 s": {
+     "relativeShare": 0.134854,
+     "r2": 0.0694,
+     "seconds": 32400
+    },
+    "600-1800 s": {
+     "relativeShare": 0.069338,
+     "r2": 0.0577,
+     "seconds": 32400
+    }
+   },
+   "contrastSign": 1,
+   "ratioLongToShort": 0.069338,
+   "ci95": {
+    "ratioLongToShort": [
+     -0.002688,
+     0.106631
+    ],
+    "relativeShare": {
+     "5-15 s": [
+      1.097183,
+      1.208126
+     ],
+     "15-30 s": [
+      1.0,
+      1.0
+     ],
+     "30-60 s": [
+      0.840962,
+      0.909207
+     ],
+     "60-300 s": [
+      0.427225,
+      0.645953
+     ],
+     "300-600 s": [
+      -0.003512,
+      0.634449
+     ],
+     "600-1800 s": [
+      -0.002688,
+      0.106631
+     ]
+    }
+   },
+   "contrastInterval": "above 0"
+  }
+ },
+ "batterySwingFasterThanTau": {
+  "nDrives": 64,
+  "nDays": 34,
+  "byTau": {
+   "5": {
+    "medianWh": 22.1,
+    "medianCi95": [
+     20.0,
+     23.1
+    ],
+    "p95Wh": 27.7,
+    "p95Ci95": [
+     26.6,
+     28.7
+    ]
+   },
+   "15": {
+    "medianWh": 53.1,
+    "medianCi95": [
+     51.1,
+     57.2
+    ],
+    "p95Wh": 71.9,
+    "p95Ci95": [
+     66.7,
+     75.2
+    ]
+   },
+   "30": {
+    "medianWh": 85.8,
+    "medianCi95": [
+     82.7,
+     92.5
+    ],
+    "p95Wh": 116.7,
+    "p95Ci95": [
+     109.2,
+     123.8
+    ]
+   },
+   "60": {
+    "medianWh": 135.0,
+    "medianCi95": [
+     129.6,
+     143.7
+    ],
+    "p95Wh": 176.1,
+    "p95Ci95": [
+     160.6,
+     178.8
+    ]
+   },
+   "300": {
+    "medianWh": 284.8,
+    "medianCi95": [
+     269.2,
+     301.1
+    ],
+    "p95Wh": 370.7,
+    "p95Ci95": [
+     342.1,
+     399.8
+    ]
+   },
+   "600": {
+    "medianWh": 320.3,
+    "medianCi95": [
+     298.7,
+     341.0
+    ],
+    "p95Wh": 426.4,
+    "p95Ci95": [
+     399.4,
+     460.8
+    ]
+   }
+  }
+ },
+ "provenance": {
+  "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+  "scriptSha256Prefix": "d924f2dea4",
+  "bootB": 4000,
+  "seed": 42,
+  "tau0": 45.765625,
+  "specSha256": "a1a8465621a64bba4e98a652322bc9fa927ae5523d92202c298425085431214f"
+ }
+}
