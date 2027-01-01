@@ -1,0 +1,39 @@
+{
+ "claim": "analyses/M1028_result.json follows from analyses/M1028_spec.md (Rev 1) applied to drive_master.csv and raw/",
+ "reproduced": {
+  "n_drives": 943,
+  "n_days": 177,
+  "estimate": -23.63,
+  "ci95": [
+   -43.94,
+   -5.59
+  ],
+  "estimate_is": "composed annual time-resolved minus matched, 25 to 35 C, h; range-only headline"
+ },
+ "agrees": true,
+ "abs_diff": 0.0049,
+ "compared_values": 134,
+ "also_reproduced": [
+  "unknown window hours by cause 0.60/1.14/3.99/0.00",
+  "0 mean-check mismatches",
+  "two-band shares 0.2548/0.2793 drives, 0.5306/0.5485 hours",
+  "drive-average row equals M852 (same master MD5)"
+ ],
+ "method_concerns": [
+  "5 of 12 months unsupported (headlineRangeOnly): annual points and CIs are conditional; brackets are much wider, and the paired differences have no bracket",
+  "two-band shares use the 938 drives with readings as denominator, not stated in the result; over all 943 drives (at least 60 s): 0.253 drives, 0.524 hours",
+  "10 s hold raises window unknown from 5.74 to 23.81 h; 300 s changes little",
+  "four band differences, no multiplicity adjustment (descriptive, no test)",
+  "annual channel-absent unknown 3.54 h, CI 0 to 10.61: concentrated on few days"
+ ],
+ "language_concerns": [
+  "do not quote annualHours as annual values or the intervals excluding zero as established differences; state range-only and day-sampling-only"
+ ],
+ "verdict": "accept",
+ "scope_note": "tool and test not read (brief); one command that would have read them was blocked by the auto mode classifier and did not run; code, test and spec-before-result ordering not reviewed",
+ "audit_files": [
+  "analyses/M1028_audit.json",
+  "audit/tmp/m1028_blind/repro.py",
+  "audit/tmp/m1028_blind/repro.json"
+ ]
+}
