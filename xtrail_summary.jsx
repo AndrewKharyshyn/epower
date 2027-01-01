@@ -1094,7 +1094,7 @@ function IntervalForest({ rows, xLabel, zero=true, refLine, refText="zero", colo
   const refV = typeof refLine === "number" ? refLine : (zero ? 0 : null), zeroIn = refV !== null && M.min <= refV && M.max >= refV;
   return (
     <div data-interval-forest="1">
-      <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaLabel || xLabel} style={{ overflow: "visible" }}>
+      <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaLabel || xLabel} style={{ overflow: "visible", maxHeight: H * 1.2 }}>
         {M.ticks.map(t => (
           <g key={t}>
             <line x1={xS(t)} y1={PT} x2={xS(t)} y2={PT + ph} stroke="#f1f5f9" strokeWidth={1} />
@@ -4681,7 +4681,7 @@ function CRateRiskMap() {
           stroke="#ef4444" strokeWidth={1.5} strokeDasharray="4 3" opacity={0.6}/>
         <text x={PL+4} y={PT+12} fill="#ef4444" fontSize={8} opacity={0.85}>COOLER</text>
         <text x={PL+4} y={PT+20} fill="#ef4444" fontSize={7} opacity={0.6}>generic reference</text>
-        <text x={PL+4} y={PT+28} fill="#ef4444" fontSize={6} opacity={0.5}>&lt;{Z.coldBelowC}°C</text>
+        <text x={PL+4} y={PT+28} fill="#ef4444" fontSize={6.5} opacity={0.5}>&lt;{Z.coldBelowC}°C</text>
 
         {/* Optimal zone 20–40°C */}
         <rect x={PL+xS(Z.optimalLoC)} y={PT} width={xS(Z.optimalHiC)-xS(Z.optimalLoC)} height={ph} fill="#22c55e18"/>
@@ -6045,7 +6045,7 @@ function WindowScatter({ P, R, cur }) {
   return (
     <div data-window-scatter={cur} style={{margin:"8px 0"}}>
       <div style={{fontSize:11,fontWeight:700,color:"#0f172a",marginBottom:2}}>One dot per drive: gross terminal throughput against the net swing</div>
-      <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{maxWidth:460}} role="img" aria-label={`Gross terminal throughput (estimated) against the net swing of the integrated terminal-energy trace (estimated), ${M.nDrawn} drives, log axes, with the 1:1 line`}>
+      <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{maxWidth:460,overflow:"visible"}} role="img" aria-label={`Gross terminal throughput (estimated) against the net swing of the integrated terminal-energy trace (estimated), ${M.nDrawn} drives, log axes, with the 1:1 line`}>
         {M.ticks.map(t=>(<g key={t}><line x1={sx(t)} y1={PT} x2={sx(t)} y2={PT+ph} stroke="#f1f5f9"/><line x1={PL} y1={sy(t)} x2={PL+pw} y2={sy(t)} stroke="#f1f5f9"/>
           <text x={sx(t)} y={PT+ph+11} textAnchor="middle" fontSize={8} fill="#94a3b8">{fmt(t)}</text><text x={PL-4} y={sy(t)+3} textAnchor="end" fontSize={8} fill="#94a3b8">{fmt(t)}</text></g>))}
         <text x={PL+pw/2} y={H-6} textAnchor="middle" fontSize={8.5} fill="#64748b">net swing of the integrated terminal-energy trace, kWh (estimated, upper bracket)</text>
@@ -8190,7 +8190,7 @@ function DriveTypeChart() {
       if(over>0){ let nxt=Infinity; for(let i=out.length-1;i>=0;i--){ out[i].tyR=Math.min(out[i].tyR-Math.max(over,0),nxt-24); nxt=out[i].tyR; } }
     });
     return (
-      <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{overflow:"visible",maxWidth:330}}>
+      <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{overflow:"visible",maxWidth:355}}>
         <text x={cx} y={13} textAnchor="middle" fill="#334155" fontSize={11} fontWeight={700}>{title}</text>
         {arcs.map(s=>{
           const dim=hover&&hover!==s.key;
@@ -9222,7 +9222,7 @@ function SocHysteresisChart() {
 
   return (
     <div>
-      <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{overflow:"hidden"}}>
+      <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{overflow:"hidden",maxHeight:H*1.2}}>
         {renderPanel(0, startBy, startMarg, "P(engine START | off) — trigger", "next-second transition · log scale")}
         {renderPanel(panelH + GV, stopBy, stopMarg, "P(engine STOP | on) — release", "next-second transition · log scale")}
       </svg>
@@ -9337,7 +9337,7 @@ function SocHysteresisV2() {
     const path = arr => arr.map((d, i) => (i ? "L" : "M") + sx(d.x).toFixed(1) + " " + sy(d.p).toFixed(1)).join(" ");
     return (
       <div style={{ textAlign: "center", width: W }}>
-        <svg width={W} height={H} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 4 }}>
+        <svg width={W * 1.3} height={H * 1.3} viewBox={`0 0 ${W} ${H}`} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 4 }}>
           <text x={m.l} y={10} fontSize="8" fill="#475569" fontWeight="700">{label}</text>
           <text x={2} y={sy(pmax) + 3} fontSize="7" fill="#94a3b8">{(pmax * 100).toFixed(1)}%</text>
           <text x={2} y={H - m.b} fontSize="7" fill="#94a3b8">0</text>
@@ -9389,7 +9389,7 @@ function SocHysteresisV2() {
     return (
       <div style={{ textAlign: "center" }}>
         <div style={{ fontSize: 11, fontWeight: 700, color: "#0f172a", marginBottom: 2 }}>{title} <span style={{ color: "#94a3b8", fontWeight: 400 }}>(peak {(gmax * 100).toFixed(1)}%)</span> <span style={{ color: "#64748b", fontWeight: 400 }}>· {s.tempLevels[tiS] ? s.tempLevels[tiS].label : ""}</span></div>
-        <svg width={W} height={Hh}>
+        <svg width={W * 1.3} height={Hh * 1.3} viewBox={`0 0 ${W} ${Hh}`}>
           {cells}
           {yticks.map(v => { const j = spd.indexOf(v); const y = mt + (spd.length - 1 - j) * ch + ch / 2; return <text key={"y" + v} x={ml - 3} y={y + 2} fontSize="7" fill="#64748b" textAnchor="end">{v}</text>; })}
           {xticks.map(v => { const i = soc.indexOf(v); const x = ml + i * cw + cw / 2; return <text key={"x" + v} x={x} y={Hh - 8} fontSize="7" fill="#64748b" textAnchor="middle">{v}</text>; })}
@@ -9469,8 +9469,8 @@ function SocHysteresisV2() {
     const rugMax = Math.max(...B.rug.map(r => r.nAtRiskS), 1);
     const tailLo = B.linearTailBelowC, tailHi = B.linearTailAboveC;
     return (
-      <div style={{ textAlign: "center", width: W }}>
-        <svg width={W} height={Hh} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 4 }}>
+      <div style={{ textAlign: "center", width: W * 1.3 }}>
+        <svg width={W * 1.3} height={Hh * 1.3} viewBox={`0 0 ${W} ${Hh}`} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 4 }}>
           <text x={mg.l} y={10} fontSize="8" fill="#475569" fontWeight="700">{tag === "start" ? "P(start)" : "P(stop)"} vs pack temperature (median SoC, speed, demand)</text>
           {xmin < fitMin ? <g><rect x={sx(xmin)} y={mg.t} width={sx(fitMin) - sx(xmin)} height={Hh - mg.t - mg.b} fill="#e2e8f0" opacity="0.9"><title>{`Observed in the current corpus (down to ${obsLo}°C) but below the fit floor of ${fitMin}°C: no fitted hazard here`}</title></rect><text x={(sx(xmin) + sx(fitMin)) / 2} y={mg.t + 9} fontSize="6.5" fill="#475569" textAnchor="middle">not in fit</text></g> : null}
           {tailLo > fitMin ? <rect x={sx(fitMin)} y={mg.t} width={sx(tailLo) - sx(fitMin)} height={Hh - mg.t - mg.b} fill="#fef3c7" opacity="0.7" /> : null}
@@ -10491,7 +10491,7 @@ function EnergyShifting() {
 
       {/* dual chart */}
       <div style={{ fontSize: 11, color: "#64748b", margin: "10px 0 2px 2px", letterSpacing: 0.3 }}>ENGINE-ON FRACTION (bars) & NET BATTERY kW (line) vs SPEED</div>
-      <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ overflow: "hidden" }}>
+      <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ overflow: "visible" }}>
         {/* engine-on bars */}
         {rows.map((r, i) => (
           <rect key={"b" + i} x={PL + bw * i + bw * 0.15} y={yEng(r.engineOnFrac)} width={bw * 0.7}
@@ -11001,7 +11001,7 @@ function fxPanels(coh,trips){
 }
 // M1006 (owner 2026-12-31): full-width trip-length panels with labelled gridlines, thinner interim lines and distance ticks past 50 km.
 function fxGrid(top){ const step=[1,2,5,10,20,50,100,200,500,1000].find(s=>top/s<=9); const major=[], minor=[]; for(let v=0;v<=top+1e-9;v+=step) major.push(v); for(let v=step/2;v<top;v+=step) minor.push(v); return {major,minor}; }
-function FxPlot({pts,xlim,ylim,xlog,xticks,yticks,xl,yl,w=300,h=190,zero,grid,fs=8}){
+function FxPlot({pts,xlim,ylim,xlog,xticks,yticks,xl,yl,w=300,h=190,zero,grid,fs=8.5}){
   const m={l:38,r:8,t:8,b:30};
   const fx=v=>m.l+(xlog?(Math.log(v)-Math.log(xlim[0]))/(Math.log(xlim[1])-Math.log(xlim[0])):(v-xlim[0])/(xlim[1]-xlim[0]))*(w-m.l-m.r);
   const fy=v=>h-m.b-(v-ylim[0])/(ylim[1]-ylim[0])*(h-m.t-m.b);
@@ -11422,9 +11422,9 @@ function FxLines({series,xlim,ylim,xticks,yticks,xl,yl,w=300,h=190}){
     <rect x={m.l} y={m.t} width={w-m.l-m.r} height={h-m.t-m.b} fill="#fafafa" stroke="#e2e8f0"/>
     {xticks.map(v=><line key={"gx"+v} x1={fx(v)} x2={fx(v)} y1={m.t} y2={h-m.b} stroke="#e2e8f0" strokeWidth={0.5}/>)}
     {yticks.map(v=><line key={"gy"+v} x1={m.l} x2={w-m.r} y1={fy(v)} y2={fy(v)} stroke="#e2e8f0" strokeWidth={0.5}/>)}
-    {xticks.filter(v=>v!==0).map(v=><text key={"x"+v} x={fx(v)} y={h-m.b+12} fontSize={8} textAnchor="middle" fill="#64748b">{v}</text>)}
-    {yticks.filter(v=>v!==0).map(v=><text key={"y"+v} x={m.l-5} y={fy(v)+3} fontSize={8} textAnchor="end" fill="#64748b">{v}</text>)}
-    {xlim[0]===0&&ylim[0]===0&&<text x={m.l-4} y={h-m.b+11} fontSize={8} textAnchor="end" fill="#64748b" data-shared-zero="1">0</text>}
+    {xticks.filter(v=>v!==0).map(v=><text key={"x"+v} x={fx(v)} y={h-m.b+12} fontSize={8.5} textAnchor="middle" fill="#64748b">{v}</text>)}
+    {yticks.filter(v=>v!==0).map(v=><text key={"y"+v} x={m.l-5} y={fy(v)+3} fontSize={8.5} textAnchor="end" fill="#64748b">{v}</text>)}
+    {xlim[0]===0&&ylim[0]===0&&<text x={m.l-4} y={h-m.b+11} fontSize={8.5} textAnchor="end" fill="#64748b" data-shared-zero="1">0</text>}
     <text x={(w+m.l-m.r)/2} y={h-4} fontSize={8.5} textAnchor="middle" fill="#334155">{xl}</text>
     <text x={9} y={(h-m.b+m.t)/2} fontSize={8.5} textAnchor="middle" fill="#334155" transform={`rotate(-90 9 ${(h-m.b+m.t)/2})`}>{yl}</text>
     {series.map(s=><g key={s.key}>
@@ -11692,7 +11692,7 @@ function DriveCalendar({ dates }) {
   return (
     <ChartWithTable chart={
       <div data-drive-calendar="1" style={{ overflowX: "auto", marginBottom: 6 }}>
-        <svg width={W} height={H} role="img" aria-label="Drives per calendar day, one square per day, weeks in columns">
+        <svg width={W * 1.2} height={H * 1.2} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Drives per calendar day, one square per day, weeks in columns">
           {["Mon", "Wed", "Fri"].map((l, i) => <text key={l} x={PL - 4} y={PT + i * 2 * (cs + gap) + cs - 2} textAnchor="end" fontSize={7.5} fill="#94a3b8">{l}</text>)}
           {M.weeks.map((col, wi) => <g key={wi}>
             {(wi === 0 || col[0].date.slice(5, 7) !== M.weeks[wi - 1][0].date.slice(5, 7)) && <text x={PL + wi * (cs + gap)} y={9} fontSize={7.5} fill="#64748b">{col[0].date.slice(0, 7)}</text>}
@@ -13121,15 +13121,15 @@ function StopGoHistograms(){
             ):(
               <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${p.name}: share of ${p.n} drives by number of stop-and-go cycles per drive, median ${p.median}`}>
                 <line x1={PL} y1={PT+ph} x2={PL+pw} y2={PT+ph} stroke="#9ca3af"/>
-                {[0,top/2,top].map(v=>(<g key={v}><line x1={PL} y1={PT+ph-v/top*ph} x2={PL+pw} y2={PT+ph-v/top*ph} stroke="#f1f5f9"/><text x={PL-3} y={PT+ph-v/top*ph+3} textAnchor="end" fontSize={7.5} fill="#94a3b8">{(100*v).toFixed(0)}%</text></g>))}
+                {[0,top/2,top].map(v=>(<g key={v}><line x1={PL} y1={PT+ph-v/top*ph} x2={PL+pw} y2={PT+ph-v/top*ph} stroke="#f1f5f9"/><text x={PL-3} y={PT+ph-v/top*ph+3} textAnchor="end" fontSize={8.5} fill="#94a3b8">{(100*v).toFixed(0)}%</text></g>))}
                 {p.bins.map((c,i)=>(<g key={i} data-stopgo-bar={i} data-stopgo-count={c}>
                   <rect x={PL+i*bw+1} y={PT+ph-p.share[i]/top*ph} width={Math.max(bw-2,1)} height={p.share[i]/top*ph} fill="#0891b2" opacity={0.85}><title>{`${i===p.bins.length-1?(B.bins.max+1)+" or more":i} cycles: ${c} drives (${(100*p.share[i]).toFixed(1)} %)`}</title></rect>
                   {p.few&&c>0&&<text x={PL+i*bw+bw/2} y={PT+ph-p.share[i]/top*ph-2} textAnchor="middle" fontSize={9} fill="#475569">{c}</text>}
                 </g>))}
-                {[0,5,10,15,20].map(i=>(<text key={i} x={PL+i*bw+bw/2} y={PT+ph+9} textAnchor="middle" fontSize={7.5} fill="#64748b">{i}</text>))}
-                <text x={PL+(nb-1)*bw+bw/2} y={PT+ph+9} textAnchor="middle" fontSize={7.5} fill="#64748b">{B.bins.max+1}+</text>
-                {typeof p.median==="number"&&<g data-stopgo-median={p.median}><line x1={PL+p.median*bw+bw/2} y1={PT} x2={PL+p.median*bw+bw/2} y2={PT+ph} stroke="#b45309" strokeDasharray="2 2"/><text x={PL+Math.min(p.median*bw+bw/2+3,pw-40)} y={PT+8} fontSize={7.5} fill="#b45309">median {p.median}</text></g>}
-                <text x={PL+pw/2} y={H-2} textAnchor="middle" fontSize={8} fill="#64748b">stop-and-go cycles on one drive (count)</text>
+                {[0,5,10,15,20].map(i=>(<text key={i} x={PL+i*bw+bw/2} y={PT+ph+9} textAnchor="middle" fontSize={8.5} fill="#64748b">{i}</text>))}
+                <text x={PL+(nb-1)*bw+bw/2} y={PT+ph+9} textAnchor="middle" fontSize={8.5} fill="#64748b">{B.bins.max+1}+</text>
+                {typeof p.median==="number"&&<g data-stopgo-median={p.median}><line x1={PL+p.median*bw+bw/2} y1={PT} x2={PL+p.median*bw+bw/2} y2={PT+ph} stroke="#b45309" strokeDasharray="2 2"/><text x={PL+Math.min(p.median*bw+bw/2+3,pw-40)} y={PT+8} fontSize={8.5} fill="#b45309">median {p.median}</text></g>}
+                <text x={PL+pw/2} y={H-2} textAnchor="middle" fontSize={8.5} fill="#64748b">stop-and-go cycles on one drive (count)</text>
               </svg>
             )}
             {p.few&&<div style={{fontSize:11,color:"#94a3b8"}} data-stopgo-one="1">1 drive = {p.onePct} % of this group{p.overflow>0?`; ${p.overflow} drive${p.overflow>1?"s":""} with ${B.bins.max+1} or more cycles`:""}.</div>}
@@ -13229,7 +13229,7 @@ function HeatSoakDeltaView(){
             <line x1={dx(r.a)} x2={dx(r.b)} y1={14+i*dRow} y2={14+i*dRow} stroke="#fdba74" strokeWidth={3}/>
             <circle cx={dx(r.a)} cy={14+i*dRow} r={4} fill="#ea580c"><title>{`All pairs ${pct(r.a)} (n=${r.nA})`}</title></circle>
             <circle cx={dx(r.b)} cy={14+i*dRow} r={4} fill="#fff" stroke="#0f766e" strokeWidth={1.8}><title>{`Set B ${pct(r.b)} (n=${r.nB})`}</title></circle>
-            <text x={dlx(r.a)} y={14+i*dRow-7} textAnchor="middle" fontSize={7.5} fill="#c2410c" data-db-value="a">{pct(r.a)}</text>
+            <text x={dlx(r.a)} y={14+i*dRow-6} textAnchor="middle" fontSize={7.5} fill="#c2410c" data-db-value="a">{pct(r.a)}</text>
             <text x={dlx(r.b)} y={14+i*dRow+14} textAnchor="middle" fontSize={7.5} fill="#0f766e" data-db-value="b">{pct(r.b)}</text>
           </g>))}
         </svg>
@@ -13309,7 +13309,7 @@ function CellSpreadWeeklyView(){
             <rect x={X(p.x)-3} y={PT+ph+4+(sh-6)*(1-p.n/M.maxN)} width={6} height={Math.max(1,(sh-6)*p.n/M.maxN)} fill={p.thin?"#cbd5e1":"#94a3b8"}><title>{`${p.n} drives, ${p.days} days`}</title></rect>
           </g>))}
           <text x={PL-3} y={PT+ph+9} textAnchor="end" fontSize={8} fill="#64748b" data-csweek-count="1">{M.maxN} drives</text><text x={PL-3} y={PT+ph+sh} textAnchor="end" fontSize={8} fill="#64748b">0</text>
-          <text x={PL-30} y={PT+ph/2} fontSize={8} fill="#64748b" textAnchor="middle" transform={`rotate(-90 ${PL-30} ${PT+ph/2})`}>adjusted spread, weekly median (mV)</text>
+          <text x={PL-28} y={PT+ph/2} fontSize={8} fill="#64748b" textAnchor="middle" transform={`rotate(-90 ${PL-28} ${PT+ph/2})`}>adjusted spread, weekly median (mV)</text>
           <text x={PL} y={H-4} fontSize={8} fill="#64748b">{fr.firstDate}</text><text x={W-PR} y={H-4} fontSize={8} fill="#64748b" textAnchor="end">{fr.lastDate}</text>
           <text x={W/2} y={H-4} fontSize={8.5} fill="#64748b" textAnchor="middle">calendar week (first to last logged week)</text>
         </svg>
@@ -13816,9 +13816,9 @@ function UrbanSeasonContrast(){
   const U=S.comparisonCube&&S.comparisonCube.urbanContrast; if(!U) return null;
   const bands=U.bands.filter(b=>b.warm&&b.shoulder);
   const vals=bands.flatMap(b=>[...b.warm.ci95,...b.shoulder.ci95,...(b.cold?[b.cold.estimate]:[])]); const lo=Math.floor(Math.min(...vals)/5)*5, hi=Math.ceil(Math.max(...vals)/5)*5;
-  const W=520,L=120,R=150,rowH=34,H=bands.length*rowH+30, x=v=>L+(v-lo)/(hi-lo)*(W-L-R);
+  const W=548,L=120,R=178,rowH=34,H=bands.length*rowH+30, x=v=>L+(v-lo)/(hi-lo)*(W-L-R);
   return <div data-urban-contrast="1">
-    <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{maxWidth:W,display:"block"}}>
+    <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{maxWidth:W*1.2,display:"block"}}>
       {[lo,(lo+hi)/2,hi].map((t,i)=><g key={i}><line x1={x(t)} x2={x(t)} y1={8} y2={H-18} stroke="#f1f5f9"/><text x={x(t)} y={H-6} fontSize={8} textAnchor="middle" fill="#94a3b8">{t}</text></g>)}
       {bands.map((b,i)=>{ const cy=18+i*rowH;
         return <g key={b.band}>
@@ -14180,7 +14180,7 @@ function CmpBox({id,spec,series}){
   const nS=per.length, boxH=9, gap=3, catPad=10, rowH=nS*(boxH+gap)+catPad, H=ref.length*rowH+36;
   const fmt=(v,d)=>(v==null||v!==v)?"":Number(v).toLocaleString("en-US",{maximumFractionDigits:d==null?dg:d});
   const ticks= log ? [mn, Math.round(Math.sqrt(mn*mx)), mx] : [mn,(mn+mx)/2,mx];
-  return <div style={{overflowX:"auto"}} data-cmp-box="1"><svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{display:"block"}}>
+  return <div style={{overflowX:"auto"}} data-cmp-box="1"><svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{display:"block",overflow:"visible"}}>
     {ticks.map((t,i)=><g key={"t"+i}><line x1={X(t)} x2={X(t)} y1={18} y2={H-18} stroke="#f4f6f9"/><text x={X(t)} y={13} textAnchor="middle" fontSize={9} fill="#64748b">{fmt(t,0)}</text></g>)}
     {ref.map((lb,ci)=>{ const y0=22+ci*rowH;
       return <g key={ci}>
@@ -14199,7 +14199,7 @@ function CmpBox({id,spec,series}){
             <text x={whi+4} y={yy+boxH-1} fontSize={9} fill="#64748b">{fmt(c.med)}{c.n!=null?` (n=${c.n})`:""}</text>
           </g>; })}
       </g>; })}
-    {spec.unit&&<text x={plotX} y={H-4} fontSize={9} fill="#64748b">{spec.unit}{log?" (log axis)":""} — box = {spec.boxDef||"q1 to q3"}, line = median, whiskers = {spec.whiskDef||"min to max"}; axis fixed over all cohorts</text>}
+    {spec.unit&&<text x={4} y={H-4} fontSize={9} fill="#64748b">{spec.unit}{log?" (log axis)":""} — box = {spec.boxDef||"q1 to q3"}, line = median, whiskers = {spec.whiskDef||"min to max"}; axis fixed over all cohorts</text>}
   </svg></div>;
 }
 function CmpKpi({id,spec,series}){
@@ -14305,7 +14305,7 @@ function CmpBars({id,spec,series}){
     return <circle key={k} cx={cx} cy={cy} r={4} fill={f} stroke={col} strokeWidth={sw||0.8}/>; };
   const axisTicks=[minV,(minV+maxV)/2,maxV];
   const vx=si=>plotX+plotW+16+si*colW;
-  return <div style={{overflowX:"auto"}} data-cmp-bars="1"><svg width={W} height={H} viewBox={"0 0 "+W+" "+H} style={{display:"block"}}>
+  return <div style={{overflowX:"auto"}} data-cmp-bars="1"><svg width={W} height={H} viewBox={"0 0 "+W+" "+H} style={{display:"block",overflow:"visible"}}>
     {axisTicks.map((t,i)=><g key={"ax"+i}><line x1={x(t)} x2={x(t)} y1={20} y2={H-4} stroke="#f1f5f9"/><text x={x(t)} y={14} textAnchor="middle" fontSize={9} fill="#64748b">{fmt(t)}</text></g>)}
     {per.map((p,si)=><g key={"hd"+si}>{mk(p.marker,vx(si)+4,10,p.col,"hm"+si,false)}<text x={vx(si)+11} y={14} fontSize={9} fill={p.col} fontWeight={700}>{String(p.label).slice(0,8)}</text></g>)}
     {ref.map((rc,ci)=>{ const cy=34+ci*rowH+rowH/2-6; const lbl=String(rc.label);
@@ -14365,7 +14365,7 @@ function CmpLines({id,spec,series}){
     return <circle key={k} cx={cx} cy={cy} r={1.6} fill={p.col}/>;
   };
   const anyFb=drawn.some(p=>p.fb.some(Boolean));
-  return <><div style={{overflowX:"auto"}}><svg width={W} height={H} viewBox={"0 0 "+W+" "+H} style={{display:"block"}} data-cmp-lines-x={num?"numeric":"ordinal"}>
+  return <><div style={{overflowX:"auto"}}><svg width={W} height={H} viewBox={"0 0 "+W+" "+H} style={{display:"block",overflow:"visible"}} data-cmp-lines-x={num?"numeric":"ordinal"}>
     {ticks.map((t,i)=><g key={"t"+i}><line x1={L} x2={W-R} y1={Y(t)} y2={Y(t)} stroke="#eef2f7"/><text x={L-4} y={Y(t)+3} textAnchor="end" fontSize={9} fill="#64748b">{Number(t).toLocaleString("en-US",{maximumFractionDigits:digits})}</text></g>)}
     {lblIdx.map(i=><text key={"x"+i} x={X(i)} y={H-B+14} textAnchor="middle" fontSize={9} fill="#64748b">{String(xs[i])}</text>)}
     {spec.xtitle&&<text x={W-R} y={H-3} textAnchor="end" fontSize={9} fill="#64748b">{spec.xtitle}</text>}
@@ -14589,7 +14589,7 @@ function GtrSankeyMultiples(){
     <GtrSketchNote/>
     <GtrRevealCtx.Provider value={true}><div>
     <div style={{fontSize:11,color:"#94a3b8",marginBottom:6}}>Allocation sketches, one per cohort, at identical node positions and scale (ribbon thickness is comparable across panels); model-derived and not conserved: the branches do not close. Fuel is logged volume × assumed E10 LHV (the logged fuel rate is app-calculated).</div>
-    <div style={{display:"grid",gridTemplateColumns:cohorts.length>1?"repeat(auto-fit,minmax(280px,1fr))":"1fr",gap:12}}>
+    <div style={{display:"grid",gridTemplateColumns:"1fr",gap:12}}>
       {cohorts.map(o=><div key={o.s.key} style={{border:"1px solid #eef2f7",borderRadius:8,padding:6}}>
         <div style={{fontSize:11,fontWeight:700,color:o.s.col,marginBottom:2}}>
           <span style={{width:8,height:8,borderRadius:2,background:o.s.col,display:"inline-block",marginRight:5}}></span>{o.s.label}
