@@ -93,7 +93,7 @@ Done when: every High row of report section 5 is gone from the rendered page and
 | N10 | Observed maximum; hypothesis wording; language-gate rules | done (M1012): observed-maximum and hypothesis wording, gate rules |
 | M998-22 | 1,927.6 / 1,927.5: sum before rounding | done (M1013) |
 | Gen. share | Generator share stays a range, "about half"; a majority is unresolved (check the wording on the page) | done (Fuel tab states neither majority is established) |
-| Precision | Disclose where absent: 0.2 A current offset moves net energy about 20 kWh of 75; current-channel choice 17.6 kWh | todo |
+| Precision | Disclose where absent: 0.2 A current offset moves net energy about 20 kWh of 75; current-channel choice 17.6 kWh | done (M1035): limitation line with computed figures |
 | F13 | Conclusions wording on "conservative" in both places | done (M1012) |
 | F14 | Bands: keep the true one of "hand-set" / "computed" | done (M1012) |
 | F15 | Low-speed bins: urban about 78 %, reverse the sentence | done (M1012): wording without the 78 % figure |
