@@ -11,6 +11,16 @@ analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27a
 **State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
 
 **Files.** `analyses/M1040_spec.md`, `analyses/M1040_result.json`, `xtrail_summary.jsx`, `xtrail_dashboard.html`.
+## M1039 (2027-01-02): Thermal tab design items
+
+Audit 2026-12-31 section 8.3, Thermal. Structure and drawing only: no new computation, no payload change. Spec `analyses/M1039_spec.md`; Director wording review go_with_changes, applied; no blind audit (structure only).
+
+- Four subheadings: temperatures while driving (pack, ambient, coolant); parked and stationary; BMS-reported possible power and linked SoC episodes; the per-drive ambient record, which stays last (M314). Sections moved under them; none removed.
+- Four-sensor trajectory chart: lines and shading stop at the 10-drive cohort floor; bins below it are points. The grey thin-support region is unchanged and named in the caption.
+- BMS possible-power charts: pack-temperature bins not observed at this support get no chart row; the tables still list them and the chart note says the axis can skip a bin.
+- Held-out parking-gap charts (pack, coolant, oil) show percent instead of 0 to 1, as do the bin table and the sentence under them (owner request).
+- New test `test_m1039_thermal_design.js` (in CI); two BMS chart tests and the Thermal page-text pins updated.
+
 ## M1037 — start rate per engine-off hour; pressure check of two trends (2027-01-02)
 
 Audit 2026-12-31. Protocol `analyses/M1037_spec.md` before code (Director revised), result `analyses/M1037_result.json`, blind audit exact (`analyses/M1037_audit.json`), Director accepted with text changes.

@@ -8,7 +8,7 @@ const A=JSON.parse(fs.readFileSync('summary_arrays.json','utf8'));
 let fails=0;const ok=(label,c)=>{console.log((c?'PASS ':'FAIL ')+label);if(!c)fails++;};
 const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){w.MessageChannel=globalThis.MessageChannel;w.console.error=()=>{};w.console.warn=()=>{}}});
 const d=dom.window.document,sleep=ms=>new Promise(r=>setTimeout(r,ms)),click=el=>el.dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true}));
-const TD=A.interDriveCarryover.thermalDecay, fits=[['Pack',A.heatSoakCarryover.soakFitQuality],['Coolant',TD.coolant.fitQuality],['Oil',TD.oil.fitQuality]], f2=v=>Number(v).toFixed(2);
+const TD=A.interDriveCarryover.thermalDecay, fits=[['Pack',A.heatSoakCarryover.soakFitQuality],['Coolant',TD.coolant.fitQuality],['Oil',TD.oil.fitQuality]], f2=v=>Number(v).toFixed(2), pct=v=>(100*Number(v)).toFixed(0)+'%';   // M1039: the charts show percent, the table keeps fractions
 (async()=>{
   await sleep(1000);
   let host=null;
@@ -19,7 +19,7 @@ const TD=A.interDriveCarryover.thermalDecay, fits=[['Pack',A.heatSoakCarryover.s
   ok('no interval drawn',host.querySelectorAll('[data-band-point="interval"]').length===0);
   fits.forEach(([name,q],fi)=>{ const bs=(q.bins||[]).filter(b=>b.nPairs>0), titles=charts[fi]?[...charts[fi].querySelectorAll('[data-band-point] title')].map(t=>t.textContent):[];
     ok(name+': '+bs.length+' bins x 2 series plotted',titles.length===2*bs.length);
-    bs.forEach(b=>{ const xl=b.bin.replace(' h','').replace('-inf','+'); ok(name+' '+b.bin+': observed and predicted equal the payload',titles.some(t=>t.startsWith('observed, '+xl+': '+f2(b.medianObservedRetained)))&&titles.some(t=>t.startsWith('predicted, '+xl+': '+f2(b.medianPredictedRetained)))); }); });
+    bs.forEach(b=>{ const xl=b.bin.replace(' h','').replace('-inf','+'); ok(name+' '+b.bin+': observed and predicted equal the payload',titles.some(t=>t.startsWith('observed, '+xl+': '+pct(b.medianObservedRetained)))&&titles.some(t=>t.startsWith('predicted, '+xl+': '+pct(b.medianPredictedRetained)))); }); });
   const rows=cw.querySelectorAll('details tbody tr'); ok('table has one row per bin and fit ('+fits.reduce((a,[,q])=>a+q.bins.filter(b=>b.nPairs>0).length,0)+')',rows.length===fits.reduce((a,[,q])=>a+q.bins.filter(b=>b.nPairs>0).length,0));
   console.log(fails?'FAILED '+fails:'ALL PASS'); process.exit(fails?1:0);
 })();
