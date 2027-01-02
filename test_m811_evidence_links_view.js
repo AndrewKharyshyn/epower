@@ -3,6 +3,7 @@
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
+// M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1025: pins re-pinned (added definition and limitation sentences, analyses/M1025_spec.md); old pins reproduced from the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1021: pins re-pinned (bracketed milestone codes removed, analyses/M1021_spec.md); old pins reproduced from the origin/main build.
@@ -55,7 +56,7 @@
 // M919: re-pinned after the SoC range quarantine (analyses/M919_spec.md): charts, fuel, highway vs city, thermal, records, health; the text difference vs the origin/main build is data-bound (SoC-derived figures, the Maximum SoC record wording, record drive labels, fuel stamp milestone label, master hash string); no other wording changed.
 // M876: highway vs city re-pinned (speed-band legend now >= 60 km/h; the threshold of the start-ratio sentence is bound to the payload).
 // Run `node dump_tabs.js` first. Pins = digit-masked text of the M810 build (digits and number runs become #, so an ingestion that only changes numbers does not break it; any wording change does and must be repinned deliberately).
-// M1036: tab-text pins re-pinned after display-only fixes (full row labels instead of cut ones, readable fuel group names, scale notes on the band-hour panels; analyses/M1036_spec.md).
+// M1038: tab-text pins re-pinned after display-only fixes (full row labels instead of cut ones, readable fuel group names, scale notes on the band-hour panels; analyses/M1036_spec.md).
 const fs = require('fs'), crypto = require('crypto');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
 // M998: the thermal pins were re-pinned after two pure insertions on the Thermal tab (BMS regeneration row, first-start regression caveat).
@@ -144,11 +145,11 @@ const PIN_OTHER = {
  }
 };
 const PIN_CONCL = {
- "all": "d0a7784ff4ef75dea86066fd013a3bf96b0acf5c40abd936eb010605c6f3580c",
- "warm": "18c713fe457681a109049efe25b64548841a097eccc22d19785eb8b0c685c6cc",
- "shoulder": "18c713fe457681a109049efe25b64548841a097eccc22d19785eb8b0c685c6cc",
- "cold": "18c713fe457681a109049efe25b64548841a097eccc22d19785eb8b0c685c6cc",
- "compare": "7106617f4c16b4d3bcbd6e2d2a019835d6fceab290ac2e88faf0f5ba9ecff408"
+ "all": "3e299ee25e61cf9d99fe7d3fdecfec11b04e3b5de0a5918b143cd27dbe23714f",
+ "warm": "9d2ec1d12c3dc700e5656c7d05ea81aa828fa16c1ed69573d9573e111ff12660",
+ "shoulder": "9d2ec1d12c3dc700e5656c7d05ea81aa828fa16c1ed69573d9573e111ff12660",
+ "cold": "9d2ec1d12c3dc700e5656c7d05ea81aa828fa16c1ed69573d9573e111ff12660",
+ "compare": "78191cbfb885f169a572a1f5a17a7bab1db07836b252fdb1d7d101b4c545ded3"
 };
 const rd = (tab, m) => fs.readFileSync('tabtext/' + tab.replace(/ /g, '_') + '__' + m + '.txt', 'utf8');
 for (const tab of Object.keys(PIN_OTHER)) for (const m of MODES) t('text guard (digit-masked, unchanged since M810): ' + tab + ' / ' + m, H(mask(rd(tab, m))) === PIN_OTHER[tab][m]);
