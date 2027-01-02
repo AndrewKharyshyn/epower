@@ -124,7 +124,7 @@ Done when: every High row of report section 5 is gone from the rendered page and
 | Dist | GPS distance scale (-1.4 to -1.7 %) as a limitation line | done (M1025): limitation line, no number |
 | Torque | Alignment sensitivity beside the charge split | partly (M1025): wording line; no sensitivity figure |
 | D2 / dec. 3 | Registered quadratic slope first, others beside it (Director) | done (M1017): the resistance card opens with the quadratic slopes; director go-with-changes applied |
-| D8 | `mde*` keys renamed or recomputed (true detectable effect 1.43x) | todo |
+| D8 | `mde*` keys renamed or recomputed (true detectable effect 1.43x) | done (M1036): keys renamed, window recomputed at 80 % power |
 | D11 | Start-rate ratio shown by SoC bin | done (M1018) |
 | dec. 2 | Fuel headline 6.123, old value noted | done (M1013) |
 | M998-01 | Interrupted-parking wording, heading above the total | partly (M1018): heading says uninterrupted-stop scenario; a parked-state model across interrupted gaps is not built |

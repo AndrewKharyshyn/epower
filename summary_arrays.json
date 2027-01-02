@@ -17227,37 +17227,38 @@
    "statement": "HV-current-density adjustment is partial: across 7 cadence-handling specifications the slope ranges from 0.173 to 1.861 mΩ/month and not every 95% interval spans zero (the published specification is S1); no fade rate is claimed. In the reference draw, emulated slow-cadence thinning (each column thinned independently, which also alters the I-V co-timing; not attributed to sampling density) lowers the proxy by 1.6-1.8 mΩ on the 78 fast-regime drives that keep a proxy and removes it from 29 of 107 fast-regime drives; across 41 slow-pool configurations (11 coupled draws and seeds, M532; 30 single-factor and pool-size runs of 20, 40 or 80 slow drives, M534) the era-mean lowering spans 0.9-2.3 mΩ (fast1) and 0.8-3.6 mΩ (fast2) (min / max across configurations, descriptive, not an interval), the paired interval includes zero in 8 of 82 era configurations (fast1 4, fast2 4), and the spread cannot be apportioned between the pool draw and the seeds (standard-deviation ratio 1.4 and 0.9, not resolved at 10 replicates per arm), computed on the previous basis (274 clean drives) (emulated sampling sensitivity, not a causal cadence effect; M393 study on 274 clean drives, stale: the clean-drive count is now 372)."
   },
   "windowMo": 7.46,
-  "mdeMohmPerMo": 1.396,
-  "mdeMohmPerMoMeaning": "CI half-width of the slope (1.96 x SE), not a power calculation; slopes smaller than it are not distinguished from zero in this window; the key name is kept until a planned schema change (M633, self-audit W1-12 e)",
-  "mdeRisePctPerYr": 12.2,
+  "ciHalfWidthMohmPerMo": 1.396,
+  "ciHalfWidthMohmPerMoMeaning": "(upper - lower) / 2 of the 95 % interval of the slope; a precision descriptor, not a power calculation",
+  "ciHalfWidthPctPerYr": 12.2,
+  "slope80MohmPerMo": 1.995,
   "detectionHorizon": [
    {
     "risePct": 20,
     "overYr": 15,
     "slopeMohmPerMo": 0.152,
-    "reqWindowMo": 32.7,
-    "resolvedNow": false
+    "reqWindowMo80": 41.5,
+    "reaches80Now": false
    },
    {
     "risePct": 20,
     "overYr": 10,
     "slopeMohmPerMo": 0.228,
-    "reqWindowMo": 25.0,
-    "resolvedNow": false
+    "reqWindowMo80": 31.7,
+    "reaches80Now": false
    },
    {
     "risePct": 30,
     "overYr": 10,
     "slopeMohmPerMo": 0.342,
-    "reqWindowMo": 19.0,
-    "resolvedNow": false
+    "reqWindowMo80": 24.2,
+    "reaches80Now": false
    },
    {
     "risePct": 50,
     "overYr": 10,
     "slopeMohmPerMo": 0.57,
-    "reqWindowMo": 13.5,
-    "resolvedNow": false
+    "reqWindowMo80": 17.2,
+    "reaches80Now": false
    }
   ],
   "horizonBasis": "SE(slope) ~ T^-1.5 at constant logging cadence; assumes homogeneous residual variance and linear fade. Planning figure, not a measurement.",
@@ -18250,37 +18251,38 @@
      "statement": "HV-current-density adjustment is partial: across 7 cadence-handling specifications the slope ranges from 0.173 to 1.861 mΩ/month and not every 95% interval spans zero (the published specification is S1); no fade rate is claimed. In the reference draw, emulated slow-cadence thinning (each column thinned independently, which also alters the I-V co-timing; not attributed to sampling density) lowers the proxy by 1.6-1.8 mΩ on the 78 fast-regime drives that keep a proxy and removes it from 29 of 107 fast-regime drives; across 41 slow-pool configurations (11 coupled draws and seeds, M532; 30 single-factor and pool-size runs of 20, 40 or 80 slow drives, M534) the era-mean lowering spans 0.9-2.3 mΩ (fast1) and 0.8-3.6 mΩ (fast2) (min / max across configurations, descriptive, not an interval), the paired interval includes zero in 8 of 82 era configurations (fast1 4, fast2 4), and the spread cannot be apportioned between the pool draw and the seeds (standard-deviation ratio 1.4 and 0.9, not resolved at 10 replicates per arm), computed on the previous basis (274 clean drives) (emulated sampling sensitivity, not a causal cadence effect; M393 study on 274 clean drives, stale: the clean-drive count is now 372)."
     },
     "windowMo": 7.46,
-    "mdeMohmPerMo": 1.396,
-    "mdeMohmPerMoMeaning": "CI half-width of the slope (1.96 x SE), not a power calculation; slopes smaller than it are not distinguished from zero in this window; the key name is kept until a planned schema change (M633, self-audit W1-12 e)",
-    "mdeRisePctPerYr": 12.2,
+    "ciHalfWidthMohmPerMo": 1.396,
+    "ciHalfWidthMohmPerMoMeaning": "(upper - lower) / 2 of the 95 % interval of the slope; a precision descriptor, not a power calculation",
+    "ciHalfWidthPctPerYr": 12.2,
+    "slope80MohmPerMo": 1.995,
     "detectionHorizon": [
      {
       "risePct": 20,
       "overYr": 15,
       "slopeMohmPerMo": 0.152,
-      "reqWindowMo": 32.7,
-      "resolvedNow": false
+      "reqWindowMo80": 41.5,
+      "reaches80Now": false
      },
      {
       "risePct": 20,
       "overYr": 10,
       "slopeMohmPerMo": 0.228,
-      "reqWindowMo": 25.0,
-      "resolvedNow": false
+      "reqWindowMo80": 31.7,
+      "reaches80Now": false
      },
      {
       "risePct": 30,
       "overYr": 10,
       "slopeMohmPerMo": 0.342,
-      "reqWindowMo": 19.0,
-      "resolvedNow": false
+      "reqWindowMo80": 24.2,
+      "reaches80Now": false
      },
      {
       "risePct": 50,
       "overYr": 10,
       "slopeMohmPerMo": 0.57,
-      "reqWindowMo": 13.5,
-      "resolvedNow": false
+      "reqWindowMo80": 17.2,
+      "reaches80Now": false
      }
     ],
     "horizonBasis": "SE(slope) ~ T^-1.5 at constant logging cadence; assumes homogeneous residual variance and linear fade. Planning figure, not a measurement.",

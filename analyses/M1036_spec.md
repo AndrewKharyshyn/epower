@@ -10,3 +10,4 @@ Director ruling 2027-01-02 (recompute and rename). Problem: the keys `mde*` hold
 - known before writing (Director hand check, a target not an input): windows 32.7 / 25.0 / 19.0 / 13.5 months become about 41.5 / 31.7 / 24.1 / 17.1; all four stay "not yet".
 - display: "How long must monitoring continue before a given fade rate would be flagged with 80 % probability?"; column "window for 80 % power"; status "reached" / "not yet"; note: "Window at which a two-sided 5 % test would flag this slope with 80 % probability, assuming the interval narrows as T^-1.5 (constant logging cadence, homogeneous residual variance, linear fade). Planning figure, not a forecast."
 - gate: recomputing the old ladder from hw and the master window reproduces the stored reqWindowMo exactly.
+Correction before the audit: the Synthesis sentence already stated that the old window gave about even odds; the chart, table and keys did not. That sentence now states the 80 % window.
