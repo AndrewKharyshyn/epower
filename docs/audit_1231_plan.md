@@ -160,7 +160,7 @@ One pre-registered spec set and audit round (blind audit, Director). Split into 
 | A5 | Within-trip temperature hours with an unknown row (M998-17) | done (M1028): descriptive; not in the All-year model or dashboard |
 | Exposure | Calendar and cycling exposure: joint distributions, resampling whole weeks or journey chains; no split into two ageing rates | todo |
 | Imbalance | M949 scored as frozen; quiet, loaded and relaxation spread kept separate; no "imbalance growing" | todo |
-| Rotation help | Battery help during engine rotation (one of the three reader results of section 9) | todo |
+| Rotation help | Battery help during engine rotation (one of the three reader results of section 9) | done (M1040): discharge share of engine-turning time by speed zone, from M925 values; not on the Overview (reviewer advice) |
 | M852 amend | One cutoff with shown tail (M998-02, -05), consistent month normalisation (N05) (decision 5); report on the equal-month headline too (class clipping moves 43.3 % to 46.4-48.4 % urban) | done (M1034): common cut-off, full-month km weights; equal-month urban 43.3 to 46.4 % |
 | Starts | Start rates per supported off-hour | done (M1037): shown with interval beside starts per 100 km |
 | Neg. control | For each trend a quantity that cannot age, through the same model | done (M1037): atmospheric pressure through the resistance and cell-spread models |

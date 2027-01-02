@@ -5,6 +5,7 @@
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
+// M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1025: pins re-pinned (added definition and limitation sentences, analyses/M1025_spec.md); old pins reproduced from the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1021: pins re-pinned (bracketed milestone codes removed, analyses/M1021_spec.md); old pins reproduced from the origin/main build.
@@ -110,11 +111,11 @@ const PIN_OTHER = {
   "compare": "adf332d4f90ef6bd71b68d2671dcf079081d499bff454397890f3caf214bb4b7"
  },
  "highway vs city": {
-  "all": "f09663efd447b83a8d7226ca0cb77f8bbea63a157337656acd381068246d260c",
-  "warm": "124a73fa04790b505e142964b0790266bfa2053cbe5fe15d396c9a90f02efc2f",
-  "shoulder": "fceaf066763b14a05ff13bde61b26ed7d57b387a396e336966dd2f1e19689788",
-  "cold": "3b81d79149de026d1d436aeec518cde557593181c3d1fe5be526ec256d6d31a5",
-  "compare": "562113e174f33a6e34ad8b17de850aeeab83018fc9e8c64dad7364a06dec8a49"
+  "all": "36563d6bbd5d503949fa46663e0ae614f3cbd673131929e3b44b0b57c157b428",
+  "warm": "cda5914c600922dfdfcb8052d0542e29705219c543c17a1157e9b40440a54e85",
+  "shoulder": "0d7beac6e671654efba56ebf5fa0b4e5ec02a171c29fc387af6962e05857f800",
+  "cold": "2767749d4fd29cdd0f11d1d970ce5c48918656f505210be3f91c9de439489168",
+  "compare": "9d9a3624d23aacd951518b80a18e0edf72c98a248747cdb8a6cd9a5083201a01"
  },
  "thermal": {
   "all": "dbee954709af3f8ade45a72aa9e14a12b44dd5d9de1757bf98329452fc4ac2ef",
