@@ -4,6 +4,12 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1037 — start rate per engine-off hour; pressure check of two trends (2027-01-02)
+
+Audit 2026-12-31. Protocol `analyses/M1037_spec.md` before code (Director revised), result `analyses/M1037_result.json`, blind audit exact (`analyses/M1037_audit.json`), Director accepted with text changes.
+
+RPM onsets per supported engine-off hour: 50.6 [44.2, 57.1] (943 drives, 177 days; 58.6 with readings carried forward 15 s; depends on logger cadence). Atmospheric pressure, which cannot age, run through the resistance and cell-spread trend models shows no resolved trend in either; this validates neither. On the 341 drives with pressure the resistance interval spans zero (all 372: it does not). Published figures unchanged. New ingestion stage `m1037_checks`.
+
 ## M1036 — monitoring window at 80 % power (2027-01-02)
 
 Audit 2026-12-31, item D8. Protocol `analyses/M1036_spec.md` before code, Director ruled recompute and rename, blind audit exact (`analyses/M1036_audit.json`), Director accepted with two wording edits.

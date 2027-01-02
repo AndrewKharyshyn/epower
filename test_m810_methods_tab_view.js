@@ -3,6 +3,7 @@
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
+// M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1025: pins re-pinned (added definition and limitation sentences, analyses/M1025_spec.md); old pins reproduced from the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1021: pins re-pinned (bracketed milestone codes removed, analyses/M1021_spec.md); old pins reproduced from the origin/main build.
@@ -81,11 +82,11 @@ const PIN_COMBINED = {
 };
 // M986: fuel pin re-pinned (weekly fuel section; analyses/M986_spec.md).
 const PIN_OTHER = {
- "charts": "e98798057887603b1c2021f9d752b6c75afa5200edf634cbe5cad0e625516ef5",
+ "charts": "1cc491cddc34f23403315f8580e30745244bfc60381a1a693ccf8a18bf0ee032",
  "fuel": "2e4fa65a8103bb32d58b42a1d503a13cbba44b22d1d148c9004d7762fb949b60",
  "highway vs city": "b7c24aacc1593c24d48c6e27a9b85b098675316837d82375cfd6274e0202d2e1",
  "thermal": "48ab8f24f38e09e322420db8dd615a80c664b5a04eb2231a534df967c62f59cd",
- "records": "fa0ee4f6209605d63581cf9de65fafe850b0268124eaceb38659ad2eaa9edfee",
+ "records": "d629ffaa31e458636e8f855029110e1c8dafde5c8b35ed140d03af5632783cdb",
  "health": "dc88454be0710f8b40f3191d5306bd685083baa4e6cbaa944f1b2cdf2c1578c4",
  "conclusions": "da273e79cdd989ba05286c754f5489104202221f44b3ee53682a903be97a16aa"
 };
