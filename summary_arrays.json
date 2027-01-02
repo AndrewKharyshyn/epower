@@ -116781,6 +116781,27 @@
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    }
+  },
+  "precisionBudget": {
+   "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+   "corpusHashSource": "file:drive_master.csv",
+   "configHash": "249865eaf54afba07e65f7710d5df046",
+   "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
+   "fullConfigHashSource": "file:summary_config.json",
+   "generatedAt": "2027-01-01T23:38:48.614865+00:00",
+   "pipelineVersion": 6,
+   "upstreamHashes": {
+    "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
+   },
+   "computationStatus": "computed",
+   "computationStatusNote": "M1035: computed by tools/m1035_precision.py (analyses/M1035_spec.md)",
+   "computedAt": "2027-01-01T23:38:48.614865+00:00",
+   "includedInReleaseAt": "2027-01-01T23:38:48.614865+00:00",
+   "inputBasis": {
+    "nDrives": 948,
+    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
+   }
   }
  },
  "allYearModel": {
@@ -806102,5 +806123,21 @@
   "holdS": 60,
   "shortHoldUnknownH": 23.81,
   "audited": true
+ },
+ "precisionBudget": {
+  "nDrives": 934,
+  "netKwh": -75.072,
+  "offsetA": 0.2,
+  "offsetShiftKwh": 22.064,
+  "channel": {
+   "nDrives": 930,
+   "withoutHighChannel": 4,
+   "netMainKwh": -75.035,
+   "netHighKwh": -92.615,
+   "netDifferenceKwh": -17.58,
+   "grossMainKwh": 2310.28,
+   "grossHighKwh": 2307.742,
+   "grossDifferencePct": -0.11
+  }
  }
 }

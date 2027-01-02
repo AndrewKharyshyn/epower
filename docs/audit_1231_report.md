@@ -4,9 +4,9 @@ Written 2027-01-01 from `docs/audit_1231_plan.md` (the ledger, which holds the s
 
 | Status | Rows |
 |---|---|
-| done | 89 |
+| done | 90 |
 | partly | 17 |
-| not started | 26 |
+| not started | 25 |
 | waiting | 16 |
 | dropped | 1 |
 | total | 149 |
@@ -20,11 +20,10 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 3. **Disclosures that need a computation**: current offset and channel choice (Precision), torque alignment.
 4. **Owner's own action**: keep logging with frozen logger settings to mid-June 2027.
 
-## Not started (26)
+## Not started (25)
 
 | Item | What the audit asked | Status |
 |---|---|---|
-| Precision | Disclose where absent: 0.2 A current offset moves net energy about 20 kWh of 75; current-channel choice 17.6 kWh | todo |
 | F22 | Five cooling time constants in one table | todo |
 | Low f | Developer language removed (also milestone codes in payload text) | todo |
 | D8 | `mde*` keys renamed or recomputed (true detectable effect 1.43x) | todo |
@@ -100,7 +99,7 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 |---|---|---|
 | a11y | `th scope`; SVG labels (59 of 157 missing); keyboard path for the 10 hover handlers (M998-19) | dropped: owner decision, as reported by the session doing the readability rows |
 
-## Done (89)
+## Done (90)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -147,6 +146,7 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 | N10 | Observed maximum; hypothesis wording; language-gate rules | done (M1012): observed-maximum and hypothesis wording, gate rules |
 | M998-22 | 1,927.6 / 1,927.5: sum before rounding | done (M1013) |
 | Gen. share | Generator share stays a range, "about half"; a majority is unresolved (check the wording on the page) | done (Fuel tab states neither majority is established) |
+| Precision | Disclose where absent: 0.2 A current offset moves net energy about 20 kWh of 75; current-channel choice 17.6 kWh | done (M1035): limitation line with computed figures |
 | F13 | Conclusions wording on "conservative" in both places | done (M1012) |
 | F14 | Bands: keep the true one of "hand-set" / "computed" | done (M1012) |
 | F15 | Low-speed bins: urban about 78 %, reverse the sentence | done (M1012): wording without the 78 % figure |
