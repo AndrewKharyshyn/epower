@@ -1212,3 +1212,5 @@ RULES.append(Rule('M1034-two-cutoffs', "phrase", 'M1034: the annual model uses o
 RULES.append(Rule('M1036-resolvable-title', "phrase", 'M1036: the monitoring window is stated for 80 % power', phrase='before a given fade rate becomes resolvable'))
 RULES.append(Rule('M1025-start-definition', "phrase", 'M1025: each start count names its definition', phrase='RPM off for a sustained time, then running'))
 RULES.append(Rule('M1021-reframing-prefix', "phrase", 'M1021: no milestone code and date in reader text', phrase='(2026-07-17) reframing'))
+RULES.append(Rule("M1039-retained-percent", "phrase", "M1039 (owner): the held-out parking-gap charts show the retained share in percent, not as a 0-1 fraction",
+                  phrase="median retained fraction, 0–1 (held-out)"))

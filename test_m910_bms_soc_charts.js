@@ -24,7 +24,7 @@ const num=(t)=>{const m=String(t).match(/-?\d+\.?\d*/);return m?Number(m[0]):NaN
   const kinds=['median','share','belowmax','belowmax-p5'];
   for(const dir of ['input','output']){
     const host=d.querySelector(`[data-bms-composite-charts="${dir}"]`); ok(dir+': composite chart block present',!!host); if(!host) continue;
-    const L=C[dir].ladderSoc55to66, bins=Object.keys(L).sort((a,b)=>Number(a)-Number(b));
+    const L=C[dir].ladderSoc55to66, bins=Object.keys(L).filter(b=>L[b]&&L[b].status!=='not shown').sort((a,b)=>Number(a)-Number(b));   // M1039: unobserved bins have no chart row
     const isHeld=b=>!!L[b].held||heldKeys.includes(`bms/${dir}/ladder|${b}`);
     ok(dir+': four chart forms',kinds.every(k=>host.querySelectorAll(`[data-bms-composite-chart="${k}"] [data-interval-forest]`).length===1));
     for(const k of kinds){
