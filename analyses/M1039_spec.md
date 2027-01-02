@@ -21,7 +21,7 @@ Headings: "Temperatures while driving: pack, ambient and coolant"; "Parked and s
 The ambient-per-drive table stays the last section of the tab (owner request, M314; pinned by `test_ambient_table.js`), so it has its own fourth heading, "Per-drive record: ambient temperature".
 
 ## 4. Held-out parking-gap charts in percent (owner request 2027-01-02)
-The three observed / predicted charts (pack, coolant, oil) label points and ticks in percent instead of 0 to 1; axis title "median retained share above ambient, % (held-out)". Display formatting only; payload and the bin table keep fractions.
+The three observed / predicted charts (pack, coolant, oil) label points and ticks in percent instead of 0 to 1; axis title "median retained share above ambient, % (held-out)". The bin table under them and the sentence listing the medians are in percent too, one decimal (owner, same day). Display formatting only; the payload keeps fractions.
 
 ## Checks
 Semantic gate, jsdom tests, re-pinned page-text hashes for the Thermal tab; no `summary_*.json` change; `drive_master.csv` MD5 unchanged.
