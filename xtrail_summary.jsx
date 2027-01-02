@@ -1098,16 +1098,24 @@ function intervalForestModel(rows, opts){
 function IntervalForest({ rows, xLabel, zero=true, refLine, refText="zero", color="#2563eb", ariaLabel, fmt, caption, lblW=176, intervalName="95% interval", dotLabels=false, dotUnit="", tickFmt, dotR }) {
   const M = intervalForestModel(rows, { zero, ref: refLine });
   if (!M.rows.length) return null;
-  const W = 540, PL = lblW, PR = 158, PT = 6, PB = 32, rowH = 28;
-  const pw = W - PL - PR, ph = M.rows.length * rowH, H = PT + ph + PB;
+  const W = 540, PL = lblW, PR = 158, PT = 6, PB = 32;
+  const pw = W - PL - PR;
   const xS = v => PL + (v - M.min) / (M.max - M.min) * pw;
   const fv = fmt || (v => (Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2)));
   const wrap = s => { // at most two lines of about 36 characters; the full text stays in <title> and in the table below
     const words = String(s || "").split(" "), lines = [""];
     words.forEach(w => { const l = lines[lines.length - 1]; if ((l + " " + w).trim().length <= 36 || !l) lines[lines.length - 1] = (l + " " + w).trim(); else lines.push(w); });
-    if (lines.length > 2) { lines.length = 2; lines[1] = lines[1].slice(0, 35) + "…"; }
+    if (lines.length > 3) { lines.length = 3; lines[2] = lines[2].slice(0, 35) + "…"; }
     return lines;
   };
+  const subWrap = s => { // M1038: a row note wraps to two lines of about 40 characters
+    const words = String(s || "").split(" "), lines = [""];
+    words.forEach(w => { const l = lines[lines.length - 1]; if ((l + " " + w).trim().length <= 40 || !l) lines[lines.length - 1] = (l + " " + w).trim(); else lines.push(w); });
+    if (lines.length > 2) { lines.length = 2; lines[1] = lines[1].slice(0, 39) + "…"; }
+    return lines;
+  };
+  const tall = M.rows.some(r => wrap(r.label).length > 2 || (r.sub && subWrap(r.sub).length > 1));
+  const rowH = tall ? 34 : 28, ph = M.rows.length * rowH, H = PT + ph + PB;
   const refV = typeof refLine === "number" ? refLine : (zero ? 0 : null), zeroIn = refV !== null && M.min <= refV && M.max >= refV;
   return (
     <div data-interval-forest="1">
@@ -1126,7 +1134,7 @@ function IntervalForest({ rows, xLabel, zero=true, refLine, refText="zero", colo
           return (
             <g key={i} opacity={op} data-forest-row={r.kind}>
               {r.sub && <title>{r.sub}</title>}
-              {ls.map((l, k) => <text key={k} x={PL - 8} y={cy + (ls.length === 1 ? 3 : k === 0 ? -2 : 8)} textAnchor="end" fontSize={8.5} fill="#374151" fontWeight={600}>{k < ls.length - 1 ? l + " " : l}</text>)}
+              {ls.map((l, k) => <text key={k} x={PL - 8} y={cy + 3 - (ls.length - 1) * 5 + k * 10} textAnchor="end" fontSize={8.5} fill="#374151" fontWeight={600}>{k < ls.length - 1 ? l + " " : l}</text>)}
               {(r.kind === "interval" || r.kind === "range") && <g>
                 <line x1={xS(r.lo)} y1={cy} x2={xS(r.hi)} y2={cy} stroke={c} strokeWidth={1.6} />
                 <line x1={xS(r.lo)} y1={cy - 4} x2={xS(r.lo)} y2={cy + 4} stroke={c} strokeWidth={1.2} />
@@ -1135,8 +1143,8 @@ function IntervalForest({ rows, xLabel, zero=true, refLine, refText="zero", colo
               {(r.kind === "interval" || r.kind === "point") && (r.marker === "diamond" ? <polygon data-marker="diamond" points={`${xS(r.est)},${cy - 4.6} ${xS(r.est) + 4.6},${cy} ${xS(r.est)},${cy + 4.6} ${xS(r.est) - 4.6},${cy}`} fill={r.kind === "interval" ? c : "#fff"} stroke={c} strokeWidth={1.6} /> : r.marker === "square" ? <rect data-marker="square" x={xS(r.est) - 3.4} y={cy - 3.4} width={6.8} height={6.8} fill={r.kind === "interval" ? c : "#fff"} stroke={c} strokeWidth={1.6} /> : <circle data-marker="circle" cx={xS(r.est)} cy={cy} r={dotR || (r.kind === "interval" ? 3.2 : 3.6)} fill={r.kind === "interval" ? c : "#fff"} stroke={c} strokeWidth={1.6} />)}
               {dotLabels && (r.kind === "interval" || r.kind === "point") && <text x={xS(r.est) > PL + pw - 28 ? xS(r.est) + 4 : xS(r.est)} y={cy - 7} textAnchor={xS(r.est) > PL + pw - 28 ? "end" : "middle"} fontSize={9.5} fontWeight={700} fill="#0f172a" data-dot-label="1">{fv(r.est) + dotUnit}</text>}
               {r.kind === "none" && <text x={PL + 6} y={cy + 3} fontSize={8.5} fill="#94a3b8" fontStyle="italic">{r.note || "not available"}</text>}
-              <text x={W - PR + 8} y={cy + (r.sub ? -1 : 3)} fontSize={8.5} fill="#0f172a" fontWeight={700}>{txt}</text>
-              {r.sub && <text x={W - PR + 8} y={cy + 9} fontSize={7.5} fill="#94a3b8">{String(r.sub).length > 44 ? String(r.sub).slice(0, 43) + "…" : r.sub}</text>}
+              <text x={W - PR + 8} y={cy + (r.sub ? (subWrap(r.sub).length > 1 ? -5 : -1) : 3)} fontSize={8.5} fill="#0f172a" fontWeight={700}>{txt}</text>
+              {r.sub && subWrap(r.sub).map((l, k, a) => <text key={"s" + k} x={W - PR + 8} y={cy + (a.length > 1 ? 5 : 9) + k * 9} fontSize={7.5} fill="#94a3b8">{k < a.length - 1 ? l + " " : l}</text>)}
             </g>
           );
         })}
@@ -2374,7 +2382,7 @@ function CycleProjectionChart() {
 
   // Historical 53-day view
   const HistoryView = () => {
-    const W=420, H=224, PL=44, PR=16, PT=16, PB=50;
+    const W=420, H=230, PL=44, PR=16, PT=16, PB=56;
     const pw=W-PL-PR, ph=H-PT-PB;
     const maxDay=daysSpan, maxCyc=Math.ceil(gtcTotal/20)*20+20;
     const xP=d=>PL+d/maxDay*pw;
@@ -2539,7 +2547,7 @@ function CycleProjectionChart() {
         <line x1={PL} y1={PT+ph} x2={PL+pw} y2={PT+ph} stroke="#9ca3af" strokeWidth={1.5}/>
         <line x1={PL} y1={PT} x2={PL} y2={PT+ph} stroke="#9ca3af" strokeWidth={1.5}/>
         {/* M72: 82 chars at 9px ≈ 406px on a 420px canvas — clipped both ends. */}
-        <text x={PL+pw/2} y={H-9} textAnchor="middle" fill="#64748b" fontSize={7.5}>Days since May 11 · week grid</text>
+        <text x={PL+pw/2} y={H-13} textAnchor="middle" fill="#64748b" fontSize={7.5}>Days since May 11 · week grid</text>
         <text x={PL+pw/2} y={H-2} textAnchor="middle" fill="#94a3b8" fontSize={6.5}>gross from the per-drive table · rainflow from the cycle-counting step</text>
         <text x={10} y={PT+ph/2} textAnchor="middle" fill="#64748b" fontSize={8}
           transform={`rotate(-90,10,${PT+ph/2})`}>Cumulative GTC</text>
@@ -4778,7 +4786,7 @@ function CRateRiskMap() {
               <g key={g.key} data-crate-cluster={g.n}>
                 <title>{`${g.n} drives, ${g.tMin}–${g.tMax} °C, ${fv(g.vMin)}–${fv(g.vMax)}; shown at the median (${g.t} °C, ${fv(g.v)}); ${comp}`}</title>
                 <circle cx={cx} cy={cy} r={r} fill={col} opacity={0.55} stroke={col} strokeWidth={1.2}/>
-                {g.n>=5&&<text x={cx} y={cy+2.6} textAnchor="middle" fill="#0f172a" fontSize={r>8?8:6.5} fontWeight={700} pointerEvents="none">{g.n}</text>}
+                {g.n>=5&&<text x={cx} y={cy+2.6} textAnchor="middle" fill="#0f172a" stroke="#fff" strokeWidth={2} paintOrder="stroke" fontSize={r>8?8:6.5} fontWeight={700} pointerEvents="none">{g.n}</text>}
               </g>
             );
           })}
@@ -5636,6 +5644,8 @@ function RTBarChart({ data, keys, colors, yLabel, xLabel }) {
                 </g>
               );
             })}
+            {d.thin&&keys.map((k,j)=><rect key={"thin"+k} x={cx-barW-2+j*(barW+4)-1.5} y={PT+yS(d[k]||0)-1.5} width={barW+3} height={ph-yS(d[k]||0)+1.5} fill="none" stroke="#334155" strokeWidth={1} strokeDasharray="3 2" data-thin-outline="1"/>)}
+            {d.thin&&<text x={cx} y={PT+ph+29} textAnchor="middle" fill="#64748b" fontSize={6.8} data-thin-bin="1">under {WINDOW_KM_FLOOR} km</text>}
             <text x={cx} y={PT+ph+12} textAnchor="middle" fill="#64748b" fontSize={8}>{d.label}</text>
             {d.sub&&<text x={cx} y={PT+ph+21} textAnchor="middle" fill="#94a3b8" fontSize={6.8}>{d.sub}</text>}
           </g>
@@ -5667,6 +5677,8 @@ function RTPctBar({ data, valueKey, color, xLabel }) {
         return (
           <g key={i}>
             <rect x={cx-barW/2} y={PT+yS(v)} width={barW} height={ph-yS(v)} fill={c} rx={2}/>
+            {d.thin&&<rect x={cx-barW/2-1.5} y={PT+yS(v)-1.5} width={barW+3} height={ph-yS(v)+1.5} fill="none" stroke="#334155" strokeWidth={1} strokeDasharray="3 2" data-thin-outline="1"/>}
+            {d.thin&&<text x={cx} y={PT+ph+21} textAnchor="middle" fill="#64748b" fontSize={6.8} data-thin-bin="1">under {WINDOW_KM_FLOOR} km</text>}
             <text x={cx} y={PT+yS(v)-3} textAnchor="middle" fill={c} fontSize={8} fontWeight={700}>{v}%</text>
             <text x={cx} y={PT+ph+12} textAnchor="middle" fill="#64748b" fontSize={8}>{d.label}</text>
           </g>
@@ -7039,8 +7051,8 @@ function ParkedTimeBudgetView(){
         <ShareStrip rows={[{label:"Study window",parts:[{key:"d",label:"driving (logged)",share:ac.drivingHours/ac.windowHours,color:"#2563eb"},{key:"p",label:"parked (modelled)",share:ac.parkedAssignedHours/ac.windowHours,color:"#94a3b8"},{key:"u",label:"unassigned gaps",share:ac.unassignedGapHours/ac.windowHours,color:"#f59e0b"}]}]} ariaLabel="Where the hours of the study window go: logged driving, modelled parked time and unassigned gaps" fmt={v=>(100*v).toFixed(1)+" %"} lblW={90}/>
         <div style={{fontSize:11,color:"#475569",margin:"2px 0 0 90px"}} data-pt-legend="1"><span style={{color:"#2563eb",fontWeight:700}}>■</span> driving (logged) {ac.drivingHours.toFixed(0)} h · <span style={{color:"#94a3b8",fontWeight:700}}>■</span> parked (modelled) {ac.parkedAssignedHours.toFixed(0)} h · <span style={{color:"#f59e0b",fontWeight:700}}>■</span> unassigned gaps {ac.unassignedGapHours.toFixed(0)} h of {ac.windowHours.toFixed(0)} h</div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:12,marginTop:4}}>
-          <HoursBars id="drv" color="#2563eb" title="Driving hours by pack temperature band (logged, sensor T1)" xLabel="hours" rows={bands.map(r=>({label:r.band+" °C",hours:r.drivingCleanHours}))}/>
-          <HoursBars id="prk" color="#64748b" pattern={true} title="Parked hours by band (modelled, probe mean)" xLabel="hours; line = range over the assumption grid" rows={bands.map(r=>({label:r.band+" °C"+(r.status==="not shown"?" (few gaps)":""),hours:r.parkedModelledHours,lo:r.grid?.min,hi:r.grid?.max,note:"not available"}))}/>
+          <HoursBars id="drv" color="#2563eb" title="Driving hours by pack temperature band (logged, sensor T1)" xLabel="hours (scale differs from the parked panel)" rows={bands.map(r=>({label:r.band+" °C",hours:r.drivingCleanHours}))}/>
+          <HoursBars id="prk" color="#64748b" pattern={true} title="Parked hours by band (modelled, probe mean)" xLabel="hours (own scale); line = range over the assumption grid" rows={bands.map(r=>({label:r.band+" °C"+(r.status==="not shown"?" (few gaps)":""),hours:r.parkedModelledHours,lo:r.grid?.min,hi:r.grid?.max,note:"not available"}))}/>
         </div>
         <div style={{fontSize:11,color:"#94a3b8",marginTop:2}}>Filled bars are logged driving hours; hatched bars are modelled parked hours from a different sensor definition, so the two panels are aligned by band and not added into one stack. Unassigned gap hours stay visible in the strip above.</div>
         <div style={{fontSize:11,color:"#475569",marginTop:2}} data-pt-source="1">Data source: OBD logger files only (logged driving, pack temperatures, the odometer and the driver-recorded ambient at each drive); no MyNISSAN cloud data enter this chart; the cloud export enters only the split table below. Parked temperatures are modelled from those.</div>
@@ -7977,8 +7989,9 @@ function GeneratorTractionRecon() {
 
       <div style={{fontSize:12,fontWeight:700,color:"#0f172a",margin:"10px 0 4px"}}>Traction supply split by vehicle speed</div>
       {R.speedSplit ? (<>
-      <RTBarChart data={R.speedSplit.map((d,i)=>({label:d.bin,sub:`n=${d.nDrives}, ${d.distKm}km`,gen:d.generator,batt:d.battery,color:["#0ea5e9","#14b8a6","#84cc16","#f59e0b","#ef4444"][i%5]}))}
+      <RTBarChart data={R.speedSplit.map((d,i)=>({label:d.bin,sub:`n=${d.nDrives}, ${d.distKm}km`,gen:d.generator,batt:d.battery,color:["#0ea5e9","#14b8a6","#84cc16","#f59e0b","#ef4444"][i%5],thin:d.distKm<WINDOW_KM_FLOOR}))}
         keys={["gen","batt"]} colors={["#a78bfa","#0ea5e9"]} yLabel="kWh/100km" xLabel="Vehicle speed bin, km/h (one colour per bin; solid = generator, light = battery)"/>
+      {R.speedSplit.some(d=>d.distKm<WINDOW_KM_FLOOR)&&<div data-thin-rule="1" style={{fontSize:11,color:"#64748b",textAlign:"center",margin:"0 0 4px"}}>Bins with under {WINDOW_KM_FLOOR} km of logged distance have a dashed outline (here and in the generator-share chart below): a display rule only, values unchanged, not a statistical test.</div>}
       <div style={{display:"flex",gap:14,justifyContent:"center",marginBottom:6,fontSize:11,color:"#64748b"}}>
         <span><span style={{display:"inline-block",width:9,height:9,background:"#64748b",borderRadius:2,marginRight:4}}/>Generator→traction (solid bar)</span>
         <span><span style={{display:"inline-block",width:9,height:9,background:"rgba(100,116,139,0.4)",border:"1px solid #64748b",borderRadius:2,marginRight:4,boxSizing:"border-box"}}/>Battery→traction (light bar, same colour)</span>
@@ -7987,7 +8000,7 @@ function GeneratorTractionRecon() {
         Here the unit of analysis switches from whole drives to individual 1&nbsp;Hz samples: each speed bin pools every logged second at that instantaneous speed, across all fuel-instrumented drives, and splits the traction power drawn in those seconds into its generator and battery parts. In this model-derived split (computed on raw/ = sha256-verified originals over {rfb(R,"speedSplit").nDrives} fuel-instrumented drives and carried: ingestion does not refresh it; descriptive point values, no interval) the battery arm's absolute contribution is lower in the faster bins (≈{R.speedSplit.find(d=>d.bin==="0-20")?.battery} kWh/100&nbsp;km in the lowest bin, ≈{R.speedSplit.find(d=>d.bin==="90-120")?.battery} at 90–120&nbsp;km/h), while the generator arm is ≈{R.speedSplit.find(d=>d.bin==="0-20")?.generator} and ≈{R.speedSplit.find(d=>d.bin==="20-60")?.generator} in the two lowest bins and ≈{R.speedSplit.find(d=>d.bin==="90-120")?.generator} at 90–120&nbsp;km/h (kWh/100&nbsp;km); the generator arm follows from the assumed governed best-point output and is not a metered result.
       </div>
       <div style={{fontSize:11,fontWeight:700,color:"#334155",margin:"6px 0 2px"}} data-fgen-title="speed">Share of traction energy supplied by the generator, by vehicle speed (%)</div>
-      <RTPctBar data={R.speedSplit.map(d=>({label:d.bin,fGen:d.fGen}))} valueKey="fGen" color="#f59e0b" xLabel="Vehicle speed bin, km/h"/>
+      <RTPctBar data={R.speedSplit.map(d=>({label:d.bin,fGen:d.fGen,thin:d.distKm<WINDOW_KM_FLOOR}))} valueKey="fGen" color="#f59e0b" xLabel="Vehicle speed bin, km/h"/>
       <div style={{fontSize:11,color:"#64748b",marginTop:4,marginBottom:10,lineHeight:1.55}}>
         From 0–20 to 90–120&nbsp;km/h f_gen is higher in each faster bin: ≈{(R.speedSplit.find(d=>d.bin==="0-20")?.fGen*100).toFixed(0)}% in 0–20, ≈{(R.speedSplit.find(d=>d.bin==="20-60")?.fGen*100).toFixed(0)}% in 20–60, ≈{(R.speedSplit.find(d=>d.bin==="60-90")?.fGen*100).toFixed(0)}% in 60–90 and ≈{(R.speedSplit.find(d=>d.bin==="90-120")?.fGen*100).toFixed(0)}% at 90–120&nbsp;km/h (point values, no interval, ordering not tested); the 120+ bin (≈{(R.speedSplit.find(d=>d.bin==="120+")?.fGen*100).toFixed(0)}%) is not higher than 90–120. Bin membership follows the <em>instantaneous</em> speed sample, so the low bins contain stop-and-go and acceleration seconds taken from inside longer trips, not only standalone crawling; this is a property of the binning. The 120+ bin (n={R.speedSplit.find(d=>d.bin==="120+")?.nDrives}, {R.speedSplit.find(d=>d.bin==="120+")?.distKm}km) is thin; treat it as indicative. <span style={{color:"#94a3b8"}}>(Recomputed on the live corpus at ingestion over {rfb(R,"speedSplit").nDrives} of {R.nProduction} fuel-instrumented drives; before binning the per-sample reconstruction matched fuel_recon_master.csv on {rfb(R,"speedSplit").validation?.nMatched} of {rfb(R,"speedSplit").validation?.nChecked} drives to within {rfb(R,"speedSplit").validation?.toleranceKwhPer100km}&nbsp;kWh/100&nbsp;km; Limitation 7.)</span>
       </div>
@@ -9061,7 +9074,7 @@ function EngineStartProcess() {
         {tTicks.map(s => (
           <g key={s}>
             <line x1={xt(s)} y1={batY+laneH} x2={xt(s)} y2={batY+laneH+3} stroke="#cbd5e1" strokeWidth={1}/>
-            <text x={xt(s)} y={batY+laneH+12} textAnchor="middle" fill="#94a3b8" fontSize={7.5}>{s}s</text>
+            <text x={xt(s)} y={batY+laneH+21} textAnchor="middle" fill="#94a3b8" fontSize={7.5}>{s}s</text>
           </g>
         ))}
       </svg>
@@ -11230,7 +11243,7 @@ function WindowSeries({ F }) {
   const T = F.trend, step = T.primaryWindowDays * 86400000;
   const win = T.windows14, t0 = Date.parse(win[0].start), t1 = Date.parse(win[win.length - 1].start);
   const slots = []; for (let t = t0; t <= t1 + 1; t += step) { const iso = new Date(t).toISOString().slice(0, 10); slots.push({ iso, w: win.find(x => x.start === iso) || null }); }
-  const W = 560, PL = 52, PR = 12, PT = 22, H1 = 150, GAP = 14, H2 = 64, H = PT + H1 + GAP + H2 + 40;
+  const W = 560, PL = 52, PR = 12, PT = 22, H1 = 150, GAP = 30, H2 = 64, H = PT + H1 + GAP + H2 + 40;
   const pw = W - PL - PR, sw = pw / slots.length;
   const ci = slots.filter(s => s.w && s.w.km >= WINDOW_KM_FLOOR).flatMap(s => s.w.pooledL100.ci95 || [s.w.pooledL100.est]);
   const lo = Math.floor(Math.min(...ci)) - 0.5, hi = Math.ceil(Math.max(...ci)) + 0.5;
@@ -11258,7 +11271,7 @@ function WindowSeries({ F }) {
         <g key={s.iso} data-window-empty={s.iso}><rect x={cx(i) - sw * 0.35} y={PT} width={sw * 0.7} height={H1} fill="none" stroke="#cbd5e1" strokeDasharray="3 3" /><text x={cx(i)} y={PT + H1 / 2} textAnchor="middle" fontSize={10.5} fill="#94a3b8">no fuel-logged trips</text></g>
       ))}
       {slots.map((s, i) => <text key={"l" + s.iso} x={cx(i)} y={PT + H1 + GAP + H2 + 14} textAnchor="middle" fontSize={11} fill="#334155">{lab(s.iso)}</text>)}
-      <text x={PL} y={PT + H1 + GAP + 8} fontSize={9.5} fill="#64748b">bars: kilometres driven in the window (km); no point under {WINDOW_KM_FLOOR} km</text>
+      <text x={PL} y={PT + H1 + 14} fontSize={9.5} fill="#64748b">bars: kilometres driven in the window (km); no point under {WINDOW_KM_FLOOR} km</text>
       <text x={W - PR} y={H - 2} textAnchor="end" fontSize={9.5} fill="#64748b">(s) row: % of the window's kilometres driven in short trips, i.e. trips under 5 km</text>
     </svg>
   );
@@ -11425,6 +11438,8 @@ function fsGroups(coh){
   if(coh==="compare") return [["cohort warm","Warm",COHORT_META.warm.col],["cohort shoulder","Shoulder",COHORT_META.shoulder.col]].concat(cohortAvailable("cold")?[["cohort cold","Cold",COHORT_META.cold.col]]:[]);
   return [["cohort "+coh,(COHORT_META[coh]||{label:coh}).label,(COHORT_META[coh]||{}).col||"#334155"]];
 }
+// M1038: readable names for the payload group keys
+const fsName=k=>k==="all"?"All":k.startsWith("band ")?k.slice(5)+" km":k.startsWith("driveType ")?(w=>w.charAt(0).toUpperCase()+w.slice(1))(k.slice(10).replace("_","-")):k.startsWith("cohort ")?(w=>w.charAt(0).toUpperCase()+w.slice(1))(k.slice(7))+" cohort":k;
 function FxStack({rows,w=320}){
   const h=Math.max(60,rows.length*22+18), l=96, bw=w-l-8;
   return <svg width="100%" viewBox={`0 0 ${w} ${h}`} style={{overflow:"visible"}} data-fs-stack="1">
@@ -11437,7 +11452,7 @@ function FuelStates(){
   const Z=S.fuelStates; if(!Z) return null;
   const coh=useCohort(); const grp=fsGroups(coh);
   const bandKeys=["band 0.5-2","band 2-5","band 5-10","band 10-20","band 20+"];
-  const rowsFor=keys=>keys.map(k=>Z.groups[k]?{label:k.replace("band ","")+(k.startsWith("band")?" km":""),share:{stationary:Z.groups[k].stationaryShare?.est,moving:Z.groups[k].movingShare?.est,unknown:Z.groups[k].unknownShare?.est},col:"#334155"}:null).filter(Boolean);
+  const rowsFor=keys=>keys.map(k=>Z.groups[k]?{label:fsName(k),share:{stationary:Z.groups[k].stationaryShare?.est,moving:Z.groups[k].movingShare?.est,unknown:Z.groups[k].unknownShare?.est},col:"#334155"}:null).filter(Boolean);
   const V=Z.variants, C=Z.chargingSubState, cov=Z.coverage, st=Z.strata, sr=Z.speedResolutionKmh;
   return <FxCohortGate coh={coh} chart="Fuel by speed state"><div data-fuel-states="1">
     <FxScopeNote coh={coh}/>
@@ -11461,9 +11476,9 @@ function FuelStates(){
     <div style={{fontSize:11,color:"#64748b",margin:"2px 0 6px"}}>{Object.keys(FS_COL).map(k=><span key={k} style={{marginRight:10}}><span style={{display:"inline-block",width:9,height:9,background:FS_COL[k],marginRight:3}}></span>{k}</span>)} (state colours are fixed across views; cohort borders mark cohorts)</div>
     <ChartWithTable chart={<div data-fuel-states-forest="1"><IntervalForest zero={true} refLine={null} xLabel="stationary share of logged litres (%, 95% day-clustered interval)" ariaLabel="Stationary share of logged litres by group" fmt={v=>Number(v).toFixed(2)} lblW={150}
       caption="Dot = ratio-of-sums stationary share, line = 95% day-clustered interval; an open dot has no interval in the table. Temporal state of the logged (app-calculated) fuel rate, not an allocation of fuel to a source."
-      rows={(coh==="all"?["all"].concat(bandKeys).concat(Object.keys(Z.groups).filter(k=>k.startsWith("driveType")||k.startsWith("cohort"))):grp.map(g=>g[0])).filter(k=>Z.groups[k]).map(k=>{const e=Z.groups[k],s=e.stationaryShare; return typeof (s&&s.est)==="number"?{label:k+" ("+e.nTrips+" trips)",est:s.est*100,lo:s.ci95?s.ci95[0]*100:undefined,hi:s.ci95?s.ci95[1]*100:undefined,color:"#f59e0b"}:{label:k,color:"#f59e0b",note:"no estimate"};})}/></div>}>
+      rows={(coh==="all"?["all"].concat(bandKeys).concat(Object.keys(Z.groups).filter(k=>k.startsWith("driveType")||k.startsWith("cohort"))):grp.map(g=>g[0])).filter(k=>Z.groups[k]).map(k=>{const e=Z.groups[k],s=e.stationaryShare; return typeof (s&&s.est)==="number"?{label:fsName(k)+" ("+e.nTrips+" trips)",est:s.est*100,lo:s.ci95?s.ci95[0]*100:undefined,hi:s.ci95?s.ci95[1]*100:undefined,color:"#f59e0b"}:{label:fsName(k),color:"#f59e0b",note:"no estimate"};})}/></div>}>
     <table style={{fontSize:11,borderCollapse:"collapse"}}><thead><tr style={{color:"#64748b"}}><th style={{padding:"2px 8px",textAlign:"left"}}>group</th><th style={{padding:"2px 8px"}}>trips · days</th><th style={{padding:"2px 8px"}}>litres</th><th style={{padding:"2px 8px"}}>stationary share (95% CI)</th><th style={{padding:"2px 8px"}}>unknown</th><th style={{padding:"2px 8px",textAlign:"left"}}>support</th></tr></thead><tbody>
-      {(coh==="all"?["all"].concat(bandKeys).concat(Object.keys(Z.groups).filter(k=>k.startsWith("driveType")||k.startsWith("cohort"))):grp.map(g=>g[0])).filter(k=>Z.groups[k]).map(k=>{const e=Z.groups[k]; return <tr key={k} style={{borderTop:"1px solid #f1f5f9"}}><td style={{padding:"2px 8px"}}>{k}</td><td style={{padding:"2px 8px",textAlign:"center"}}>{e.nTrips} · {e.nDays}</td><td style={{padding:"2px 8px",textAlign:"center"}}>{e.litres}</td>
+      {(coh==="all"?["all"].concat(bandKeys).concat(Object.keys(Z.groups).filter(k=>k.startsWith("driveType")||k.startsWith("cohort"))):grp.map(g=>g[0])).filter(k=>Z.groups[k]).map(k=>{const e=Z.groups[k]; return <tr key={k} style={{borderTop:"1px solid #f1f5f9"}}><td style={{padding:"2px 8px"}}>{fsName(k)}</td><td style={{padding:"2px 8px",textAlign:"center"}}>{e.nTrips} · {e.nDays}</td><td style={{padding:"2px 8px",textAlign:"center"}}>{e.litres}</td>
         <td style={{padding:"2px 8px",textAlign:"center",fontWeight:700}}>{fsPct(e.stationaryShare?.est,2)}{e.stationaryShare?.ci95?` (${fsPct(e.stationaryShare.ci95[0],2)}–${fsPct(e.stationaryShare.ci95[1],2)})`:""}</td><td style={{padding:"2px 8px",textAlign:"center"}}>{fsPct(e.unknownShare?.est,2)}</td><td style={{padding:"2px 8px"}}>{e.support}</td></tr>;})}</tbody></table></ChartWithTable>
     {coh==="all"&&<div style={{fontSize:11,color:"#334155",marginTop:6}}>
       <div>States are temporal states of the logged fuel rate (Car Scanner ELM OBD2), not exclusive fuel-source allocations: stationary fuel is the litres logged while speed was at or below 1 km/h, on the rate series' own clock (each interval owned by its end sample, capped at 5 s). Speed is logged at {sr.OBD} km/h resolution (OBD) and {sr.VCM} km/h (VCM), so thresholds of 0.5 and 1 km/h are the same bin; {Z.strata.nObd} of {Z.nAnalysis} trips use the OBD channel.</div>
@@ -11532,7 +11547,8 @@ function FuelWarmup(){
   const popLab={all:"all contributing trips",h300:axis==="time"?"trips reaching 300 s":"trips reaching 2.5 km",h600:axis==="time"?"trips reaching 600 s":"trips reaching 5 km"};
   const sets=(c,b)=>(Z.groups[c+"|"+b]?.sets[pop]||{})[key]||[];
   const ymax=Math.max(0.001,...cohs.flatMap(([c])=>bands.flatMap(b=>sets(c,b).map(p=>p.ci95?p.ci95[1]:(p.est||0)))))*1.08;
-  const yt=[0,Math.round(ymax/2*1000)/1000,Math.round(ymax*1000)/1000];
+  const yraw=ymax/3, ymag=Math.pow(10,Math.floor(Math.log10(yraw))), ystep=[1,2,2.5,5,10].map(k=>k*ymag).find(v=>v>=yraw*0.999);
+  const yt=[]; for(let v=0;v<=ymax+1e-12;v+=ystep) yt.push(parseFloat(v.toPrecision(6)));
   const btn=(on,f,t)=><button onClick={f} style={{fontSize:11,padding:"2px 7px",marginRight:4,border:"1px solid "+(on?"#334155":"#e2e8f0"),borderRadius:6,background:on?"#e2e8f0":"#fff",cursor:"pointer"}}>{t}</button>;
   return <FxCohortGate coh={coh} chart="Warm-up fuel trajectory"><div data-fuel-warmup="1">
     <FxScopeNote coh={coh}/>
@@ -15109,10 +15125,10 @@ const socBandWords = (ceilDeltaMed == null || floorDeltaMed == null) ? "Highway 
                 <span style={{fontSize:11,color:"#64748b"}}>{r.metric}</span>
                 {note && <span style={{display:"block",fontSize:11,color:"#94a3b8",lineHeight:1.35,marginTop:1}}>{note}</span>}
               </span>
-              <span style={{flex:1,fontSize:11,color:"#ef4444",fontWeight:600,textAlign:"center"}}>{cell("urban")}</span>
-              <span style={{flex:1,fontSize:11,color:"#eab308",fontWeight:600,textAlign:"center"}}>{cell("mixed")}</span>
-              <span style={{flex:1,fontSize:11,color:"#3b82f6",fontWeight:600,textAlign:"center"}}>{cell("mixed_highway")}</span>
-              <span style={{flex:1,fontSize:11,color:"#22c55e",fontWeight:600,textAlign:"center"}}>{cell("highway")}</span>
+              <span style={{flex:1,fontSize:11,color:"#334155",fontWeight:600,textAlign:"center"}}>{cell("urban")}</span>
+              <span style={{flex:1,fontSize:11,color:"#334155",fontWeight:600,textAlign:"center"}}>{cell("mixed")}</span>
+              <span style={{flex:1,fontSize:11,color:"#334155",fontWeight:600,textAlign:"center"}}>{cell("mixed_highway")}</span>
+              <span style={{flex:1,fontSize:11,color:"#334155",fontWeight:600,textAlign:"center"}}>{cell("highway")}</span>
             </div>
             );
           })}
