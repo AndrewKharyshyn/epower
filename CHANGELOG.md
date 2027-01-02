@@ -4,6 +4,14 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1035 (2027-01-02): Tab fixes from the audit, first set
+
+**Rationale.** Presentation only: interval-chart row labels and notes wrap instead of being cut, a caption no longer covers a bar number on the 14-day fuel chart, fuel groups have readable names, speed bins under 100 km get a dashed outline and a stated display rule (Director wording review applied), comparison-table values are neutral text, and three overlapping labels are separated. No value, payload key or analysis changes. Remaining audit tab items need computation or design and stay open.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
+
+**Files.** `analyses/M1035_spec.md`, `analyses/M1035_result.json`.
+
 ## M1033 — two audited results shown: buffering by time scale, and temperature hours (2027-01-01)
 
 Owner request (2027-01-01, in chat): show both on the dashboard. Display only, spec `analyses/M1033_spec.md`, Director wording review applied; no estimator or rule changed. Battery tab: battery power against model-derived traction demand by time scale (`S.bufferTimescale`, from M1023; verdict stays not established). Thermal tab: held-reading hours of logged driving by probe-mean pack temperature, with a per-year range only (`S.temperatureHours`, from M1028). Both are rebuilt at each ingestion by the new stage `m1033_cards` (`tools/m1033_cards.py`); a refreshed value is labelled not blind-audited. `tools/m1028_temp_hours.py` now also writes the drive count with readings, the unsupported-month count and the hold; no value changed.
