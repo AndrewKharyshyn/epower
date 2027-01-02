@@ -2779,6 +2779,26 @@ def _powerfade_cadence_block(cs, emu):
     return out
 
 
+Z_TWO_SIDED_5, Z_POWER_80 = 1.95996, 0.84162
+
+
+def _powerfade_precision(lo, hi, r_med, window_mo):
+    """M1036 (analyses/M1036_spec.md): half-width of the slope interval (precision), the slope a two-sided 5 % test flags with 80 % probability, and the window each
+    hypothetical fade rate needs for that, assuming SE ~ T^-1.5."""
+    hw = (hi - lo) / 2.0
+    e80 = hw * (Z_TWO_SIDED_5 + Z_POWER_80) / Z_TWO_SIDED_5
+    ladder = []
+    for rise_pct, yrs in ((20, 15), (20, 10), (30, 10), (50, 10)):
+        tgt = rise_pct / 100.0 * r_med / (yrs * 12.0)
+        req = None if tgt <= 0 or e80 <= 0 or window_mo <= 0 else round(window_mo * (e80 / tgt) ** (1.0 / 1.5), 1)
+        ladder.append({'risePct': rise_pct, 'overYr': yrs, 'slopeMohmPerMo': round(tgt, 4), 'reqWindowMo80': req, 'reaches80Now': bool(tgt >= e80)})
+    return {'ciHalfWidthMohmPerMo': round(hw, 3),
+            'ciHalfWidthMohmPerMoMeaning': '(upper - lower) / 2 of the 95 % interval of the slope; a precision descriptor, not a power calculation',
+            'ciHalfWidthPctPerYr': round(hw * 12.0 / r_med * 100.0, 1),
+            'slope80MohmPerMo': round(e80, 3),
+            'detectionHorizon': ladder}
+
+
 def _power_fade(dm, raw_loader=None):
     """M61 (2026-07-27): pipeline-bound producer for the `powerFade` block.
 
@@ -2809,28 +2829,9 @@ def _power_fade(dm, raw_loader=None):
     r_clean = dm[keep][rcol].dropna()
     lo, hi = t['boot_ci95_mohm_per_month']
     r_med = t['R_median_mohm']
-    # Minimum detectable effect at the present window/noise: the smallest
-    # monthly slope whose estimate would clear zero, i.e. the CI half-width.
-    mde = (hi - lo) / 2.0
     dts = pd.to_datetime(dm[keep].dropna(subset=[rcol])['date'])
     window_mo = float((dts.max() - dts.min()).days) / 30.44
-    # Required-window scaling. For an OLS slope with a fixed drive-sampling
-    # density, SE(b1) = sigma / (sqrt(n) * SD(t)); n grows ~linearly with the
-    # window T and SD(t) ~linearly with T, so SE ~ T^-1.5. ASSUMPTIONS:
-    # constant logging cadence, homogeneous residual variance, genuinely
-    # linear fade. Documented, not measured -- read as an order-of-magnitude
-    # planning figure for how long monitoring must continue.
-    def _req_mo(target):
-        if target <= 0 or mde <= 0 or window_mo <= 0:
-            return None
-        return round(window_mo * (mde / target) ** (1.0 / 1.5), 1)
-    horizon = []
-    for rise_pct, yrs in ((20, 15), (20, 10), (30, 10), (50, 10)):
-        tgt = rise_pct / 100.0 * r_med / (yrs * 12.0)
-        horizon.append({'risePct': rise_pct, 'overYr': yrs,
-                        'slopeMohmPerMo': round(tgt, 4),
-                        'reqWindowMo': _req_mo(tgt),
-                        'resolvedNow': bool(tgt >= mde)})
+    precision = _powerfade_precision(lo, hi, r_med, window_mo)
     # M170: the significance clause is now derived from the actual CI, not
     # hardcoded. The pre-M170 note asserted "spans zero" unconditionally; once
     # the cadence-confounded slope crossed the boundary that text contradicted
@@ -2865,11 +2866,7 @@ def _power_fade(dm, raw_loader=None):
         'cadenceSensitivity': cs_block,
         # --- M61 detection power ---
         'windowMo': round(window_mo, 2),
-        'mdeMohmPerMo': round(mde, 3),
-        'mdeMohmPerMoMeaning': ('CI half-width of the slope (1.96 x SE), not a power calculation; slopes smaller than it are not distinguished '
-                                'from zero in this window; the key name is kept until a planned schema change (M633, self-audit W1-12 e)'),
-        'mdeRisePctPerYr': round(mde * 12.0 / r_med * 100.0, 1),
-        'detectionHorizon': horizon,
+        **precision,
         'horizonBasis': ('SE(slope) ~ T^-1.5 at constant logging cadence; '
                          'assumes homogeneous residual variance and linear '
                          'fade. Planning figure, not a measurement.'),
@@ -3335,12 +3332,12 @@ def _official_disclosure_correlation(dm, cfg, cyc, fade_modes, power_fade):
                  'closest contrast is a relative change, assuming the in-drive proxy scales with the sheet figure (unverified); see powerFade / '
                  'fadeModes.power for the estimated TREND, reported '
                  'separately below.')}
-    if power_fade and power_fade.get('mdeRisePctPerYr') is not None \
+    if power_fade and power_fade.get('ciHalfWidthPctPerYr') is not None \
             and od.get('capacityFadeConditionKm') and cyc.get('odometer'):
         km_frac = cyc['odometer'] / od['capacityFadeConditionKm']
         expected_pct_so_far = round(od['internalResistanceIncreasePct'] * km_frac, 1)
         yr_now = cyc.get('carAgeNow') or 0
-        mde_pct_so_far = round(power_fade['mdeRisePctPerYr'] * yr_now, 1)
+        mde_pct_so_far = round(power_fade['ciHalfWidthPctPerYr'] * yr_now, 1)
         resistance['trendContext'] = {
             'kmFractionOfOfficialLifePct': round(km_frac * 100, 1),
             'expectedIncreasePctSoFar': expected_pct_so_far,

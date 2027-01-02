@@ -4,6 +4,12 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1036 — monitoring window at 80 % power (2027-01-02)
+
+Audit 2026-12-31, item D8. Protocol `analyses/M1036_spec.md` before code, Director ruled recompute and rename, blind audit exact (`analyses/M1036_audit.json`), Director accepted with two wording edits.
+
+The windows needed to flag a hypothetical fade rate now use 80 % power: 41.5 / 31.7 / 24.2 / 17.2 months (before: 32.7 / 25.0 / 19.0 / 13.5, which gave about even odds); none is reached yet. The `mde*` keys of `S.powerFade` are renamed as interval half-widths. Slope and interval unchanged. Planning figure only, no article use.
+
 ## M1035 — how firm the net battery energy is (2027-01-02)
 
 Audit 2026-12-31, section 3.2. Protocol `analyses/M1035_spec.md` before the run, result `analyses/M1035_result.json`, blind audit exact (`analyses/M1035_audit.json`), Director accepted with text changes.

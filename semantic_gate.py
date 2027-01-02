@@ -862,7 +862,7 @@ def _jsn(x):
     """M827: number as the dashboard (JavaScript) prints it: a whole float has no trailing .0 (13.0 -> 13), so prose bound to a payload value is compared in that form."""
     return str(int(x)) if isinstance(x, float) and x == x and x not in (float("inf"), float("-inf")) and x == int(x) else str(x)
 
-_mde = A.get("powerFade", {}).get("mdeRisePctPerYr")
+_mde = A.get("powerFade", {}).get("ciHalfWidthPctPerYr")
 ok("A2 REQUIRED power-fade precision stated as a CI half-width with the payload value",
    any(f"95% CI half-width ±{_jsn(_mde)}%/yr" in t for t in T.values()), str(_mde))
 _cs95 = (A.get("powerFade") or {}).get("cadenceSensitivity") or {}

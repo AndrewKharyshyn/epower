@@ -1,0 +1,59 @@
+{
+ "claim": "M1036 80%-power detectable slope and monitoring windows (powerFade.slope80MohmPerMo, detectionHorizon; copy in fadeModes.power.trend)",
+ "reproduced": {
+  "n_drives": 946,
+  "n_days": 178,
+  "estimate": 1.99545,
+  "ci95": null,
+  "se": 0.71226,
+  "window_mo_vreg": 7.457,
+  "window_mo_all_canonical": 7.589,
+  "scenarios": [
+   {
+    "rise": 20,
+    "yr": 15,
+    "slope": 0.152,
+    "needMo": 41.51,
+    "reached": false
+   },
+   {
+    "rise": 20,
+    "yr": 10,
+    "slope": 0.228,
+    "needMo": 31.68,
+    "reached": false
+   },
+   {
+    "rise": 30,
+    "yr": 10,
+    "slope": 0.342,
+    "needMo": 24.18,
+    "reached": false
+   },
+   {
+    "rise": 50,
+    "yr": 10,
+    "slope": 0.57,
+    "needMo": 17.2,
+    "reached": false
+   }
+  ]
+ },
+ "agrees": true,
+ "abs_diff": 0.00045,
+ "method_concerns": [
+  "SE is taken from the width of one percentile CI (asymmetric about the slope); normal approximation",
+  "T^-1.5 scaling assumes constant drive/day rate, cadence and residual variance and a linear trend; planning figure only",
+  "SE is that of one covariate specification; the published cadenceSensitivity spans other slopes",
+  "windowMo 7.46 is the span of drives with vreg_R (2026-05-15 to 12-28); all canonical drives span 7.59",
+  "n_drives/n_days are for the window check; the fit itself (372 drives, 142 days as published) was not re-fitted"
+ ],
+ "language_concerns": [],
+ "verdict": "accept",
+ "audit_files": [
+  "audit/tmp/m1036_blind/repro.py",
+  "audit/tmp/m1036_blind/cmp.py",
+  "analyses/M1036_audit.json"
+ ],
+ "disclosure": "A first shell read of the anchored CSV was blocked by the guard hook; dates and flags were then read with the read-only Read and Grep tools."
+}
