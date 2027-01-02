@@ -29,13 +29,13 @@ const eraName = e => eraShort(e) + ' (' + B.eras[e].input.dateFrom + ' to ' + B.
     const allBins = [...new Set(eras.flatMap(e => bins(B.eras[e][dir].ladderSoc55to66)))].sort((a, b) => a - b);
     const shownCells = []; allBins.forEach(b => eras.forEach(e => { const c = B.eras[e][dir].ladderSoc55to66[b]; if (c && c.status !== 'not shown') shownCells.push([e, b, c]); }));
     const noneBins = allBins.filter(b => !eras.some(e => { const c = B.eras[e][dir].ladderSoc55to66[b]; return c && c.status !== 'not shown'; }));
-    ok(dir + ': one share row per shown (period, bin) plus one per bin shown in neither period (' + (shownCells.length + noneBins.length) + ')', share.length === shownCells.length + noneBins.length);
+    ok(dir + ': one share row per shown (period, bin), none for a bin shown in neither period (' + shownCells.length + ' rows, ' + noneBins.length + ' bins left off)', share.length === shownCells.length);   // M1039
     shownCells.forEach(([e, b, c]) => { const r = share.find(x => x.textContent.includes(eraTiny(e) + ' · ' + plu(c.nDrives, 'drive') + ' · ' + plu(c.nDays, 'day') + ' · ' + c.status) && x.textContent.includes(pc1(c.maxShare)));
       ok(dir + ' ' + e + ' ' + b + ': status readable in full (not truncated)', !!r && !/…/.test(r.textContent));
       ok(dir + ' ' + e + ' ' + b + ': exploratory rows are muted per period, supported rows are not', !!r && r.getAttribute('opacity') === (c.status === 'exploratory' ? '0.4' : '1'));
       ok(dir + ' ' + e + ' ' + b + ': marker shape codes the period (square = earlier, circle = later)', !!r && !!r.querySelector('[data-marker="' + (e === 'hp' ? 'square' : 'circle') + '"]'));
       ok(dir + ' ' + e + ' ' + b + ': share at the logged maximum, counts and status equal the payload', !!r); });
-    noneBins.forEach(b => ok(dir + ' ' + b + ': bin shown in neither period says so', share.some(x => /not observed at this support in either logging period/.test(x.textContent))));
+    ok(dir + ': no chart row for an unobserved bin, and the period note says they are left off', !share.some(x => /not observed at this support/.test(x.textContent)) && /not observed at this support in either logging period are left off the charts/.test(pn));
     const labs = [...pane.querySelectorAll('[data-bms-belowmax] [data-dot-label]')].map(x => x.textContent);
     const want = shownCells.filter(([e, b, c]) => c.belowMaxMedian != null).map(([e, b, c]) => Number(c.belowMaxMedian).toFixed(2) + ' kW');
     ok(dir + ': below-maximum median dot labels equal the payload (in kW, bin order)', JSON.stringify(labs) === JSON.stringify(want));
