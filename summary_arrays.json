@@ -107426,15 +107426,15 @@
    "configHash": "249865eaf54afba07e65f7710d5df046",
    "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
    "fullConfigHashSource": "file:summary_config.json",
-   "generatedAt": "2026-12-31T12:54:01.380847+00:00",
+   "generatedAt": "2027-01-01T22:42:59.481337+00:00",
    "pipelineVersion": 6,
    "upstreamHashes": {
     "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
    },
    "computationStatus": "computed",
    "computationStatusNote": "M852: computed by tools/allyear_mix.py, allyear_exposure.py, allyear_stage0.py from the master; rolling: rerun after every ingestion",
-   "computedAt": "2026-12-31T12:54:01.380847+00:00",
-   "includedInReleaseAt": "2026-12-31T12:54:01.380847+00:00",
+   "computedAt": "2027-01-01T22:42:59.481337+00:00",
+   "includedInReleaseAt": "2027-01-01T22:42:59.481337+00:00",
    "inputBasis": {
     "nDrives": 948,
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
@@ -116781,6 +116781,27 @@
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    }
+  },
+  "precisionBudget": {
+   "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+   "corpusHashSource": "file:drive_master.csv",
+   "configHash": "249865eaf54afba07e65f7710d5df046",
+   "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
+   "fullConfigHashSource": "file:summary_config.json",
+   "generatedAt": "2027-01-01T23:38:48.614865+00:00",
+   "pipelineVersion": 6,
+   "upstreamHashes": {
+    "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
+   },
+   "computationStatus": "computed",
+   "computationStatusNote": "M1035: computed by tools/m1035_precision.py (analyses/M1035_spec.md)",
+   "computedAt": "2027-01-01T23:38:48.614865+00:00",
+   "includedInReleaseAt": "2027-01-01T23:38:48.614865+00:00",
+   "inputBasis": {
+    "nDrives": 948,
+    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
+   }
   }
  },
  "allYearModel": {
@@ -116819,22 +116840,22 @@
       "12": "cold"
      },
      "mixExactPct": {
-      "city": 43.297,
-      "mixed": 7.278,
-      "highway": 49.425
+      "city": 46.419,
+      "mixed": 7.468,
+      "highway": 46.113
      },
      "mixRoundedPct": {
-      "city": 43,
-      "mixed": 7,
-      "highway": 50
+      "city": 46,
+      "mixed": 8,
+      "highway": 46
      },
      "annual": {
-      "km": 20260.28055453149,
-      "kWh": 3745.138461455822,
-      "fce": 891.7017781223003,
-      "driveH": 517.611743077957
+      "km": 18809.651916965355,
+      "kWh": 3589.460868277255,
+      "fce": 854.6359282725356,
+      "driveH": 498.32904696170186
      },
-     "stressMid": 1.3595974273336946
+     "stressMid": 1.3469842760425772
     },
     "V2": {
      "description": "thresholds cold <= 7 C / warm >= 18 C",
@@ -116868,27 +116889,27 @@
       "12": "cold"
      },
      "mixExactPct": {
-      "city": 46.492,
-      "mixed": 7.598,
-      "highway": 45.91
+      "city": 49.613,
+      "mixed": 7.788,
+      "highway": 42.599
      },
      "mixRoundedPct": {
-      "city": 46,
+      "city": 50,
       "mixed": 8,
-      "highway": 46
+      "highway": 42
      },
      "annual": {
-      "km": 18987.799015104967,
-      "kWh": 3603.003703472057,
-      "fce": 857.8606473924901,
-      "driveH": 506.60259451662694
+      "km": 17537.17037753883,
+      "kWh": 3447.3261102934903,
+      "fce": 820.7947975427254,
+      "driveH": 487.3198984003717
      },
-     "stressMid": 1.3293063634142204,
+     "stressMid": 1.3152192561216411,
      "moves": {
       "mixClassesMoved": [],
       "annualMoved": [],
       "stressMoved": false,
-      "stressMidDifference": -0.0303,
+      "stressMidDifference": -0.0318,
       "methodDisagreement": false,
       "anyMove": false,
       "escalate": false,
@@ -116927,22 +116948,22 @@
       "12": "cold"
      },
      "mixExactPct": {
-      "city": 43.297,
-      "mixed": 7.278,
-      "highway": 49.425
+      "city": 46.419,
+      "mixed": 7.468,
+      "highway": 46.113
      },
      "mixRoundedPct": {
-      "city": 43,
-      "mixed": 7,
-      "highway": 50
+      "city": 46,
+      "mixed": 8,
+      "highway": 46
      },
      "annual": {
-      "km": 20260.28055453149,
-      "kWh": 3745.138461455822,
-      "fce": 891.7017781223003,
-      "driveH": 517.611743077957
+      "km": 18809.651916965355,
+      "kWh": 3589.460868277255,
+      "fce": 854.6359282725356,
+      "driveH": 498.32904696170186
      },
-     "stressMid": 1.3595974273336946,
+     "stressMid": 1.3469842760425772,
      "boundaryAmbiguousMonths": [
       9
      ],
@@ -116990,33 +117011,33 @@
       "12": "cold"
      },
      "mixExactPct": {
-      "city": 43.297,
-      "mixed": 7.278,
-      "highway": 49.425
+      "city": 46.419,
+      "mixed": 7.468,
+      "highway": 46.113
      },
      "mixRoundedPct": {
-      "city": 43,
-      "mixed": 7,
-      "highway": 50
+      "city": 46,
+      "mixed": 8,
+      "highway": 46
      },
      "annual": {
-      "km": 20260.28055453149,
-      "kWh": 3885.659896957878,
-      "fce": 1069.1306176753424,
-      "driveH": 517.611743077957
+      "km": 18809.651916965355,
+      "kWh": 3723.843851462908,
+      "fce": 1024.6390796828484,
+      "driveH": 498.32904696170186
      },
-     "stressMid": 1.3595974273336946,
-     "fceRatioRatedOverLegacy": 1.2034158009906,
+     "stressMid": 1.3469842760425772,
+     "fceRatioRatedOverLegacy": 1.2035889007303804,
      "ahThroughputCoverage": {
-      "drivesWithRatedValue": 932,
-      "eligibleDrives": 943
+      "drivesWithRatedValue": 926,
+      "eligibleDrives": 937
      },
      "moves": {
       "mixClassesMoved": [],
       "annualMoved": [
        {
         "quantity": "fce",
-        "relativeDifference": 0.199
+        "relativeDifference": 0.1989
        }
       ],
       "stressMoved": false,
@@ -117059,27 +117080,27 @@
       "12": "cold"
      },
      "mixExactPct": {
-      "city": 46.492,
-      "mixed": 7.598,
-      "highway": 45.91
+      "city": 49.613,
+      "mixed": 7.788,
+      "highway": 42.599
      },
      "mixRoundedPct": {
-      "city": 46,
+      "city": 50,
       "mixed": 8,
-      "highway": 46
+      "highway": 42
      },
      "annual": {
-      "km": 18987.799015104967,
-      "kWh": 3603.003703472057,
-      "fce": 857.8606473924901,
-      "driveH": 506.60259451662694
+      "km": 17537.17037753883,
+      "kWh": 3447.3261102934903,
+      "fce": 820.7947975427254,
+      "driveH": 487.3198984003717
      },
-     "stressMid": 1.3293063634142204,
+     "stressMid": 1.3152192561216411,
      "moves": {
       "mixClassesMoved": [],
       "annualMoved": [],
       "stressMoved": false,
-      "stressMidDifference": -0.0303,
+      "stressMidDifference": -0.0318,
       "methodDisagreement": false,
       "anyMove": false,
       "escalate": false,
@@ -117118,22 +117139,22 @@
       "12": "cold"
      },
      "mixExactPct": {
-      "city": 43.297,
-      "mixed": 7.278,
-      "highway": 49.425
+      "city": 46.419,
+      "mixed": 7.468,
+      "highway": 46.113
      },
      "mixRoundedPct": {
-      "city": 43,
-      "mixed": 7,
-      "highway": 50
+      "city": 46,
+      "mixed": 8,
+      "highway": 46
      },
      "annual": {
-      "km": 20260.28055453149,
-      "kWh": 3745.138461455822,
-      "fce": 891.7017781223003,
-      "driveH": 517.611743077957
+      "km": 18809.651916965355,
+      "kWh": 3589.460868277255,
+      "fce": 854.6359282725356,
+      "driveH": 498.32904696170186
      },
-     "stressMid": 1.3595974273336946,
+     "stressMid": 1.3469842760425772,
      "moves": {
       "mixClassesMoved": [],
       "annualMoved": [],
@@ -117177,22 +117198,22 @@
       "12": "cold"
      },
      "mixExactPct": {
-      "city": 43.297,
-      "mixed": 7.278,
-      "highway": 49.425
+      "city": 46.419,
+      "mixed": 7.468,
+      "highway": 46.113
      },
      "mixRoundedPct": {
-      "city": 43,
-      "mixed": 7,
-      "highway": 50
+      "city": 46,
+      "mixed": 8,
+      "highway": 46
      },
      "annual": {
-      "km": 20260.28055453149,
-      "kWh": 3745.138461455822,
-      "fce": 927.2616715967856,
-      "driveH": 517.611743077957
+      "km": 18809.651916965355,
+      "kWh": 3589.460868277255,
+      "fce": 890.1503088525736,
+      "driveH": 498.32904696170186
      },
-     "stressMid": 1.3595974273336946,
+     "stressMid": 1.3469842760425772,
      "note": "Rainflow-EFC from the master column rf_efc; a different EFC quantity, shown separately from FCE",
      "moves": {
       "mixClassesMoved": [],
@@ -117237,22 +117258,22 @@
       "12": "cold"
      },
      "mixExactPct": {
-      "city": 43.297,
-      "mixed": 7.278,
-      "highway": 49.425
+      "city": 46.419,
+      "mixed": 7.468,
+      "highway": 46.113
      },
      "mixRoundedPct": {
-      "city": 43,
-      "mixed": 7,
-      "highway": 50
+      "city": 46,
+      "mixed": 8,
+      "highway": 46
      },
      "annual": {
-      "km": 20260.28055453149,
-      "kWh": 3745.138461455822,
-      "fce": 891.7017781223003,
-      "driveH": 517.611743077957
+      "km": 18809.651916965355,
+      "kWh": 3589.460868277255,
+      "fce": 854.6359282725356,
+      "driveH": 498.32904696170186
      },
-     "stressMid": 1.3595974273336946,
+     "stressMid": 1.3469842760425772,
      "moves": {
       "mixClassesMoved": [],
       "annualMoved": [],
@@ -117280,7 +117301,7 @@
    "provenance": {
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "specSha256": "9865c6b653169b3e3202c19f02e10882d2b76d5b5f471a2403fcd066404eb64c",
-    "parentSpecSha256": "e524abd394c74cb89f89bda824b8df7dba71e3ea1dca47c6da7d7ecd8eaf2240",
+    "parentSpecSha256": "00276850b6b27db19068e08597a6bb14a147bbca1b7daef7f6626f5fa0dca0b8",
     "ahThroughputSha256": "8a601f91c3e4293eb847796291754da8919b3e102e34a0e07773b0b27ec2a50b"
    }
   },
@@ -117316,17 +117337,17 @@
   },
   "legacyComparison": {
    "legacyAnnualKm": 20980,
-   "newAnnualKmPoint": 20260.28055453149,
+   "newAnnualKmPoint": 18809.651916965355,
    "newAnnualKmBracket": [
-    16726.597761904763,
-    26681.875138248848
+    16130.975407407408,
+    26086.252783751494
    ],
    "legacyRateGtcPerYear": {
-    "lo": 1938,
-    "mid": 1996,
-    "hi": 2083
+    "lo": 2273,
+    "mid": 2340,
+    "hi": 2442
    },
-   "newGtcPerYearFromFce": 1783.4035562446006,
+   "newGtcPerYearFromFce": 2049.278159365697,
    "note": "comparison only; the legacy rate rests on assumed mixes and a different capacity reference; not tuned to agree; shown in the payload and the audit record, not on the dashboard",
    "newCentralOutsideLegacyBand": true,
    "escalate": true
@@ -117423,6 +117444,44 @@
     "season": "cold",
     "fragileSeason": false
    }
+  },
+  "window": {
+   "startKyiv": "2026-05-10T12:25:56+03:00",
+   "endKyiv": "2026-12-27T11:34:39+02:00",
+   "rule": "common cut-off: drives starting inside the cloud export span"
+  },
+  "tail": {
+   "drives": 6,
+   "days": 2,
+   "km": 573.3,
+   "kmByClass": {
+    "city": 26.0,
+    "mixed": 0.0,
+    "highway": 547.3
+   },
+   "lastDate": "2026-12-28",
+   "holdsASupportedMonth": false
+  },
+  "crossingDrives": {
+   "n": 1,
+   "km": 165.4
+  },
+  "cutoffSensitivities": {
+   "crossingDriveExcluded": {
+    "allYearExactPct": {
+     "city": 48.362,
+     "mixed": 7.574,
+     "highway": 44.065
+    }
+   },
+   "noCutoff": {
+    "allYearExactPct": {
+     "city": 43.297,
+     "mixed": 7.278,
+     "highway": 49.425
+    }
+   },
+   "dayWeightedPerYearMix": null
   },
   "a1": {
    "monthlyMeanC": [
@@ -117559,10 +117618,10 @@
     "supported": true
    },
    "12": {
-    "drives": 155,
-    "days": 27,
-    "km": 1526.9,
-    "effectiveDays": 5.36,
+    "drives": 149,
+    "days": 26,
+    "km": 953.6,
+    "effectiveDays": 7.45,
     "years": [
      2026
     ],
@@ -117705,23 +117764,23 @@
     },
     "12": {
      "mixPct": {
-      "city": 29.458,
-      "mixed": 1.513,
-      "highway": 69.029
+      "city": 44.442,
+      "mixed": 2.422,
+      "highway": 53.135
      },
      "season": "cold",
      "ci95": {
       "city": [
-       14.133,
-       77.387
+       24.089,
+       100.0
       ],
       "mixed": [
        0.0,
-       5.6
+       6.557
       ],
       "highway": [
-       19.074,
-       85.335
+       0.0,
+       74.566
       ]
      }
     }
@@ -117729,14 +117788,14 @@
    "seasons": {
     "cold": {
      "exactPct": {
-      "city": 53.657,
-      "mixed": 3.601,
-      "highway": 42.741
+      "city": 61.149,
+      "mixed": 4.056,
+      "highway": 34.795
      },
      "roundedPct": {
-      "city": 54,
-      "mixed": 3,
-      "highway": 43
+      "city": 61,
+      "mixed": 4,
+      "highway": 35
      },
      "months": [
       11,
@@ -117744,16 +117803,16 @@
      ],
      "ci95": {
       "city": [
-       38.716,
-       83.592
+       44.673,
+       88.517
       ],
       "mixed": [
        0.0,
-       6.746
+       7.434
       ],
       "highway": [
-       13.9,
-       56.706
+       8.475,
+       50.34
       ]
      }
     },
@@ -117821,27 +117880,27 @@
    },
    "allYear": {
     "exactPct": {
-     "city": 43.297,
-     "mixed": 7.278,
-     "highway": 49.425
+     "city": 46.419,
+     "mixed": 7.468,
+     "highway": 46.113
     },
     "roundedPct": {
-     "city": 43,
-     "mixed": 7,
-     "highway": 50
+     "city": 46,
+     "mixed": 8,
+     "highway": 46
     },
     "ci95": {
      "city": [
-      36.294,
-      58.597
+      38.728,
+      61.617
      ],
      "mixed": [
-      4.699,
-      9.851
+      4.803,
+      10.092
      ],
      "highway": [
-      34.44,
-      56.101
+      31.445,
+      53.208
      ]
     },
     "monthsObserved": 7,
@@ -117850,14 +117909,14 @@
     "headlineRangeOnly": true,
     "bracketPct": {
      "lo": {
-      "city": 27.404,
-      "mixed": 5.202,
-      "highway": 34.637
+      "city": 28.652,
+      "mixed": 5.657,
+      "highway": 33.312
      },
      "hi": {
-      "city": 56.513,
-      "mixed": 9.991,
-      "highway": 66.653
+      "city": 57.762,
+      "mixed": 10.067,
+      "highway": 65.329
      }
     },
     "pointInsideBracket": {
@@ -117869,48 +117928,48 @@
    },
    "sensitivityS1_realKmWeights": {
     "exactPct": {
-     "city": 33.514,
-     "mixed": 7.839,
-     "highway": 58.647
+     "city": 34.792,
+     "mixed": 7.847,
+     "highway": 57.361
     },
     "roundedPct": {
-     "city": 33,
+     "city": 35,
      "mixed": 8,
-     "highway": 59
+     "highway": 57
     },
     "differenceToHeadlinePp": {
-     "city": -9.783,
-     "mixed": 0.561,
-     "highway": 9.222
+     "city": -11.627,
+     "mixed": 0.379,
+     "highway": 11.247
     },
     "weights": "logged OBD km + speed-supported cloud movement outside the logs (registered monthly cloud result)",
     "methodDisagreement": true,
     "decomposition": {
      "headlineEqualMonthCalendarWeights": {
-      "city": 43.297,
-      "mixed": 7.278,
-      "highway": 49.425
+      "city": 46.419,
+      "mixed": 7.468,
+      "highway": 46.113
      },
      "S1a_kmWithinSeasonCalendarBetween": {
-      "city": 40.034,
-      "mixed": 6.834,
-      "highway": 53.132
+      "city": 42.6,
+      "mixed": 6.972,
+      "highway": 50.428
      },
      "S1b_kmPooledAllSupportedMonths": {
-      "city": 33.514,
-      "mixed": 7.839,
-      "highway": 58.647
+      "city": 34.792,
+      "mixed": 7.847,
+      "highway": 57.361
      },
      "unloggedKmBoundOnS1b": {
       "allCity": {
-       "city": 40.933,
-       "mixed": 6.83,
-       "highway": 52.237
+       "city": 42.076,
+       "mixed": 6.841,
+       "highway": 51.083
       },
       "allHighway": {
-       "city": 29.203,
-       "mixed": 6.83,
-       "highway": 63.967
+       "city": 30.37,
+       "mixed": 6.841,
+       "highway": 62.789
       }
      },
      "unloggedShareOfRealKmByMonth": {
@@ -117927,7 +117986,7 @@
    }
   },
   "kmWeights": {
-   "classShareCutoff": "2026-12-28",
+   "classShareCutoff": "2026-12-27",
    "kmWeightCutoff": "2026-12-27",
    "kmSource": "analyses/M985_cloud_monthly/M776_cloud_monthly.json",
    "kmSourceSha256": "7d8bf667f8056e211640c5b673376e4ba64f1d50fe7d4f0691ffe7e0c764cc3f",
@@ -117936,98 +117995,98 @@
   "exposure": {
    "annual": {
     "km": {
-     "point": 20260.28055453149,
+     "point": 18809.651916965355,
      "ci95": [
-      15344.65199767665,
-      25781.811730049925
+      14588.983335349465,
+      23619.674482153525
      ],
      "bracket": [
-      16726.597761904763,
-      26681.875138248848
+      16130.975407407408,
+      26086.252783751494
      ],
      "pointInsideBracket": true
     },
     "kWh": {
-     "point": 3745.138461455822,
+     "point": 3589.460868277255,
      "ci95": [
-      3101.3293048045903,
-      4441.357305530046
+      2991.9092717078042,
+      4238.284646658328
      ],
      "bracket": [
-      3394.9432204142604,
-      4656.9004233286705
+      3331.022619241603,
+      4592.979822156014
      ],
      "pointInsideBracket": true
     },
     "fce": {
-     "point": 891.7017781223003,
+     "point": 854.6359282725356,
      "ci95": [
-      738.415469899904,
-      1057.4691961266267
+      712.3605764139779,
+      1009.1169134438205
      ],
      "bracket": [
-      808.3251478393518,
-      1108.7874461500573
+      793.1060571725609,
+      1093.5683554832667
      ],
      "pointInsideBracket": true
     },
     "driveH": {
-     "point": 517.611743077957,
+     "point": 498.32904696170186,
      "ci95": [
-      441.34614514763604,
-      599.967362687772
+      429.01160107549697,
+      572.9523587233465
      ],
      "bracket": [
-      476.1229449074074,
-      579.845837141577
+      468.2055465020576,
+      571.9284387362272
      ],
      "pointInsideBracket": true
     },
     "h_lt10": {
-     "point": 52.641910487071165,
+     "point": 53.77474615359086,
      "ci95": [
-      41.72208001760112,
-      64.46223081597222
+      42.85237058131721,
+      65.10169900492001
      ],
      "bracket": [
-      21.38447123015873,
-      82.55759722222223
+      21.849609053497943,
+      85.28840637860083
      ],
      "pointInsideBracket": true
     },
     "h_10to25": {
-     "point": 163.68004473032937,
+     "point": 163.9929358605469,
      "ci95": [
-      140.237135755595,
-      189.02776175203212
+      140.5380615051482,
+      190.4203704435484
      ],
      "bracket": [
-      93.08488882488479,
-      209.1363808201058
+      93.21336067967609,
+      209.2648526748971
      ],
      "pointInsideBracket": true
     },
     "h_25to35": {
-     "point": 165.53457155871308,
+     "point": 159.11387579151733,
      "ci95": [
-      125.35720437142642,
-      209.26609820732526
+      121.04425666305752,
+      202.3728188764436
      ],
      "bracket": [
-      127.92387791005291,
-      227.81686802355352
+      125.28756574074075,
+      225.18055585424133
      ],
      "pointInsideBracket": true
     },
     "h_ge35": {
-     "point": 132.21794815668204,
+     "point": 117.91022101088545,
      "ci95": [
-      83.06058968149961,
-      188.68392681579624
+      76.07113044070671,
+      166.57655562607857
      ],
      "bracket": [
-      98.652451984127,
-      261.8956699948797
+      92.77775606995887,
+      256.0209740807116
      ],
      "pointInsideBracket": true
     }
@@ -118040,24 +118099,24 @@
    },
    "stressIndex": {
     "lo": {
-     "point": 1.1797987136668475,
+     "point": 1.1734921380212886,
      "ci95": [
-      1.146925236219918,
-      1.2128761032555364
+      1.1423863024326872,
+      1.2053993755755739
      ]
     },
     "mid": {
-     "point": 1.3595974273336946,
+     "point": 1.3469842760425772,
      "ci95": [
-      1.293850472439836,
-      1.4257522065110733
+      1.284772604865374,
+      1.4107987511511473
      ]
     },
     "hi": {
-     "point": 1.5393961410005421,
+     "point": 1.5204764140638658,
      "ci95": [
-      1.4407757086597546,
-      1.6386283097666097
+      1.427158907298061,
+      1.6161981267267211
      ]
     },
     "note": "generic-weight stress index (not fitted to this pack); 1.00 = all drive time at weight 1; no years, no parked hours, no Arrhenius term"
@@ -118124,18 +118183,18 @@
      "h_ge35": 0.019463888888888888
     },
     "12": {
-     "km": 54.53214285714285,
-     "kWh": 9.758824941300661,
-     "fce": 2.3235376643818113,
-     "driveH": 1.5267569444444449,
-     "h_lt10": 0.4051200396825397,
-     "h_10to25": 0.554422619047619,
-     "h_25to35": 0.34282936507936507,
-     "h_ge35": 0.22438492063492063
+     "km": 35.318518518518516,
+     "kWh": 7.696870064763351,
+     "fce": 1.8325992557756559,
+     "driveH": 1.271356995884774,
+     "h_lt10": 0.42012448559670784,
+     "h_10to25": 0.5585668724279835,
+     "h_25to35": 0.25778703703703704,
+     "h_ge35": 0.03487860082304527
     }
    },
    "sensitivityS2_kmInclCloudOutside": {
-    "annualKm": 23061.45207142857,
+    "annualKm": 21620.979981481483,
     "note": "adds cloud movement outside the OBD logs (registered monthly cloud result); energy, FCE and hours of that movement are not estimated"
    },
    "profileNote": "Profile of the supported months (June, July, August, September, October, November and December 2026); of the cold season, January, February and March are not observed or below the support floor, so the stress index and the hours below 10 C are shown as ranges, never as headline points",
@@ -118144,7 +118203,7 @@
   },
   "stage0": {
    "provenance": {
-    "specSha256": "e524abd394c74cb89f89bda824b8df7dba71e3ea1dca47c6da7d7ecd8eaf2240",
+    "specSha256": "00276850b6b27db19068e08597a6bb14a147bbca1b7daef7f6626f5fa0dca0b8",
     "supportedMonths": [
      6,
      7,
@@ -118163,13 +118222,13 @@
    ],
    "outcomes": {
     "Y1a": {
-     "n": 211,
+     "n": 210,
      "core": "C(season)",
      "metric": "Brier skill",
-     "outerSkillOfNestedProcedure": -0.0006445189277126477,
+     "outerSkillOfNestedProcedure": 0.04498939000858834,
      "outerSkillCI95": [
-      -0.09074964092935864,
-      0.08098619179449013
+      -0.058989903063307064,
+      0.12951194459388968
      ],
      "inclusionFrequencyOutOf5": {
       "weekend": 0,
@@ -118183,14 +118242,10 @@
       "coldStartShare": 0,
       "shortTripShare": 0,
       "tyreKpa": 0,
-      "fastShare": 4
+      "fastShare": 2
      },
-     "finalSet": [
-      "fastShare"
-     ],
-     "composableInFinalSet": {
-      "fastShare": false
-     },
+     "finalSet": [],
+     "composableInFinalSet": {},
      "candidatesNotTestedForOutcome": [
       "ambient",
       "meanSpeed",
@@ -118205,40 +118260,40 @@
      "nOuterFitFailures": 0,
      "candidates": {
       "weekend": {
-       "gain": 0.005711440770424366,
-       "p": 0.3185,
+       "gain": 0.010154115783120123,
+       "p": 0.13825,
        "holm": false,
        "block": "own",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "month": {
-       "gain": -0.140384296523285,
-       "p": 0.9955,
+       "gain": 0.035635711431031024,
+       "p": 0.1835,
        "holm": false,
        "block": "season",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "fastShare": {
-       "gain": 0.09115797904598046,
-       "p": 0.00675,
-       "holm": true,
+       "gain": 0.04490153349198936,
+       "p": 0.033,
+       "holm": false,
        "block": "era",
-       "gainOverSelected": 0.09115797904598046,
+       "gainOverSelected": 0.04490153349198936,
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       }
      }
     },
     "Y1b": {
-     "n": 168,
+     "n": 167,
      "core": "C(thermal)",
      "metric": "MAE skill",
-     "outerSkillOfNestedProcedure": -0.2259270482226764,
+     "outerSkillOfNestedProcedure": -0.2295255644495455,
      "outerSkillCI95": [
-      -0.4152184948289097,
-      -0.0999113824891005
+      -0.44055726785056676,
+      -0.09463443292110199
      ],
      "inclusionFrequencyOutOf5": {
       "weekend": 0,
@@ -118249,7 +118304,7 @@
       "tripsPerDay": 0,
       "socStart": 0,
       "soakGapH": 0,
-      "coldStartShare": 0,
+      "coldStartShare": 1,
       "shortTripShare": 0,
       "tyreKpa": 0,
       "fastShare": 0
@@ -118267,61 +118322,64 @@
      "nOuterFitFailures": 0,
      "candidates": {
       "weekend": {
-       "gain": 0.04911200881012707,
-       "p": 0.11525,
+       "gain": 0.048085912923479524,
+       "p": 0.111,
        "holm": false,
        "block": "own",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "month": {
-       "reason": "fitFailure",
-       "status": "rejected",
-       "nFailedRows": 45
+       "gain": 0.12960502785525685,
+       "p": 0.002,
+       "holm": true,
+       "block": "season",
+       "coverage": 1.0,
+       "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "ambient": {
-       "gain": -0.02670251934496571,
-       "p": 0.71475,
+       "gain": -0.01278510820963085,
+       "p": 0.60975,
        "holm": false,
        "block": "season",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "soakGapH": {
-       "gain": 0.0007990758484035046,
-       "p": 0.4545,
+       "gain": -0.0014081230914033422,
+       "p": 0.53275,
        "holm": false,
        "block": "soak",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "coldStartShare": {
-       "gain": 0.038499216309853194,
-       "p": 0.0485,
+       "gain": 0.010148084215276446,
+       "p": 0.2735,
        "holm": false,
        "block": "soak",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "fastShare": {
-       "gain": 0.017030229786865712,
-       "p": 0.18525,
+       "gain": 0.013029927175975486,
+       "p": 0.239,
        "holm": false,
        "block": "era",
-       "gainOverSelected": 0.017030229786865712,
+       "gainOverSelected": -0.006253837856595894,
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       }
      }
     },
     "Y2": {
-     "n": 168,
+     "n": 167,
      "core": "C(thermal) * hwShare",
      "metric": "MAE skill",
-     "outerSkillOfNestedProcedure": 0.5877471474095515,
+     "outerSkillOfNestedProcedure": 0.6021294341955135,
      "outerSkillCI95": [
-      0.5145216501499825,
-      0.6523530414265577
+      0.5283290442709896,
+      0.6651888152734753
      ],
      "inclusionFrequencyOutOf5": {
       "weekend": 0,
@@ -118349,28 +118407,31 @@
      "nOuterFitFailures": 0,
      "candidates": {
       "weekend": {
-       "gain": -0.004995482752612325,
-       "p": 0.791,
+       "gain": -0.009090613067588927,
+       "p": 0.94575,
        "holm": false,
        "block": "own",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "month": {
-       "reason": "fitFailure",
-       "status": "rejected",
-       "nFailedRows": 45
+       "gain": 0.031006556608542662,
+       "p": 0.094,
+       "holm": false,
+       "block": "season",
+       "coverage": 1.0,
+       "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "ambient": {
-       "gain": -0.011434016807004213,
-       "p": 0.938,
+       "gain": -0.005196894506651647,
+       "p": 0.77575,
        "holm": false,
        "block": "season",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "meanSpeed": {
-       "gain": 0.3601541404713008,
+       "gain": 0.35806252175418124,
        "p": 0.0,
        "holm": true,
        "block": "route",
@@ -118378,47 +118439,47 @@
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "stationaryPct": {
-       "gain": 0.11875168966720799,
-       "p": 0.0005,
+       "gain": 0.09957283070294473,
+       "p": 0.002,
        "holm": true,
        "block": "route",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "tripsPerDay": {
-       "gain": -0.007231491893338895,
-       "p": 0.94825,
+       "gain": -0.0033096853453604223,
+       "p": 0.8485,
        "holm": false,
        "block": "route",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "socStart": {
-       "gain": -0.02170772464930769,
-       "p": 0.9855,
+       "gain": -0.01973730801820162,
+       "p": 0.9775,
        "holm": false,
        "block": "own",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "soakGapH": {
-       "gain": -0.00562473925647804,
-       "p": 0.8715,
+       "gain": -0.0010224268331693444,
+       "p": 0.6035,
        "holm": false,
        "block": "soak",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "coldStartShare": {
-       "gain": -0.009533512494332973,
-       "p": 0.86975,
+       "gain": -0.0081534916212422,
+       "p": 0.9005,
        "holm": false,
        "block": "soak",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "shortTripShare": {
-       "gain": 0.16484033790918495,
+       "gain": 0.15722051117226987,
        "p": 0.0,
        "holm": true,
        "block": "soak",
@@ -118428,28 +118489,28 @@
       "tyreKpa": {
        "reason": "coverage",
        "status": "rejected",
-       "coverage": 0.6726,
+       "coverage": 0.6766,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "fastShare": {
-       "gain": -0.03886675976412179,
-       "p": 1.0,
+       "gain": -0.007812183976467197,
+       "p": 0.74475,
        "holm": false,
        "block": "era",
-       "gainOverSelected": -0.004278504144480996,
+       "gainOverSelected": -0.020138148846986642,
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       }
      }
     },
     "Y3": {
-     "n": 168,
+     "n": 167,
      "core": "C(thermal) * hwShare",
      "metric": "MAE skill",
-     "outerSkillOfNestedProcedure": 0.5877410847924975,
+     "outerSkillOfNestedProcedure": 0.6021157870195065,
      "outerSkillCI95": [
-      0.5145397846781775,
-      0.6523367609541874
+      0.528318015645674,
+      0.6651837454534612
      ],
      "inclusionFrequencyOutOf5": {
       "weekend": 0,
@@ -118477,28 +118538,31 @@
      "nOuterFitFailures": 0,
      "candidates": {
       "weekend": {
-       "gain": -0.0049948254581681775,
-       "p": 0.791,
+       "gain": -0.009091180807194765,
+       "p": 0.94575,
        "holm": false,
        "block": "own",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "month": {
-       "reason": "fitFailure",
-       "status": "rejected",
-       "nFailedRows": 45
+       "gain": 0.03101033580165493,
+       "p": 0.094,
+       "holm": false,
+       "block": "season",
+       "coverage": 1.0,
+       "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "ambient": {
-       "gain": -0.01144819852060422,
-       "p": 0.938,
+       "gain": -0.005213763899467563,
+       "p": 0.77575,
        "holm": false,
        "block": "season",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "meanSpeed": {
-       "gain": 0.36012081019109815,
+       "gain": 0.35804985970253944,
        "p": 0.0,
        "holm": true,
        "block": "route",
@@ -118506,47 +118570,47 @@
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "stationaryPct": {
-       "gain": 0.11872046229721905,
-       "p": 0.0005,
+       "gain": 0.0995546899535548,
+       "p": 0.002,
        "holm": true,
        "block": "route",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "tripsPerDay": {
-       "gain": -0.007234591657662447,
-       "p": 0.94825,
+       "gain": -0.003310340266177084,
+       "p": 0.848,
        "holm": false,
        "block": "route",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "socStart": {
-       "gain": -0.02170644855411599,
-       "p": 0.9855,
+       "gain": -0.019734125341128755,
+       "p": 0.9775,
        "holm": false,
        "block": "own",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "soakGapH": {
-       "gain": -0.005627548946150549,
-       "p": 0.8715,
+       "gain": -0.0010212055784169039,
+       "p": 0.6035,
        "holm": false,
        "block": "soak",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "coldStartShare": {
-       "gain": -0.009536146757584674,
-       "p": 0.86975,
+       "gain": -0.00815382031219798,
+       "p": 0.9005,
        "holm": false,
        "block": "soak",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "shortTripShare": {
-       "gain": 0.16482834752849518,
+       "gain": 0.15720963338731064,
        "p": 0.0,
        "holm": true,
        "block": "soak",
@@ -118556,31 +118620,31 @@
       "tyreKpa": {
        "reason": "coverage",
        "status": "rejected",
-       "coverage": 0.6726,
+       "coverage": 0.6766,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "fastShare": {
-       "gain": -0.03887197589333143,
-       "p": 1.0,
+       "gain": -0.007818305513344219,
+       "p": 0.74475,
        "holm": false,
        "block": "era",
-       "gainOverSelected": -0.004274033843067765,
+       "gainOverSelected": -0.02013571525042729,
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       }
      }
     },
     "Y4": {
-     "n": 168,
+     "n": 167,
      "core": "C(thermal)",
      "metric": "MAE skill",
-     "outerSkillOfNestedProcedure": -0.02461089910265611,
+     "outerSkillOfNestedProcedure": -0.048105119154469744,
      "outerSkillCI95": [
-      -0.1245929195439992,
-      0.05884940787378563
+      -0.15043196205427936,
+      0.031580298092540496
      ],
      "inclusionFrequencyOutOf5": {
-      "weekend": 1,
+      "weekend": 0,
       "month": 0,
       "ambient": 0,
       "meanSpeed": 0,
@@ -118610,7 +118674,7 @@
      "nOuterFitFailures": 0,
      "candidates": {
       "weekend": {
-       "gain": 0.05642955269593951,
+       "gain": 0.05471085856928588,
        "p": 0.0415,
        "holm": false,
        "block": "own",
@@ -118618,40 +118682,43 @@
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "month": {
-       "reason": "fitFailure",
-       "status": "rejected",
-       "nFailedRows": 45
+       "gain": 0.0226781376789279,
+       "p": 0.24175,
+       "holm": false,
+       "block": "season",
+       "coverage": 1.0,
+       "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "ambient": {
-       "gain": 0.0003512609755395307,
-       "p": 0.487,
+       "gain": 0.01723322238136337,
+       "p": 0.207,
        "holm": false,
        "block": "season",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "soakGapH": {
-       "gain": 0.0036940040055968835,
-       "p": 0.38125,
+       "gain": -0.005189592497998838,
+       "p": 0.61525,
        "holm": false,
        "block": "soak",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "coldStartShare": {
-       "gain": 0.08549557950912896,
-       "p": 0.0015,
+       "gain": 0.07289138861141162,
+       "p": 0.00375,
        "holm": true,
        "block": "soak",
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       },
       "fastShare": {
-       "gain": -0.005178554321743245,
-       "p": 0.6445,
+       "gain": 0.004641649169980905,
+       "p": 0.35475,
        "holm": false,
        "block": "era",
-       "gainOverSelected": -0.01431790595970616,
+       "gainOverSelected": 0.007458712766350427,
        "coverage": 1.0,
        "coverageUnit": "rows of the outcome frame with a value / rows of the frame (days)"
       }
@@ -118682,13 +118749,13 @@
   "provenance": {
    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
    "window": [
-    "2026-05-12",
-    "2026-12-28"
+    "2026-05-10",
+    "2026-12-27"
    ],
    "years": [
     2026
    ],
-   "specSha256": "e524abd394c74cb89f89bda824b8df7dba71e3ea1dca47c6da7d7ecd8eaf2240",
+   "specSha256": "00276850b6b27db19068e08597a6bb14a147bbca1b7daef7f6626f5fa0dca0b8",
    "a1SeriesSha256": "9a86e9a5cec79b37cd51d2d6a8184c45d01ef2a63d07cb09167eca0e4c561077",
    "cloudSnapshotSha256": "7d8bf667f8056e211640c5b673376e4ba64f1d50fe7d4f0691ffe7e0c764cc3f"
   }
@@ -806056,5 +806123,21 @@
   "holdS": 60,
   "shortHoldUnknownH": 23.81,
   "audited": true
+ },
+ "precisionBudget": {
+  "nDrives": 934,
+  "netKwh": -75.072,
+  "offsetA": 0.2,
+  "offsetShiftKwh": 22.064,
+  "channel": {
+   "nDrives": 930,
+   "withoutHighChannel": 4,
+   "netMainKwh": -75.035,
+   "netHighKwh": -92.615,
+   "netDifferenceKwh": -17.58,
+   "grossMainKwh": 2310.28,
+   "grossHighKwh": 2307.742,
+   "grossDifferencePct": -0.11
+  }
  }
 }

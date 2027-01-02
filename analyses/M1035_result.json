@@ -1,7 +1,20 @@
 {
- "milestone": "M1035",
- "type": "presentation only",
- "viewport": "1366x768",
- "checks": {"semanticGate": "3167 passed, 0 failed", "cutRowLabels": "none left on Fuel, Charts, Highway vs City, Thermal, Health; 1 ellipsis on Distribution", "pageTextPins": "M809, M810, M811 re-pinned; differences against main limited to restored row text, fuel group names, two scale notes and the thin-bin note"},
- "leftOpen": ["risk-map bubble counts still overlap where bubbles overlap (halo added)", "items listed in the spec as not in this set"]
+ "spec": "analyses/M1035_spec.md",
+ "nDrives": 934,
+ "netKwh": -75.072,
+ "offsetA": 0.2,
+ "offsetShiftKwh": 22.064,
+ "channel": {
+  "nDrives": 930,
+  "withoutHighChannel": 4,
+  "netMainKwh": -75.035,
+  "netHighKwh": -92.615,
+  "netDifferenceKwh": -17.58,
+  "grossMainKwh": 2310.28,
+  "grossHighKwh": 2307.742,
+  "grossDifferencePct": -0.11
+ },
+ "provenance": {
+  "masterMd5": "9d43013775f03224b12ac0d00da2d116"
+ }
 }

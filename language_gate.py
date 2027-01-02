@@ -1208,5 +1208,6 @@ RULES.append(Rule('M1024-look-pending', "phrase", 'M1024: the one-time held-out 
 RULES.append(Rule('M1031-resistance-proxy', "phrase", 'M1031: the ratio is a resistance proxy, not the internal resistance of the pack', phrase='the ratio is an estimate of internal resistance'))
 RULES.append(Rule('M1033-buffer-confirmed', "phrase", 'M1033: the time-scale slopes describe the buffering and do not test it; the verdict is not established', phrase='buffering is confirmed by time scale'))
 RULES.append(Rule('M1033-temp-measured', "phrase", 'M1033: temperature hours are held-reading hours of logged driving', phrase='measured hours at pack temperature'))
+RULES.append(Rule('M1034-two-cutoffs', "phrase", 'M1034: the annual model uses one common cut-off for class shares and km weights', phrase='OBD km after that date are not in the weights'))
 RULES.append(Rule('M1025-start-definition', "phrase", 'M1025: each start count names its definition', phrase='RPM off for a sustained time, then running'))
 RULES.append(Rule('M1021-reframing-prefix', "phrase", 'M1021: no milestone code and date in reader text', phrase='(2026-07-17) reframing'))

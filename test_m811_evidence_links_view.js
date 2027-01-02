@@ -1,6 +1,8 @@
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
+// M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
+// M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1025: pins re-pinned (added definition and limitation sentences, analyses/M1025_spec.md); old pins reproduced from the origin/main build.
 // M1013: pins re-pinned (fuel headline row order and labels); old pins are the ones that pass on the origin/main build.
 // M1021: pins re-pinned (bracketed milestone codes removed, analyses/M1021_spec.md); old pins reproduced from the origin/main build.
@@ -53,7 +55,7 @@
 // M919: re-pinned after the SoC range quarantine (analyses/M919_spec.md): charts, fuel, highway vs city, thermal, records, health; the text difference vs the origin/main build is data-bound (SoC-derived figures, the Maximum SoC record wording, record drive labels, fuel stamp milestone label, master hash string); no other wording changed.
 // M876: highway vs city re-pinned (speed-band legend now >= 60 km/h; the threshold of the start-ratio sentence is bound to the payload).
 // Run `node dump_tabs.js` first. Pins = digit-masked text of the M810 build (digits and number runs become #, so an ingestion that only changes numbers does not break it; any wording change does and must be repinned deliberately).
-// M1035: tab-text pins re-pinned after display-only fixes (full row labels instead of cut ones, readable fuel group names, scale notes on the band-hour panels; analyses/M1035_spec.md).
+// M1036: tab-text pins re-pinned after display-only fixes (full row labels instead of cut ones, readable fuel group names, scale notes on the band-hour panels; analyses/M1036_spec.md).
 const fs = require('fs'), crypto = require('crypto');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
 // M998: the thermal pins were re-pinned after two pure insertions on the Thermal tab (BMS regeneration row, first-start regression caveat).
@@ -85,11 +87,11 @@ const PIN_OTHER = {
   "compare": "f25c8b08c3caef8979100cac4533e3a6e54211a23351b091bafcc829279ef1ae"
  },
  "charts": {
-  "all": "3614de73c90292130a48f615f9793098f80e3b579ea24b60300a2319d0008764",
-  "warm": "7bd979d237b942a163bb21f11ed9fe6cd0b09fc4b47a4368384c546f7964cfba",
-  "shoulder": "41e90b73a2ecf0271d62d84c271274c5bd829e4082dfbc8182d42703c011976f",
-  "cold": "b150d4a49d3c4212aa4feb079b7d4bb577499a41b54007ccde5d55ca214267e5",
-  "compare": "820617533b1e0522de22e2608c9d4f40bc56f34de4784de3f8421eddd6e68fde"
+  "all": "22ec1e3eb38effa7c373f14ff3a7a57afe83d4e5d9dd1d45c58addaaed50b165",
+  "warm": "281e2f179a0e4a056c13c6208e1595c8d0455ca434ba74630d45d73ca4077549",
+  "shoulder": "47b448b9e64e25e40a364f6f491c70d835a0fc65640dc797ce44ab9f2569ad03",
+  "cold": "df66b812420abfc664d7da00ea59c1ac78c181c37bd5d031dfde1a2dd2317b17",
+  "compare": "e5dc8c447290ce5a99f0520edb3fc173dde7606e08f38a62845ec3cd7ad0890c"
  },
  "fuel": {
   "all": "3d27b643505fe8c8b4c2ccdf9c9960a271bcc3908e4d38085046691878e874f7",
@@ -134,11 +136,11 @@ const PIN_OTHER = {
   "compare": "0dc704977f9412dced1bf3e30a192cf4108aebb82623c6aadba9a907b2cc1b1c"
  },
  "methods": {
-  "all": "05ff7a479d3a09db7a659f50cee86ef922fb76040d82d0b669db52a7f7d4deeb",
-  "warm": "86c19b4b2c363085311670497d3e103a93c1eb8e2483a1f7d2a237da0e75b938",
-  "shoulder": "86c19b4b2c363085311670497d3e103a93c1eb8e2483a1f7d2a237da0e75b938",
-  "cold": "86c19b4b2c363085311670497d3e103a93c1eb8e2483a1f7d2a237da0e75b938",
-  "compare": "1aae924324561f2ac66019650f93fea02803df9cd12dfa06edcc37284ec35892"
+  "all": "b5f9a8f13fc53e1f0094b80ba22192073daa83e41c1e6c2e375571770b22c064",
+  "warm": "3ef7998773548b8a21d28f4ea7738ffcbb09933883d42734edf3affde2693378",
+  "shoulder": "3ef7998773548b8a21d28f4ea7738ffcbb09933883d42734edf3affde2693378",
+  "cold": "3ef7998773548b8a21d28f4ea7738ffcbb09933883d42734edf3affde2693378",
+  "compare": "71900bdf118a5a7602c749260729eebe5169a247384772d4b7b1ce87e5e569f2"
  }
 };
 const PIN_CONCL = {

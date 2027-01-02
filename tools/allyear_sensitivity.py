@@ -122,10 +122,10 @@ def main(argv):
     if "--build" not in argv:
         print(__doc__)
         return 2
-    sc = pd.read_csv(AM.SIDECAR, encoding="utf-8")
+    sc = AM.in_window(pd.read_csv(AM.SIDECAR, encoding="utf-8"))
     support = AM.support_table(AM.eligible(sc))
-    d = AX.load()
-    first, last = d["date"].min(), d["date"].max()
+    d = AM.in_window(AX.load())
+    first, last = (x[:10] for x in AM.export_span())
     base = AM.kyiv_monthly_means()
     real_km, unlogged = AM.real_km_by_month(), AM.cloud_outside_by_month()
     res = {"variants": {}, "reading": "registered sensitivities of the All-year model; a move is reported with its size, never swapped for the headline"}

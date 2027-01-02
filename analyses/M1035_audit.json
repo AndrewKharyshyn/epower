@@ -1,0 +1,14 @@
+{
+ "id": "M1035",
+ "verdict": "accept",
+ "agrees": true,
+ "reproduced": {"n_drives": 934, "n_days": 175, "netKwh": -75.0722, "offsetShiftKwh": 22.0643, "nDrivesBothChannels": 930, "daysBothChannels": 175, "withoutHighChannel": 4, "netMainKwh": -75.0348, "netHighKwh": -92.6154, "netDifferenceKwh": -17.5806, "grossMainKwh": 2310.2796, "grossHighKwh": 2307.7419, "grossDifferencePct": -0.1098},
+ "ci95": null,
+ "abs_diff_vs_result": "within rounding of every reported value",
+ "gate": {"max_abs_dev_kwh": 1.6e-15, "drives_over_0.001_kwh": 0},
+ "channelShiftByDay": {"negative": 173, "positive": 2},
+ "payload_block_matches_result": true,
+ "not_checked": ["result provenance masterMd5 (a hook blocked the combined command; not retried)", "author tool and test (not read)"],
+ "notes": ["The sentence should state the direction of the high-range channel shift (larger net intake).", "The sentence gives no day count and does not say the net comes from 934 drives.", "The words 'took in' are fixed text while the value is shown as an absolute value.", "The pipeline header records an earlier SoC-anchored offset estimate of about -0.39 to -0.42 A, larger than the 0.2 A example."],
+ "audit_files": ["audit/tmp/m1035_blind/rep.py", "audit/tmp/m1035_blind/per_drive.csv"]
+}

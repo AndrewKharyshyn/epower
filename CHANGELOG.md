@@ -4,13 +4,25 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
-## M1035 (2027-01-02): Tab fixes from the audit, first set
+## M1036 (2027-01-02): Tab fixes from the audit, first set
 
 **Rationale.** Presentation only: interval-chart row labels and notes wrap instead of being cut, a caption no longer covers a bar number on the 14-day fuel chart, fuel groups have readable names, speed bins under 100 km get a dashed outline and a stated display rule (Director wording review applied), comparison-table values are neutral text, and three overlapping labels are separated. No value, payload key or analysis changes. Remaining audit tab items need computation or design and stay open.
 
 **State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
 
-**Files.** `analyses/M1035_spec.md`, `analyses/M1035_result.json`.
+**Files.** `analyses/M1036_spec.md`, `analyses/M1036_result.json`.
+
+## M1035 — how firm the net battery energy is (2027-01-02)
+
+Audit 2026-12-31, section 3.2. Protocol `analyses/M1035_spec.md` before the run, result `analyses/M1035_result.json`, blind audit exact (`analyses/M1035_audit.json`), Director accepted with text changes.
+
+Net battery energy is -75.1 kWh (934 drives, 175 days); a 0.2 A example offset shifts it by 22.1 kWh (external audit: about 20) and the high-range current channel by -17.6 kWh (930 drives), gross throughput by -0.11 %. Sensitivities only; no other figure changes. Shown as one limitation line (`S.precisionBudget`), rebuilt at each ingestion by the new stage `m1035_precision`.
+
+## M1034 — one common cut-off in the annual model (2027-01-02)
+
+Audit items M998-02, M998-05 and N05; owner decision: amend M852. Protocol `analyses/M852_spec.md` section 28 (frozen before code), code committed before the run, blind audit reproduced exactly (`analyses/M852_audit_s28.json`), Director accepted.
+
+One common cut-off (cloud export end) and full-month km weights move the all-year composition point from 43.3/7.3/49.4 to 46.4/7.5/46.1 % urban/mixed/highway (48.4 % urban without the crossing drive, 43.3 % with no cut-off); the headline stays a range (7 of 12 months), and the S1 method disagreement remains (11.6 pp). The cold season moves from 54 to 61 % urban; 6 later drives (573.3 km) are listed as not used. This is a consistency change, not new driving evidence. The M1028 drive-average row no longer equals this model (its M852 check is informational only). `analyses/M852_spec.sha256` records an earlier revision and was already out of date.
 
 ## M1033 — two audited results shown: buffering by time scale, and temperature hours (2027-01-01)
 

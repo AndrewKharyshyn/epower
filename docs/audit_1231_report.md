@@ -4,9 +4,9 @@ Written 2027-01-01 from `docs/audit_1231_plan.md` (the ledger, which holds the s
 
 | Status | Rows |
 |---|---|
-| done | 88 |
+| done | 90 |
 | partly | 17 |
-| not started | 27 |
+| not started | 25 |
 | waiting | 16 |
 | dropped | 1 |
 | total | 149 |
@@ -20,18 +20,16 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 3. **Disclosures that need a computation**: current offset and channel choice (Precision), torque alignment.
 4. **Owner's own action**: keep logging with frozen logger settings to mid-June 2027.
 
-## Not started (27)
+## Not started (25)
 
 | Item | What the audit asked | Status |
 |---|---|---|
-| Precision | Disclose where absent: 0.2 A current offset moves net energy about 20 kWh of 75; current-channel choice 17.6 kWh | todo |
 | F22 | Five cooling time constants in one table | todo |
 | Low f | Developer language removed (also milestone codes in payload text) | todo |
 | D8 | `mde*` keys renamed or recomputed (true detectable effect 1.43x) | todo |
 | Exposure | Calendar and cycling exposure: joint distributions, resampling whole weeks or journey chains; no split into two ageing rates | todo |
 | Imbalance | M949 scored as frozen; quiet, loaded and relaxation spread kept separate; no "imbalance growing" | todo |
 | Rotation help | Battery help during engine rotation (one of the three reader results of section 9) | todo |
-| M852 amend | One cutoff with shown tail (M998-02, -05), consistent month normalisation (N05) (decision 5); report on the equal-month headline too (class clipping moves 43.3 % to 46.4-48.4 % urban) | todo |
 | Starts | Start rates per supported off-hour | todo |
 | Neg. control | For each trend a quantity that cannot age, through the same model | todo |
 | Emulator prereq | Cloud clock lag per channel and journey (+16 s on speed); cloud conflict log (27 long pauses, 26 negative odometer steps) | todo |
@@ -101,7 +99,7 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 |---|---|---|
 | a11y | `th scope`; SVG labels (59 of 157 missing); keyboard path for the 10 hover handlers (M998-19) | dropped: owner decision, as reported by the session doing the readability rows |
 
-## Done (88)
+## Done (90)
 
 | Item | What the audit asked | Status |
 |---|---|---|
@@ -148,6 +146,7 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 | N10 | Observed maximum; hypothesis wording; language-gate rules | done (M1012): observed-maximum and hypothesis wording, gate rules |
 | M998-22 | 1,927.6 / 1,927.5: sum before rounding | done (M1013) |
 | Gen. share | Generator share stays a range, "about half"; a majority is unresolved (check the wording on the page) | done (Fuel tab states neither majority is established) |
+| Precision | Disclose where absent: 0.2 A current offset moves net energy about 20 kWh of 75; current-channel choice 17.6 kWh | done (M1035): limitation line with computed figures |
 | F13 | Conclusions wording on "conservative" in both places | done (M1012) |
 | F14 | Bands: keep the true one of "hand-set" / "computed" | done (M1012) |
 | F15 | Low-speed bins: urban about 78 %, reverse the sentence | done (M1012): wording without the 78 % figure |
@@ -190,6 +189,7 @@ Merged for this audit: M1009 to M1029 as listed in the CHANGELOG. `drive_master.
 | A3 | Censored (Tobit) input-limit map and utilisation by temperature (M998-16); BMS limits as a smooth map in coldest probe and SoC; register values, never delivered power | done (M1027): descriptive, not for display; Tobit model dropped (recorded deviation) |
 | A4 | Uncertainty displays: monthly closure residuals (N08), weeks and timing flags on the power map (N09), paired resistance estimates (M998-14), spread step/cadence sensitivity (M998-15) | done (M1031): monthly residuals and map flags shown; spread test closed as covered (M1005); resistance wording fixed |
 | A5 | Within-trip temperature hours with an unknown row (M998-17) | done (M1028): descriptive; not in the All-year model or dashboard |
+| M852 amend | One cutoff with shown tail (M998-02, -05), consistent month normalisation (N05) (decision 5); report on the equal-month headline too (class clipping moves 43.3 % to 46.4-48.4 % urban) | done (M1034): common cut-off, full-month km weights; equal-month urban 43.3 to 46.4 % |
 | D3 | Matched-condition comparisons | done (M1030): closed without computing (not identifiable by matching); limits sentence added |
 | D9, D10 | One car, one driver as a limit; about 2,000 km of cloud movement outside the logs (bounded) | done (M1016: one car and driver; distance outside the logs bound to the cloud block) |
 | Limits text | Belt state cannot count occupants; wiper state cannot measure rain; cloud RPM, cruise setting, passenger presence empty | done (M1016) |

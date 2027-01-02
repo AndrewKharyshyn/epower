@@ -134,10 +134,10 @@
    "supported": true
   },
   "12": {
-   "drives": 155,
-   "days": 27,
-   "km": 1526.9,
-   "effectiveDays": 5.36,
+   "drives": 149,
+   "days": 26,
+   "km": 953.6,
+   "effectiveDays": 7.45,
    "years": [
     2026
    ],
@@ -279,23 +279,23 @@
   },
   "12": {
    "mixPct": {
-    "city": 29.458,
-    "mixed": 1.513,
-    "highway": 69.029
+    "city": 44.442,
+    "mixed": 2.422,
+    "highway": 53.135
    },
    "season": "cold",
    "ci95": {
     "city": [
-     14.133,
-     77.387
+     24.089,
+     100.0
     ],
     "mixed": [
      0.0,
-     5.6
+     6.557
     ],
     "highway": [
-     19.074,
-     85.335
+     0.0,
+     74.566
     ]
    }
   }
@@ -303,14 +303,14 @@
  "seasons": {
   "cold": {
    "exactPct": {
-    "city": 53.657,
-    "mixed": 3.601,
-    "highway": 42.741
+    "city": 61.149,
+    "mixed": 4.056,
+    "highway": 34.795
    },
    "roundedPct": {
-    "city": 54,
-    "mixed": 3,
-    "highway": 43
+    "city": 61,
+    "mixed": 4,
+    "highway": 35
    },
    "months": [
     11,
@@ -318,16 +318,16 @@
    ],
    "ci95": {
     "city": [
-     38.716,
-     83.592
+     44.673,
+     88.517
     ],
     "mixed": [
      0.0,
-     6.746
+     7.434
     ],
     "highway": [
-     13.9,
-     56.706
+     8.475,
+     50.34
     ]
    }
   },
@@ -395,27 +395,27 @@
  },
  "allYear": {
   "exactPct": {
-   "city": 43.297,
-   "mixed": 7.278,
-   "highway": 49.425
+   "city": 46.419,
+   "mixed": 7.468,
+   "highway": 46.113
   },
   "roundedPct": {
-   "city": 43,
-   "mixed": 7,
-   "highway": 50
+   "city": 46,
+   "mixed": 8,
+   "highway": 46
   },
   "ci95": {
    "city": [
-    36.294,
-    58.597
+    38.728,
+    61.617
    ],
    "mixed": [
-    4.699,
-    9.851
+    4.803,
+    10.092
    ],
    "highway": [
-    34.44,
-    56.101
+    31.445,
+    53.208
    ]
   },
   "monthsObserved": 7,
@@ -424,14 +424,14 @@
   "headlineRangeOnly": true,
   "bracketPct": {
    "lo": {
-    "city": 27.404,
-    "mixed": 5.202,
-    "highway": 34.637
+    "city": 28.652,
+    "mixed": 5.657,
+    "highway": 33.312
    },
    "hi": {
-    "city": 56.513,
-    "mixed": 9.991,
-    "highway": 66.653
+    "city": 57.762,
+    "mixed": 10.067,
+    "highway": 65.329
    }
   },
   "pointInsideBracket": {
@@ -443,48 +443,48 @@
  },
  "sensitivityS1_realKmWeights": {
   "exactPct": {
-   "city": 33.514,
-   "mixed": 7.839,
-   "highway": 58.647
+   "city": 34.792,
+   "mixed": 7.847,
+   "highway": 57.361
   },
   "roundedPct": {
-   "city": 33,
+   "city": 35,
    "mixed": 8,
-   "highway": 59
+   "highway": 57
   },
   "differenceToHeadlinePp": {
-   "city": -9.783,
-   "mixed": 0.561,
-   "highway": 9.222
+   "city": -11.627,
+   "mixed": 0.379,
+   "highway": 11.247
   },
   "weights": "logged OBD km + speed-supported cloud movement outside the logs (registered monthly cloud result)",
   "methodDisagreement": true,
   "decomposition": {
    "headlineEqualMonthCalendarWeights": {
-    "city": 43.297,
-    "mixed": 7.278,
-    "highway": 49.425
+    "city": 46.419,
+    "mixed": 7.468,
+    "highway": 46.113
    },
    "S1a_kmWithinSeasonCalendarBetween": {
-    "city": 40.034,
-    "mixed": 6.834,
-    "highway": 53.132
+    "city": 42.6,
+    "mixed": 6.972,
+    "highway": 50.428
    },
    "S1b_kmPooledAllSupportedMonths": {
-    "city": 33.514,
-    "mixed": 7.839,
-    "highway": 58.647
+    "city": 34.792,
+    "mixed": 7.847,
+    "highway": 57.361
    },
    "unloggedKmBoundOnS1b": {
     "allCity": {
-     "city": 40.933,
-     "mixed": 6.83,
-     "highway": 52.237
+     "city": 42.076,
+     "mixed": 6.841,
+     "highway": 51.083
     },
     "allHighway": {
-     "city": 29.203,
-     "mixed": 6.83,
-     "highway": 63.967
+     "city": 30.37,
+     "mixed": 6.841,
+     "highway": 62.789
     }
    },
    "unloggedShareOfRealKmByMonth": {
@@ -501,13 +501,260 @@
  },
  "provenance": {
   "method": "equal weight per calendar month; day-clustered bootstrap seed 42, 4000 draws",
-  "specSha256": "e524abd394c74cb89f89bda824b8df7dba71e3ea1dca47c6da7d7ecd8eaf2240"
+  "specSha256": "00276850b6b27db19068e08597a6bb14a147bbca1b7daef7f6626f5fa0dca0b8"
  },
  "kmWeights": {
-  "classShareCutoff": "2026-12-28",
+  "classShareCutoff": "2026-12-27",
   "kmWeightCutoff": "2026-12-27",
   "kmSource": "analyses/M985_cloud_monthly/M776_cloud_monthly.json",
   "kmSourceSha256": "7d8bf667f8056e211640c5b673376e4ba64f1d50fe7d4f0691ffe7e0c764cc3f",
   "monthsInTwoYears": []
+ },
+ "window": {
+  "startKyiv": "2026-05-10T12:25:56+03:00",
+  "endKyiv": "2026-12-27T11:34:39+02:00",
+  "rule": "common cut-off: drives starting inside the cloud export span"
+ },
+ "tail": {
+  "drives": 6,
+  "days": 2,
+  "km": 573.3,
+  "kmByClass": {
+   "city": 26.0,
+   "mixed": 0.0,
+   "highway": 547.3
+  },
+  "lastDate": "2026-12-28",
+  "holdsASupportedMonth": false
+ },
+ "crossingDrives": {
+  "n": 1,
+  "km": 165.4
+ },
+ "cutoffSensitivities": {
+  "crossingDriveExcluded": {
+   "allYearExactPct": {
+    "city": 48.362,
+    "mixed": 7.574,
+    "highway": 44.065
+   }
+  },
+  "noCutoff": {
+   "allYearExactPct": {
+    "city": 43.297,
+    "mixed": 7.278,
+    "highway": 49.425
+   }
+  },
+  "dayWeightedPerYearMix": null
+ },
+ "beforeAmendment": {
+  "sourceSha256": "f7228d825db422ece83f36c6b949f6bbfd12bc20ef0a4b075470aacee65c0f73",
+  "seasons": {
+   "cold": {
+    "exactPct": {
+     "city": 53.657,
+     "mixed": 3.601,
+     "highway": 42.741
+    },
+    "roundedPct": {
+     "city": 54,
+     "mixed": 3,
+     "highway": 43
+    },
+    "months": [
+     11,
+     12
+    ],
+    "ci95": {
+     "city": [
+      38.716,
+      83.592
+     ],
+     "mixed": [
+      0.0,
+      6.746
+     ],
+     "highway": [
+      13.9,
+      56.706
+     ]
+    }
+   },
+   "shoulder": {
+    "exactPct": {
+     "city": 32.431,
+     "mixed": 13.005,
+     "highway": 54.564
+    },
+    "roundedPct": {
+     "city": 32,
+     "mixed": 13,
+     "highway": 55
+    },
+    "months": [
+     10
+    ],
+    "ci95": {
+     "city": [
+      13.868,
+      79.755
+     ],
+     "mixed": [
+      5.427,
+      21.14
+     ],
+     "highway": [
+      1.198,
+      73.838
+     ]
+    }
+   },
+   "warm": {
+    "exactPct": {
+     "city": 37.283,
+     "mixed": 8.664,
+     "highway": 54.052
+    },
+    "roundedPct": {
+     "city": 37,
+     "mixed": 9,
+     "highway": 54
+    },
+    "months": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "ci95": {
+     "city": [
+      29.7,
+      49.577
+     ],
+     "mixed": [
+      4.672,
+      13.142
+     ],
+     "highway": [
+      41.397,
+      60.712
+     ]
+    }
+   }
+  },
+  "allYear": {
+   "exactPct": {
+    "city": 43.297,
+    "mixed": 7.278,
+    "highway": 49.425
+   },
+   "roundedPct": {
+    "city": 43,
+    "mixed": 7,
+    "highway": 50
+   },
+   "ci95": {
+    "city": [
+     36.294,
+     58.597
+    ],
+    "mixed": [
+     4.699,
+     9.851
+    ],
+    "highway": [
+     34.44,
+     56.101
+    ]
+   },
+   "monthsObserved": 7,
+   "monthsOfTwelve": 12,
+   "unobservedCalendarShare": 0.4167,
+   "headlineRangeOnly": true,
+   "bracketPct": {
+    "lo": {
+     "city": 27.404,
+     "mixed": 5.202,
+     "highway": 34.637
+    },
+    "hi": {
+     "city": 56.513,
+     "mixed": 9.991,
+     "highway": 66.653
+    }
+   },
+   "pointInsideBracket": {
+    "city": true,
+    "mixed": true,
+    "highway": true
+   },
+   "bracketReading": "conditional range: unsupported months take the lowest and highest class share of the supported months; per-class ends do not sum to 100; not a bound on the unobserved months"
+  },
+  "sensitivityS1_realKmWeights": {
+   "exactPct": {
+    "city": 33.514,
+    "mixed": 7.839,
+    "highway": 58.647
+   },
+   "roundedPct": {
+    "city": 33,
+    "mixed": 8,
+    "highway": 59
+   },
+   "differenceToHeadlinePp": {
+    "city": -9.783,
+    "mixed": 0.561,
+    "highway": 9.222
+   },
+   "weights": "logged OBD km + speed-supported cloud movement outside the logs (registered monthly cloud result)",
+   "methodDisagreement": true,
+   "decomposition": {
+    "headlineEqualMonthCalendarWeights": {
+     "city": 43.297,
+     "mixed": 7.278,
+     "highway": 49.425
+    },
+    "S1a_kmWithinSeasonCalendarBetween": {
+     "city": 40.034,
+     "mixed": 6.834,
+     "highway": 53.132
+    },
+    "S1b_kmPooledAllSupportedMonths": {
+     "city": 33.514,
+     "mixed": 7.839,
+     "highway": 58.647
+    },
+    "unloggedKmBoundOnS1b": {
+     "allCity": {
+      "city": 40.933,
+      "mixed": 6.83,
+      "highway": 52.237
+     },
+     "allHighway": {
+      "city": 29.203,
+      "mixed": 6.83,
+      "highway": 63.967
+     }
+    },
+    "unloggedShareOfRealKmByMonth": {
+     "6": 0.1374,
+     "7": 0.0098,
+     "8": 0.0472,
+     "9": 0.1851,
+     "10": 0.2472,
+     "11": 0.1794,
+     "12": 0.0964
+    },
+    "reading": "method disagreement: calendar-month composition versus distribution of logged km; not a measure of accuracy"
+   }
+  },
+  "kmWeights": {
+   "classShareCutoff": "2026-12-28",
+   "kmWeightCutoff": "2026-12-27",
+   "kmSource": "analyses/M985_cloud_monthly/M776_cloud_monthly.json",
+   "kmSourceSha256": "7d8bf667f8056e211640c5b673376e4ba64f1d50fe7d4f0691ffe7e0c764cc3f",
+   "monthsInTwoYears": []
+  }
  }
 }
