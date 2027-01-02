@@ -10,6 +10,14 @@ Audit 2026-12-31. Protocol `analyses/M1037_spec.md` before code (Director revise
 
 RPM onsets per supported engine-off hour: 50.6 [44.2, 57.1] (943 drives, 177 days; 58.6 with readings carried forward 15 s; depends on logger cadence). Atmospheric pressure, which cannot age, run through the resistance and cell-spread trend models shows no resolved trend in either; this validates neither. On the 341 drives with pressure the resistance interval spans zero (all 372: it does not). Published figures unchanged. New ingestion stage `m1037_checks`.
 
+## M1038 (2027-01-02): Tab fixes from the audit, first set
+
+**Rationale.** Presentation only: interval-chart row labels and notes wrap instead of being cut, a caption no longer covers a bar number on the 14-day fuel chart, fuel groups have readable names, speed bins under 100 km get a dashed outline and a stated display rule (Director wording review applied), comparison-table values are neutral text, and three overlapping labels are separated. No value, payload key or analysis changes. Remaining audit tab items need computation or design and stay open.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
+
+**Files.** `analyses/M1038_spec.md`, `analyses/M1038_result.json`.
+
 ## M1036 — monitoring window at 80 % power (2027-01-02)
 
 Audit 2026-12-31, item D8. Protocol `analyses/M1036_spec.md` before code, Director ruled recompute and rename, blind audit exact (`analyses/M1036_audit.json`), Director accepted with two wording edits.

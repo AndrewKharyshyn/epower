@@ -57,6 +57,7 @@
 // M919: re-pinned after the SoC range quarantine (analyses/M919_spec.md): charts, fuel, highway vs city, thermal, records, health; the text difference vs the origin/main build is data-bound (SoC-derived figures, the Maximum SoC record wording, record drive labels, fuel stamp milestone label, master hash string); no other wording changed.
 // M876: highway vs city re-pinned (speed-band legend now >= 60 km/h; the threshold of the start-ratio sentence is bound to the payload).
 // Run `node dump_tabs.js` first. Pins = digit-masked text of the M810 build (digits and number runs become #, so an ingestion that only changes numbers does not break it; any wording change does and must be repinned deliberately).
+// M1038: tab-text pins re-pinned after display-only fixes (full row labels instead of cut ones, readable fuel group names, scale notes on the band-hour panels; analyses/M1036_spec.md).
 const fs = require('fs'), crypto = require('crypto');
 let f = 0; const t = (n, c) => { if (!c) { f++; console.log('FAIL', n); } else console.log('  ok:', n); };
 // M998: the thermal pins were re-pinned after two pure insertions on the Thermal tab (BMS regeneration row, first-start regression caveat).
@@ -88,21 +89,21 @@ const PIN_OTHER = {
   "compare": "f25c8b08c3caef8979100cac4533e3a6e54211a23351b091bafcc829279ef1ae"
  },
  "charts": {
-  "all": "a5b1a8c686a4f66b7829ae0f5a83cf826c86b1ccf7d3c8e17ca78cc8fef637cd",
-  "warm": "8feb4983b4ee1bd7ec7531856fb0a38285bf249c7d1c32eb80a3292a7a37a1c8",
-  "shoulder": "7024cfeaf0f8079dc93647ec5b0146aa74e16787de8d3e406e9dd47b959971d8",
-  "cold": "0b1ae6e0169f4bdde9a20a8b36a2c2152322e1843a95b2a4f73f62b0407277e1",
+  "all": "1b0d40991c90ad326a1fa81d9d668951e0d473d14dbe2999f13b6806257f45b8",
+  "warm": "54a9383f5bc4b957ce0a3b3b21ab43b4dbe4b21ed3585619e183961654b10536",
+  "shoulder": "2867f4da1a94e7d8d6a19c287512208e609e964398d7db51aa0da6a739dacae2",
+  "cold": "9bc06aee5d55d8caddfbbe0d842797d248f8d1522aa9f80c846f428ab99cfa93",
   "compare": "e5dc8c447290ce5a99f0520edb3fc173dde7606e08f38a62845ec3cd7ad0890c"
  },
  "fuel": {
-  "all": "e12a9dbd9384dbef01e81155246dd746b56d9a75e1732c89ac3e1608c2e4db59",
-  "warm": "73d868774c52cd560f797ee91d61f54f5290357df388ad68bd10a94bb2a65cc0",
-  "shoulder": "ae76684a958fedfc8500af07c2405c9e7a2ea7ca6620b1a3108dc55f1f142f66",
-  "cold": "747075e50feb99264d8ea3943fb1960a4013db72c3bfc29b9fa1d9ac2e1f1c7a",
-  "compare": "3c22cbb387884f43f5ccc1283db51c1476e9a9f37e83a7f731618797c8d28da7"
+  "all": "3d27b643505fe8c8b4c2ccdf9c9960a271bcc3908e4d38085046691878e874f7",
+  "warm": "44365a4ccde4bcc28a1633c408c4cf26fae81165ec7fdb650015485bf393cd4c",
+  "shoulder": "d3651dd02ec9686cacc87773a125e94a689f6c1f7075e3e557f9c93223013d01",
+  "cold": "54d8fe8178e9db04857d349a21c3b5f577fdbc001f8e3067214821181abcedb3",
+  "compare": "fd4c30970d67bc0c9fc72eda5f18c3a126b028409785496660c12f89719deeb9"
  },
  "distribution": {
-  "all": "3a2d1b8a451445958c0accdc83b679002b2f762309a8b29736b3438f7a52b4e6",
+  "all": "60160760216611a0298a04640e1596911ebe4e1dd4df1989ba99f2ac45bd798d",
   "warm": "4b516f73c0677da4c2c6a084951f0b5e02ff0af53c14be4838070e5e1680a723",
   "shoulder": "24d5a431f141fc1460d636284a98f48e8641a166a576f11e4d597104d64426d5",
   "cold": "a93da1796a3047e46928ac699d23ea6b41ae5d4daf4edc2d273bada49495fcab",
@@ -116,11 +117,11 @@ const PIN_OTHER = {
   "compare": "562113e174f33a6e34ad8b17de850aeeab83018fc9e8c64dad7364a06dec8a49"
  },
  "thermal": {
-  "all": "011cc09d847a319a98c9560684101656ca2441a5eef522d8157ade5c4d365228",
-  "warm": "2a7317b98659c14e6efb6dcd8358df5d0c8585e5beb59fd2c702cd8c3ad503eb",
-  "shoulder": "2a7317b98659c14e6efb6dcd8358df5d0c8585e5beb59fd2c702cd8c3ad503eb",
-  "cold": "1472d7edbc0bfb26ee40b6f7857cf376ba24f80c2b09b80ac55119059cee4d1a",
-  "compare": "35f22bf91f17facbe8fde5875076afa7376019387a74ed860a9494c38dacdfc3"
+  "all": "dbee954709af3f8ade45a72aa9e14a12b44dd5d9de1757bf98329452fc4ac2ef",
+  "warm": "1eb705cb2a99a66169b6948efe6dcb27a965c586241d22336f1991040362f90a",
+  "shoulder": "1eb705cb2a99a66169b6948efe6dcb27a965c586241d22336f1991040362f90a",
+  "cold": "b98f8f66ae376b71c02506aa7ff65bcd1a7f77db4ee1caa524d10b6b619b68e4",
+  "compare": "249c24ac0b87c3fffe7431f72d76b1d235131e447a1a246306b1683c176432fe"
  },
  "records": {
   "all": "681b65978286f5cdf967b93c6c5ba16cfae32b954d7fa2d01f0097659eca6661",
@@ -130,11 +131,11 @@ const PIN_OTHER = {
   "compare": "653d05d440b10bb5f7d82d8f1d2f14af32877d57d195ffebabd7a6b0eb1f47af"
  },
  "health": {
-  "all": "cd4a29287024f88e5ddda29dd54c371628bd517a51852e079a6e3f66e4472728",
-  "warm": "cf717bd8e71807c41dc584a4195c71939db60bd37c521a1ac15c0987d95eb50c",
-  "shoulder": "cf717bd8e71807c41dc584a4195c71939db60bd37c521a1ac15c0987d95eb50c",
-  "cold": "cf717bd8e71807c41dc584a4195c71939db60bd37c521a1ac15c0987d95eb50c",
-  "compare": "b16c1c987ccb432220052c7ffc9b1beab6f82e023b6a516cb5271fe14bdcb674"
+  "all": "d16ab6bb658b4f73b8615baeaba653f706415c948c54a0f16b0a05a77bac173d",
+  "warm": "9c2f1b76ceb9ac36edc2cc0741c2e4dc4b503ed919836c7275079645731e7c23",
+  "shoulder": "9c2f1b76ceb9ac36edc2cc0741c2e4dc4b503ed919836c7275079645731e7c23",
+  "cold": "9c2f1b76ceb9ac36edc2cc0741c2e4dc4b503ed919836c7275079645731e7c23",
+  "compare": "0dc704977f9412dced1bf3e30a192cf4108aebb82623c6aadba9a907b2cc1b1c"
  },
  "methods": {
   "all": "b5f9a8f13fc53e1f0094b80ba22192073daa83e41c1e6c2e375571770b22c064",
