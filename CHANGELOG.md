@@ -4,6 +4,13 @@ analyses/M717_winter_predictions.json sha256 be114a313161f2d4035b39e5f02173c8ed2
 analyses/M732_extractor_registry.json sha256 49c666d1ba7681bff09e37265b92742b27ade32d9e66f7ecc3d59386941a094e
 <!-- changelog-preamble:end -->
 
+## M1040 (2027-01-02): Battery discharge while the engine turns, shown by speed zone
+
+**Rationale.** The audit asked for battery discharge during engine rotation as a reader result. The figures were already computed (M925) but not shown as a share of engine-turning time; the zone table now shows that share with its interval and counts, the share of each zone's discharge energy discharged while the engine was turning, a merged 80-120 km/h row and one sentence. Presentation only: no new estimate, payload key or eligibility change. Director wording review applied (the energy share is a descriptive corpus total without an interval, not for comparing zones). The canonical drive exclusion is not applied in this table, which is stated under it.
+
+**State.** `drive_master.csv` 948 rows, MD5 `9d43013775f03224b12ac0d00da2d116`.
+
+**Files.** `analyses/M1040_spec.md`, `analyses/M1040_result.json`, `xtrail_summary.jsx`, `xtrail_dashboard.html`.
 ## M1039 (2027-01-02): Thermal tab design items
 
 Audit 2026-12-31 section 8.3, Thermal. Structure and drawing only: no new computation, no payload change. Spec `analyses/M1039_spec.md`; Director wording review go_with_changes, applied; no blind audit (structure only).
