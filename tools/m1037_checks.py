@@ -127,7 +127,7 @@ def resistance_block(dm, press, load, published):
     have = np.isfinite(p)
     if have.sum() < MIN_SHARE * len(cc):
         return {"status": "not available", "nWithPressure": int(have.sum()), "nPublished": int(len(cc))}
-    return {"status": "computed", "unit": "kPa/month", "nPublished": int(len(cc)), "control": fit(have, p[have]), "trendSameDrives": fit(have, cc[rcol].values[have]),
+    return {"status": "computed", "controlUnit": "kPa/month", "trendUnit": "mOhm/month", "nPublished": int(len(cc)), "control": fit(have, p[have]), "trendSameDrives": fit(have, cc[rcol].values[have]),
             "medianSamplesPerDrive": float(np.median([press[f][1] for f in cc["file"][have]]))}
 
 
@@ -146,7 +146,7 @@ def spread_block(dm, press, published):
     for key, y in (("control", p[have]), ("trendSameDrives", same["y"])):
         r = DT._cluster_ols(same.assign(y=y.values), covars=("T", "I"))
         out[key] = block(r["slope"], r["ci95"][0], r["ci95"][1], r["nObs"], r["nDays"])
-    return {"status": "computed", "unit": "kPa/month", "nPublished": int(len(d)), "medianSamplesPerDrive": float(np.median([press[f][1] for f in same["file"]])), **out}
+    return {"status": "computed", "controlUnit": "kPa/month", "trendUnit": "mV/month", "nPublished": int(len(d)), "medianSamplesPerDrive": float(np.median([press[f][1] for f in same["file"]])), **out}
 
 
 def run():

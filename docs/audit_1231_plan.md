@@ -162,8 +162,8 @@ One pre-registered spec set and audit round (blind audit, Director). Split into 
 | Imbalance | M949 scored as frozen; quiet, loaded and relaxation spread kept separate; no "imbalance growing" | todo |
 | Rotation help | Battery help during engine rotation (one of the three reader results of section 9) | todo |
 | M852 amend | One cutoff with shown tail (M998-02, -05), consistent month normalisation (N05) (decision 5); report on the equal-month headline too (class clipping moves 43.3 % to 46.4-48.4 % urban) | done (M1034): common cut-off, full-month km weights; equal-month urban 43.3 to 46.4 % |
-| Starts | Start rates per supported off-hour | todo |
-| Neg. control | For each trend a quantity that cannot age, through the same model | todo |
+| Starts | Start rates per supported off-hour | done (M1037): shown with interval beside starts per 100 km |
+| Neg. control | For each trend a quantity that cannot age, through the same model | done (M1037): atmospheric pressure through the resistance and cell-spread models |
 | D3 | Matched-condition comparisons | done (M1030): closed without computing (not identifiable by matching); limits sentence added |
 | Capacity | State non-identifiability with its number | partly (M1016): non-identifiability stated; no number attached |
 | D9, D10 | One car, one driver as a limit; about 2,000 km of cloud movement outside the logs (bounded) | done (M1016: one car and driver; distance outside the logs bound to the cloud block) |

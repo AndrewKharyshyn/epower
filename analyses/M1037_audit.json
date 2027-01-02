@@ -1,0 +1,24 @@
+{
+ "claim": "analyses/M1037_result.json follows from analyses/M1037_spec.md applied to drive_master.csv and raw/",
+ "scope": "blind numeric reproduction; author's tool, test and audit/tmp/m1022 not read, so no code review",
+ "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+ "reproduced": {"n_drives": 943, "n_days": 177, "estimate": 50.6158, "ci95": [44.1916, 57.0924]},
+ "agrees": true,
+ "abs_diff": 0.0,
+ "agreementDetail": "Primary (all, warm, shoulder, cold), filled-grid sensitivity (NaN seconds excluded), both control slopes and intervals, both same-drive trends, n and median samples per drive agree to the stored rounding.",
+ "method_concerns": [
+  "Filled-grid sensitivity: the file excludes no-data seconds from off time (58.57). The detector's own rule (no data = off) gives 58.12 [51.20, 65.15]. State which is used.",
+  "Supported-off rule also rejects a second whose held sample is above 400 rpm (M1005 code). The literal spec sentence without this gives 44.92 against 50.62.",
+  "unit 'kPa/month' applies to the control only; trendSameDrives are mOhm/month (resistance) and mV/month (cell spread).",
+  "Pressure samples per drive go down to 1; drives are weighted equally."
+ ],
+ "caveats_when_shown": [
+  "Resistance trend: all 372 published drives 1.368 [0.078, 2.870] mOhm/month excludes zero; the 341 drives with pressure give 1.118 [-0.495, 3.167], includes zero. Show both; the published figure is unchanged and the subset result is neither a withdrawal nor a confirmation of it.",
+  "Resistance |slope|/half-width: control 0.83 is larger than the same-drive trend 0.61. A control interval including zero validates nothing.",
+  "Cell spread: same-drive 1.717 [1.347, 2.088] against 1.397 [1.101, 1.693] on all 888 drives (mV/month). Pressure residual lag-1 autocorrelation is 0.95; the control is weak.",
+  "Start rates: only 85 percent of onsets are kept (cold 75, fast cadence 77, slow 90). Primary against filled-grid: cold 37.1 against 49.0, shoulder 42.0 against 49.4, so the shoulder-cold gap depends on the off-time rule. Fast 36.9 against slow 61.8: class values are mixed with logger cadence. No class contrast."
+ ],
+ "language_concerns": [],
+ "verdict": "accept",
+ "audit_files": ["audit/tmp/m1037_blind/blind.py", "audit/tmp/m1037_blind/blind_out.json"]
+}

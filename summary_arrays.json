@@ -116804,6 +116804,48 @@
     "masterMd5": "9d43013775f03224b12ac0d00da2d116",
     "source": "stamping pass: meta.totalDrives, corpusHash"
    }
+  },
+  "startsPerOffHour": {
+   "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+   "corpusHashSource": "file:drive_master.csv",
+   "configHash": "249865eaf54afba07e65f7710d5df046",
+   "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
+   "fullConfigHashSource": "file:summary_config.json",
+   "generatedAt": "2027-01-02T00:44:48.068332+00:00",
+   "pipelineVersion": 6,
+   "upstreamHashes": {
+    "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
+   },
+   "computationStatus": "computed",
+   "computationStatusNote": "M1037: computed by tools/m1037_checks.py (analyses/M1037_spec.md)",
+   "computedAt": "2027-01-02T00:44:48.068332+00:00",
+   "includedInReleaseAt": "2027-01-02T00:44:48.068332+00:00",
+   "inputBasis": {
+    "nDrives": 948,
+    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
+   }
+  },
+  "calendarConfoundingCheck": {
+   "corpusHash": "9d43013775f03224b12ac0d00da2d116",
+   "corpusHashSource": "file:drive_master.csv",
+   "configHash": "249865eaf54afba07e65f7710d5df046",
+   "fullConfigHash": "f551989d2c59776239aef57183e45b3f",
+   "fullConfigHashSource": "file:summary_config.json",
+   "generatedAt": "2027-01-02T00:44:48.068332+00:00",
+   "pipelineVersion": 6,
+   "upstreamHashes": {
+    "driveMasterMd5": "9d43013775f03224b12ac0d00da2d116"
+   },
+   "computationStatus": "computed",
+   "computationStatusNote": "M1037: computed by tools/m1037_checks.py (analyses/M1037_spec.md)",
+   "computedAt": "2027-01-02T00:44:48.068332+00:00",
+   "includedInReleaseAt": "2027-01-02T00:44:48.068332+00:00",
+   "inputBasis": {
+    "nDrives": 948,
+    "masterMd5": "9d43013775f03224b12ac0d00da2d116",
+    "source": "stamping pass: meta.totalDrives, corpusHash"
+   }
   }
  },
  "allYearModel": {
@@ -806140,6 +806182,232 @@
    "grossMainKwh": 2310.28,
    "grossHighKwh": 2307.742,
    "grossDifferencePct": -0.11
+  }
+ },
+ "startsPerOffHour": {
+  "primary": {
+   "all": {
+    "est": 50.61578,
+    "ci95": [
+     44.19155,
+     57.09243
+    ],
+    "nTrips": 943,
+    "nDays": 177,
+    "support": "ci",
+    "nStarts": 8721,
+    "offHours": 172.3,
+    "nOnsetsAll": 10257,
+    "shareOnsetsKept": 0.8502
+   },
+   "warm": {
+    "est": 59.34181,
+    "ci95": [
+     49.78257,
+     68.10926
+    ],
+    "nTrips": 420,
+    "nDays": 100,
+    "support": "ci",
+    "nStarts": 5680,
+    "offHours": 95.7,
+    "nOnsetsAll": 6454,
+    "shareOnsetsKept": 0.8801
+   },
+   "shoulder": {
+    "est": 42.00806,
+    "ci95": [
+     31.8361,
+     51.89305
+    ],
+    "nTrips": 223,
+    "nDays": 64,
+    "support": "ci",
+    "nStarts": 1721,
+    "offHours": 41.0,
+    "nOnsetsAll": 2045,
+    "shareOnsetsKept": 0.8416
+   },
+   "cold": {
+    "est": 37.06506,
+    "ci95": [
+     28.15672,
+     46.81602
+    ],
+    "nTrips": 300,
+    "nDays": 54,
+    "support": "ci",
+    "nStarts": 1320,
+    "offHours": 35.6,
+    "nOnsetsAll": 1758,
+    "shareOnsetsKept": 0.7509
+   }
+  },
+  "byCadence": {
+   "fast": {
+    "est": 36.85553,
+    "ci95": [
+     30.40539,
+     43.54797
+    ],
+    "nTrips": 501,
+    "nDays": 92,
+    "support": "ci",
+    "nStarts": 2801,
+    "offHours": 76.0,
+    "nOnsetsAll": 3622,
+    "shareOnsetsKept": 0.7733
+   },
+   "slow": {
+    "est": 61.78988,
+    "ci95": [
+     52.11337,
+     70.76638
+    ],
+    "nTrips": 433,
+    "nDays": 95,
+    "support": "ci",
+    "nStarts": 5806,
+    "offHours": 94.0,
+    "nOnsetsAll": 6484,
+    "shareOnsetsKept": 0.8954
+   },
+   "unknown": {
+    "est": 48.82227,
+    "ci95": [
+     8.22186,
+     63.27998
+    ],
+    "nTrips": 9,
+    "nDays": 5,
+    "support": "low-cluster CI",
+    "nStarts": 114,
+    "offHours": 2.3,
+    "nOnsetsAll": 151,
+    "shareOnsetsKept": 0.755
+   }
+  },
+  "sensitivityFilled": {
+   "all": {
+    "est": 58.56643,
+    "ci95": [
+     51.58139,
+     65.58327
+    ],
+    "nTrips": 943,
+    "nDays": 177,
+    "support": "ci",
+    "nStarts": 10210,
+    "offHours": 174.3,
+    "nOnsetsAll": 10257,
+    "shareOnsetsKept": 0.9954
+   },
+   "warm": {
+    "est": 65.92764,
+    "ci95": [
+     55.94533,
+     75.37494
+    ],
+    "nTrips": 420,
+    "nDays": 100,
+    "support": "ci",
+    "nStarts": 6428,
+    "offHours": 97.5,
+    "nOnsetsAll": 6454,
+    "shareOnsetsKept": 0.996
+   },
+   "shoulder": {
+    "est": 49.44762,
+    "ci95": [
+     37.66672,
+     61.32343
+    ],
+    "nTrips": 223,
+    "nDays": 64,
+    "support": "ci",
+    "nStarts": 2039,
+    "offHours": 41.2,
+    "nOnsetsAll": 2045,
+    "shareOnsetsKept": 0.9971
+   },
+   "cold": {
+    "est": 48.96679,
+    "ci95": [
+     37.42922,
+     61.74494
+    ],
+    "nTrips": 300,
+    "nDays": 54,
+    "support": "ci",
+    "nStarts": 1743,
+    "offHours": 35.6,
+    "nOnsetsAll": 1758,
+    "shareOnsetsKept": 0.9915
+   }
+  },
+  "nDrives": 943,
+  "rpmThreshold": 400,
+  "maxSampleAgeS": 2.0
+ },
+ "calendarConfoundingCheck": {
+  "outcome": "per-drive mean of the logged absolute atmospheric pressure",
+  "resistance": {
+   "status": "computed",
+   "controlUnit": "kPa/month",
+   "trendUnit": "mOhm/month",
+   "nPublished": 372,
+   "control": {
+    "slope": 0.1773,
+    "ci95": [
+     -0.0215,
+     0.4042
+    ],
+    "includesZero": true,
+    "absSlopeOverHalfWidth": 0.833,
+    "n": 341,
+    "nDays": 128
+   },
+   "trendSameDrives": {
+    "slope": 1.1177,
+    "ci95": [
+     -0.4954,
+     3.1665
+    ],
+    "includesZero": true,
+    "absSlopeOverHalfWidth": 0.61,
+    "n": 341,
+    "nDays": 128
+   },
+   "medianSamplesPerDrive": 682.0
+  },
+  "cellSpread": {
+   "status": "computed",
+   "controlUnit": "kPa/month",
+   "trendUnit": "mV/month",
+   "nPublished": 888,
+   "medianSamplesPerDrive": 412.5,
+   "control": {
+    "slope": 0.091,
+    "ci95": [
+     -0.0857,
+     0.2677
+    ],
+    "includesZero": true,
+    "absSlopeOverHalfWidth": 0.515,
+    "n": 826,
+    "nDays": 158
+   },
+   "trendSameDrives": {
+    "slope": 1.7171,
+    "ci95": [
+     1.3466,
+     2.0876
+    ],
+    "includesZero": false,
+    "absSlopeOverHalfWidth": 4.635,
+    "n": 826,
+    "nDays": 158
+   }
   }
  }
 }
